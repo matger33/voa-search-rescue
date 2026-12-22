@@ -16,9 +16,10 @@ Levels (each adds to the previous one):
      (a tunnel open at both ends + a dead-end cave). Some victims are forced into them.
 
 Heights this relies on (see description/*.xacro and run_fleet.py):
-  car top ~0.26 m, car lidar scan plane ~0.235 m; drone flies at z = 0.30 m (planar, gravity off).
+  car top ~0.26 m, car lidar scan plane ~0.235 m; drone flies at z = 0.90 m (planar, gravity off).
   - Pushable box: 0.20 m tall -> below the car lidar plane, so SLAM / Nav2 never see it and plan
-    straight through the doorway; the car pushes it away physically.
+    straight through the doorway; the car pushes it away physically. It slides easily (PUSH_MU): the
+    planners assume it costs no time, and with normal friction the car's wheels slipped (0.02 instead of 0.26 m/s).
   - Roof: slab from z = 0.28 to 0.40 -> the car passes under it (2 cm clearance).
     Cells under a roof are listed in covered_cells.
 
@@ -403,13 +404,17 @@ def _material(name):
             f"<name>Gazebo/{name}</name></script></material>")
 
 
-def _model(name, pose, geometry, color, static=True, mass=None, collide=True, inertia=None):
+PUSH_MU = 0.05                 # friction of the pushable box
+
+
+def _model(name, pose, geometry, color, static=True, mass=None, collide=True, inertia=None, mu=None):
     inertial = ""
     if mass:
         ixx, iyy, izz = inertia
         inertial = (f"<inertial><mass>{mass}</mass><inertia><ixx>{ixx:.5f}</ixx><iyy>{iyy:.5f}</iyy><izz>{izz:.5f}</izz>"
                     "<ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>")
-    col = f"<collision name='c'><geometry>{geometry}</geometry></collision>" if collide else ""
+    surface = "" if mu is None else f"<surface><friction><ode><mu>{mu}</mu><mu2>{mu}</mu2></ode></friction></surface>"
+    col = f"<collision name='c'><geometry>{geometry}</geometry>{surface}</collision>" if collide else ""
     return (f"    <model name='{name}'><static>{'true' if static else 'false'}</static><pose>{pose}</pose><link name='link'>"
             f"{inertial}{col}<visual name='v'><geometry>{geometry}</geometry>{_material(color)}</visual></link></model>\n")
 
@@ -421,7 +426,7 @@ def sdf_box(b: Box):
     if b.kind == "push":
         m, h = 0.3, z1 - z0
         inertia = (m * (b.sy ** 2 + h * h) / 12, m * (b.sx ** 2 + h * h) / 12, m * (b.sx ** 2 + b.sy ** 2) / 12)
-        return _model(b.name, pose, geo, "Wood", static=False, mass=m, inertia=inertia)
+        return _model(b.name, pose, geo, "Wood", static=False, mass=m, inertia=inertia, mu=PUSH_MU)
     return _model(b.name, pose, geo, "Grey" if b.kind == "wall" else "DarkGrey")
 
 

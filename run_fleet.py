@@ -92,8 +92,7 @@ def nav2_params(cfg):
     ctl = p["controller_server"]["ros__parameters"]
     goal = ctl["general_goal_checker"]
     goal.update(xy_goal_tolerance=0.1, yaw_goal_tolerance=6.3)
-    # Turn towards the path, then drive at a constant speed: what the planner assumes (1 cell per tick). The default
-    # controller (DWB) stood still for a quarter of an episode when the path started behind or beside the car.
+    # Turn towards the path, then drive at a constant speed: what the planner assumes (1 cell per tick).
     ctl["FollowPath"] = {
         "plugin": "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController",
         "desired_linear_vel": 0.26, "lookahead_dist": 0.35, "min_lookahead_dist": 0.25, "max_lookahead_dist": 0.5,

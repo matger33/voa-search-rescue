@@ -183,7 +183,7 @@ Status as of 2026-11-19: implemented and running in Gazebo: the car searches for
 
 **Full-Information is adapted, on purpose.** In Goshen & Keren the agent plans as if it saw the sampled state. Here all help *is information*, so that agent gains nothing from it and VOA would always be exactly 0. Our version keeps the deterministic, optimal, per-world plan, but the car may only drive directly to victims **marked in its map**, lands off by its error, and must sweep for the others. This deserves a sentence in the thesis.
 
-**Gazebo:** the drone flies at 0.9 m, above the walls, as in the planners' world and the proposal, so it needs no SLAM or Nav2 of its own (the lost version flew at 0.3 m with both). The car's wheel size in `gazebo_control.xacro` now matches the model (it drove at 2/3 of the commanded speed), and Nav2 uses Regulated Pure Pursuit: with the default controller the car stood still for 26% of a full episode and drove 0.58 cells per tick; the planner assumes 1.
+**Gazebo:** the drone flies at 0.9 m, above the walls, as in the planners' world and the proposal, so it needs no SLAM or Nav2 of its own (the lost version flew at 0.3 m with both). The car's wheel size in `gazebo_control.xacro` now matches the model (it drove at 2/3 of the commanded speed), and the pushable box of level 3 slides easily (friction 0.05). With normal friction the wheels slipped while pushing it (0.02 m/s when told 0.26), which cost a third of an episode, while the planners assume the box costs nothing. Nav2 uses Regulated Pure Pursuit, which turns towards the path and then drives at a constant speed.
 
 **Validation against the proposal's Table 1** (`experiments/validate_table1.yaml`, level 3, 40 worlds; the maps differ, so only averages and gaps compare):
 
