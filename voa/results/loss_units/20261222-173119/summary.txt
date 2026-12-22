@@ -1,0 +1,10 @@
+
+Level 3, 20x20 cells (1x1 maps), drone starts next to the car, 40 worlds
+  model               mean J        ΔJ vs rule_d0.5  better/same/worse  rescued  helps/ep  LOC/POI/BOTH  ms/decision  s/episode
+  rule_d0.5            691.5                      —                        3.15       7.0      236/40/3          204       21.3
+  voa                  651.8         -39.8 ±   20.2            28/0/12     3.52       5.6     123/15/85          769       53.3
+  voa_free             644.5         -47.0 ±   19.3            28/0/12     3.58       5.6     127/18/79          733       51.1
+  model vs model (ΔJ = first - second; better/same/worse for the first):
+    voa vs voa_free                        +7.2 ±    5.3   2/35/3
+
+Total 861 s wall, 5026 s of episode time (6 job(s))

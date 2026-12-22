@@ -1,0 +1,7238 @@
+[
+ {
+  "policy": "threshold",
+  "world": 0,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 565.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 5,
+  "helps_poi": 0,
+  "helps_both": 1,
+  "help_log": [
+   [
+    30,
+    "HELP_BOTH",
+    2,
+    0.901511512178975
+   ],
+   [
+    62,
+    "HELP_LOC",
+    0,
+    0.21961670515183762
+   ],
+   [
+    98,
+    "HELP_LOC",
+    0,
+    0.590161504423647
+   ],
+   [
+    126,
+    "HELP_LOC",
+    0,
+    0.7485631831934221
+   ],
+   [
+    155,
+    "HELP_LOC",
+    0,
+    0.6434987734821924
+   ],
+   [
+    182,
+    "HELP_LOC",
+    0,
+    0.09553262880364068
+   ]
+  ],
+  "max_car_error": 0.989002393907904,
+  "car_decisions": 36,
+  "drone_decisions": 58,
+  "drone_ms": 171.26556579305858,
+  "wall_s": 18.420851945877075,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 0,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 454.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 3,
+  "helps_poi": 1,
+  "helps_both": 2,
+  "help_log": [
+   [
+    21,
+    "SHARE_DATA",
+    1,
+    0.7383113375237196
+   ],
+   [
+    29,
+    "HELP_BOTH",
+    1,
+    0.8998457629795349
+   ],
+   [
+    40,
+    "HELP_BOTH",
+    1,
+    0.45648789057563666
+   ],
+   [
+    77,
+    "HELP_LOC",
+    0,
+    0.10235241871907602
+   ],
+   [
+    111,
+    "HELP_LOC",
+    0,
+    0.7743026093011486
+   ],
+   [
+    165,
+    "HELP_LOC",
+    0,
+    0.07898059289351528
+   ]
+  ],
+  "max_car_error": 0.9502392705839153,
+  "car_decisions": 36,
+  "drone_decisions": 58,
+  "drone_ms": 589.6753346033651,
+  "wall_s": 41.40120244026184,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 0,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 454.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 3,
+  "helps_poi": 1,
+  "helps_both": 2,
+  "help_log": [
+   [
+    21,
+    "SHARE_DATA",
+    1,
+    0.7383113375237196
+   ],
+   [
+    29,
+    "HELP_BOTH",
+    1,
+    0.8998457629795349
+   ],
+   [
+    40,
+    "HELP_BOTH",
+    1,
+    0.45648789057563666
+   ],
+   [
+    77,
+    "HELP_LOC",
+    0,
+    0.10235241871907602
+   ],
+   [
+    111,
+    "HELP_LOC",
+    0,
+    0.7743026093011486
+   ],
+   [
+    165,
+    "HELP_LOC",
+    0,
+    0.07898059289351528
+   ]
+  ],
+  "max_car_error": 0.9502392705839153,
+  "car_decisions": 36,
+  "drone_decisions": 58,
+  "drone_ms": 596.235526482846,
+  "wall_s": 42.004281997680664,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 1,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 655.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    34,
+    "HELP_LOC",
+    0,
+    0.5902620509515693
+   ],
+   [
+    65,
+    "HELP_LOC",
+    0,
+    0.5127009427297803
+   ],
+   [
+    74,
+    "SHARE_DATA",
+    2,
+    0.17249989689275694
+   ],
+   [
+    95,
+    "HELP_LOC",
+    0,
+    0.8294157015306428
+   ],
+   [
+    124,
+    "HELP_LOC",
+    0,
+    0.46143142310746765
+   ],
+   [
+    154,
+    "HELP_LOC",
+    0,
+    0.8647598119150133
+   ],
+   [
+    185,
+    "HELP_LOC",
+    0,
+    1.1259941634606572
+   ]
+  ],
+  "max_car_error": 1.1909844477497171,
+  "car_decisions": 34,
+  "drone_decisions": 60,
+  "drone_ms": 179.1509846999058,
+  "wall_s": 19.742432355880737,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 1,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 532.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 4,
+  "helps_loc": 1,
+  "helps_poi": 2,
+  "helps_both": 1,
+  "help_log": [
+   [
+    2,
+    "SHARE_DATA",
+    1,
+    0.16493329884300717
+   ],
+   [
+    30,
+    "SHARE_DATA",
+    1,
+    0.7585988654952005
+   ],
+   [
+    93,
+    "HELP_BOTH",
+    1,
+    1.0258023869734034
+   ],
+   [
+    112,
+    "HELP_LOC",
+    0,
+    0.8016650643737501
+   ]
+  ],
+  "max_car_error": 2.266895959746289,
+  "car_decisions": 31,
+  "drone_decisions": 59,
+  "drone_ms": 686.2446437966262,
+  "wall_s": 47.968284130096436,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 1,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 532.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 4,
+  "helps_loc": 1,
+  "helps_poi": 2,
+  "helps_both": 1,
+  "help_log": [
+   [
+    2,
+    "SHARE_DATA",
+    1,
+    0.16493329884300717
+   ],
+   [
+    30,
+    "SHARE_DATA",
+    1,
+    0.7585988654952005
+   ],
+   [
+    93,
+    "HELP_BOTH",
+    1,
+    1.0258023869734034
+   ],
+   [
+    112,
+    "HELP_LOC",
+    0,
+    0.8016650643737501
+   ]
+  ],
+  "max_car_error": 2.266895959746289,
+  "car_decisions": 31,
+  "drone_decisions": 59,
+  "drone_ms": 678.880929610294,
+  "wall_s": 47.677276849746704,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 2,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 515.0,
+  "rescued": 5,
+  "n_victims": 5,
+  "t_end": 160,
+  "helps": 6,
+  "helps_loc": 5,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    29,
+    "HELP_LOC",
+    0,
+    0.5716281383470325
+   ],
+   [
+    57,
+    "HELP_LOC",
+    0,
+    0.18099307515576185
+   ],
+   [
+    86,
+    "HELP_LOC",
+    0,
+    0.9849224273377172
+   ],
+   [
+    87,
+    "SHARE_DATA",
+    2,
+    0.21662916017698758
+   ],
+   [
+    117,
+    "HELP_LOC",
+    0,
+    1.4991651114102942
+   ],
+   [
+    144,
+    "HELP_LOC",
+    0,
+    0.7308468316649166
+   ]
+  ],
+  "max_car_error": 1.5377322912065159,
+  "car_decisions": 30,
+  "drone_decisions": 51,
+  "drone_ms": 216.38136652950826,
+  "wall_s": 18.741175889968872,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 2,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 686.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 3,
+  "helps_poi": 1,
+  "helps_both": 2,
+  "help_log": [
+   [
+    13,
+    "SHARE_DATA",
+    1,
+    0.15857154197804418
+   ],
+   [
+    26,
+    "HELP_BOTH",
+    1,
+    0.37709460092039687
+   ],
+   [
+    47,
+    "HELP_LOC",
+    0,
+    0.28070386146600723
+   ],
+   [
+    76,
+    "HELP_LOC",
+    0,
+    0.7192508799741856
+   ],
+   [
+    132,
+    "HELP_LOC",
+    0,
+    1.8452117685092124
+   ],
+   [
+    176,
+    "HELP_BOTH",
+    1,
+    0.5206714499633639
+   ]
+  ],
+  "max_car_error": 1.965971504582159,
+  "car_decisions": 34,
+  "drone_decisions": 58,
+  "drone_ms": 616.5032896034094,
+  "wall_s": 44.10718488693237,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 2,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 601.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 4,
+  "helps_poi": 1,
+  "helps_both": 2,
+  "help_log": [
+   [
+    6,
+    "HELP_LOC",
+    0,
+    0.2514889869082524
+   ],
+   [
+    21,
+    "SHARE_DATA",
+    1,
+    0.4079960664173628
+   ],
+   [
+    38,
+    "HELP_LOC",
+    0,
+    0.7823528483448011
+   ],
+   [
+    59,
+    "HELP_LOC",
+    0,
+    0.6551914651440899
+   ],
+   [
+    79,
+    "HELP_BOTH",
+    1,
+    0.4644600339633692
+   ],
+   [
+    102,
+    "HELP_LOC",
+    0,
+    0.8507259241552894
+   ],
+   [
+    135,
+    "HELP_BOTH",
+    1,
+    1.5393007219404533
+   ]
+  ],
+  "max_car_error": 1.447096393080193,
+  "car_decisions": 32,
+  "drone_decisions": 61,
+  "drone_ms": 540.7229735080706,
+  "wall_s": 40.982858419418335,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 3,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 599.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    30,
+    "HELP_LOC",
+    0,
+    1.9041942683976507
+   ],
+   [
+    61,
+    "HELP_LOC",
+    0,
+    0.6760597955133075
+   ],
+   [
+    84,
+    "SHARE_DATA",
+    2,
+    0.7859575804188852
+   ],
+   [
+    91,
+    "HELP_LOC",
+    0,
+    0.3666231586782004
+   ],
+   [
+    118,
+    "HELP_LOC",
+    0,
+    0.39162506442492606
+   ],
+   [
+    148,
+    "HELP_LOC",
+    0,
+    0.698292815170564
+   ],
+   [
+    179,
+    "HELP_LOC",
+    0,
+    0.7621244742133159
+   ]
+  ],
+  "max_car_error": 1.710084648937868,
+  "car_decisions": 35,
+  "drone_decisions": 60,
+  "drone_ms": 170.5546825833456,
+  "wall_s": 18.739518880844116,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 3,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 785.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 4,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    21,
+    "HELP_LOC",
+    0,
+    1.129744659309274
+   ],
+   [
+    32,
+    "HELP_LOC",
+    0,
+    0.7970206709971813
+   ],
+   [
+    69,
+    "HELP_BOTH",
+    1,
+    0.5477463797843878
+   ],
+   [
+    89,
+    "HELP_BOTH",
+    1,
+    0.21877585917232137
+   ],
+   [
+    123,
+    "HELP_LOC",
+    0,
+    0.18956393773609434
+   ],
+   [
+    152,
+    "HELP_LOC",
+    0,
+    0.6852146612319325
+   ]
+  ],
+  "max_car_error": 1.1205656110852098,
+  "car_decisions": 29,
+  "drone_decisions": 57,
+  "drone_ms": 719.3366623509255,
+  "wall_s": 48.68209505081177,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 3,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 640.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 5,
+  "helps_loc": 4,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    20,
+    "HELP_LOC",
+    0,
+    1.1205656110852098
+   ],
+   [
+    31,
+    "SHARE_DATA",
+    1,
+    0.8891667966563387
+   ],
+   [
+    51,
+    "HELP_LOC",
+    0,
+    0.35096501299736693
+   ],
+   [
+    80,
+    "HELP_LOC",
+    0,
+    0.9871505081360515
+   ],
+   [
+    118,
+    "HELP_LOC",
+    0,
+    0.19900879335302368
+   ]
+  ],
+  "max_car_error": 1.704141507642447,
+  "car_decisions": 32,
+  "drone_decisions": 59,
+  "drone_ms": 642.477314186458,
+  "wall_s": 45.514479637145996,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 4,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 743.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 8,
+  "helps_loc": 6,
+  "helps_poi": 2,
+  "helps_both": 0,
+  "help_log": [
+   [
+    29,
+    "HELP_LOC",
+    0,
+    0.7400737152592662
+   ],
+   [
+    46,
+    "SHARE_DATA",
+    2,
+    0.9936003001383098
+   ],
+   [
+    59,
+    "HELP_LOC",
+    0,
+    0.7072108464083406
+   ],
+   [
+    88,
+    "HELP_LOC",
+    0,
+    0.3640651984841535
+   ],
+   [
+    98,
+    "SHARE_DATA",
+    2,
+    0.5920757294085337
+   ],
+   [
+    118,
+    "HELP_LOC",
+    0,
+    1.0936175110677253
+   ],
+   [
+    150,
+    "HELP_LOC",
+    0,
+    0.5829070644104505
+   ],
+   [
+    180,
+    "HELP_LOC",
+    0,
+    0.680903486053351
+   ]
+  ],
+  "max_car_error": 1.2148179409854916,
+  "car_decisions": 36,
+  "drone_decisions": 64,
+  "drone_ms": 181.48762781257233,
+  "wall_s": 20.413869619369507,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 4,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 710.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 4,
+  "helps_loc": 2,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    12,
+    "HELP_BOTH",
+    1,
+    0.38749515912069465
+   ],
+   [
+    37,
+    "HELP_LOC",
+    0,
+    1.0971605982344514
+   ],
+   [
+    101,
+    "HELP_LOC",
+    0,
+    1.3138884749433626
+   ],
+   [
+    117,
+    "HELP_BOTH",
+    2,
+    0.8018489446235161
+   ]
+  ],
+  "max_car_error": 1.3374322497919804,
+  "car_decisions": 29,
+  "drone_decisions": 58,
+  "drone_ms": 735.397464206879,
+  "wall_s": 50.38253378868103,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 4,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 710.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 4,
+  "helps_loc": 2,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    12,
+    "HELP_BOTH",
+    1,
+    0.38749515912069465
+   ],
+   [
+    37,
+    "HELP_LOC",
+    0,
+    1.0971605982344514
+   ],
+   [
+    101,
+    "HELP_LOC",
+    0,
+    1.3138884749433626
+   ],
+   [
+    117,
+    "HELP_BOTH",
+    2,
+    0.8018489446235161
+   ]
+  ],
+  "max_car_error": 1.3374322497919804,
+  "car_decisions": 29,
+  "drone_decisions": 58,
+  "drone_ms": 718.553715103522,
+  "wall_s": 49.34411120414734,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 5,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 545.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    32,
+    "HELP_LOC",
+    0,
+    0.10280296331722853
+   ],
+   [
+    42,
+    "SHARE_DATA",
+    2,
+    0.21361137342601266
+   ],
+   [
+    64,
+    "HELP_LOC",
+    0,
+    0.13821044576474797
+   ],
+   [
+    93,
+    "HELP_LOC",
+    0,
+    0.7318683130412217
+   ],
+   [
+    123,
+    "HELP_LOC",
+    0,
+    0.8148464212224766
+   ],
+   [
+    154,
+    "HELP_LOC",
+    0,
+    1.0839350102260314
+   ],
+   [
+    183,
+    "HELP_LOC",
+    0,
+    0.658900740266174
+   ]
+  ],
+  "max_car_error": 1.1934821587384659,
+  "car_decisions": 29,
+  "drone_decisions": 57,
+  "drone_ms": 177.72688778958374,
+  "wall_s": 17.23436689376831,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 5,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 690.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 0,
+  "helps_both": 1,
+  "help_log": [
+   [
+    33,
+    "HELP_LOC",
+    0,
+    0.4218659535222239
+   ],
+   [
+    71,
+    "HELP_BOTH",
+    0,
+    0.367927826389597
+   ],
+   [
+    88,
+    "HELP_LOC",
+    0,
+    1.0110339912560948
+   ],
+   [
+    105,
+    "HELP_LOC",
+    0,
+    0.1352441548174811
+   ],
+   [
+    133,
+    "HELP_LOC",
+    0,
+    0.7264423602125756
+   ],
+   [
+    149,
+    "HELP_LOC",
+    0,
+    0.9689445279963891
+   ],
+   [
+    161,
+    "HELP_LOC",
+    0,
+    0.44860306375488557
+   ]
+  ],
+  "max_car_error": 1.073696552385864,
+  "car_decisions": 33,
+  "drone_decisions": 53,
+  "drone_ms": 768.3133539813186,
+  "wall_s": 48.91153359413147,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 5,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 690.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 0,
+  "helps_both": 1,
+  "help_log": [
+   [
+    33,
+    "HELP_LOC",
+    0,
+    0.4218659535222239
+   ],
+   [
+    71,
+    "HELP_BOTH",
+    0,
+    0.367927826389597
+   ],
+   [
+    88,
+    "HELP_LOC",
+    0,
+    1.0110339912560948
+   ],
+   [
+    105,
+    "HELP_LOC",
+    0,
+    0.1352441548174811
+   ],
+   [
+    133,
+    "HELP_LOC",
+    0,
+    0.7264423602125756
+   ],
+   [
+    149,
+    "HELP_LOC",
+    0,
+    0.9689445279963891
+   ],
+   [
+    161,
+    "HELP_LOC",
+    0,
+    0.44860306375488557
+   ]
+  ],
+  "max_car_error": 1.073696552385864,
+  "car_decisions": 33,
+  "drone_decisions": 53,
+  "drone_ms": 734.7624447170089,
+  "wall_s": 46.973954916000366,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 6,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 902.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    28,
+    "HELP_LOC",
+    0,
+    0.5775152463242289
+   ],
+   [
+    59,
+    "HELP_LOC",
+    0,
+    0.44645420666710767
+   ],
+   [
+    75,
+    "SHARE_DATA",
+    2,
+    0.3022405118435015
+   ],
+   [
+    87,
+    "HELP_LOC",
+    0,
+    0.4752783730140094
+   ],
+   [
+    115,
+    "HELP_LOC",
+    0,
+    0.3846964442232832
+   ],
+   [
+    144,
+    "HELP_LOC",
+    0,
+    0.5774353054403283
+   ],
+   [
+    178,
+    "HELP_LOC",
+    0,
+    1.776432513016882
+   ]
+  ],
+  "max_car_error": 1.8312786351113457,
+  "car_decisions": 34,
+  "drone_decisions": 58,
+  "drone_ms": 174.90065732745907,
+  "wall_s": 17.793365001678467,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 6,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 707.0,
+  "rescued": 5,
+  "n_victims": 5,
+  "t_end": 195,
+  "helps": 7,
+  "helps_loc": 3,
+  "helps_poi": 1,
+  "helps_both": 3,
+  "help_log": [
+   [
+    16,
+    "HELP_BOTH",
+    1,
+    0.737353690592378
+   ],
+   [
+    37,
+    "HELP_LOC",
+    0,
+    0.2117566903989437
+   ],
+   [
+    68,
+    "SHARE_DATA",
+    1,
+    0.06488369133160819
+   ],
+   [
+    83,
+    "HELP_BOTH",
+    1,
+    0.35655332317747496
+   ],
+   [
+    105,
+    "HELP_LOC",
+    0,
+    0.2884399369996409
+   ],
+   [
+    125,
+    "HELP_BOTH",
+    1,
+    0.4867874897248355
+   ],
+   [
+    184,
+    "HELP_LOC",
+    0,
+    2.064839683224166
+   ]
+  ],
+  "max_car_error": 2.181177376690052,
+  "car_decisions": 32,
+  "drone_decisions": 59,
+  "drone_ms": 686.0342355084867,
+  "wall_s": 48.548189878463745,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 6,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 707.0,
+  "rescued": 5,
+  "n_victims": 5,
+  "t_end": 195,
+  "helps": 7,
+  "helps_loc": 3,
+  "helps_poi": 1,
+  "helps_both": 3,
+  "help_log": [
+   [
+    16,
+    "HELP_BOTH",
+    1,
+    0.737353690592378
+   ],
+   [
+    37,
+    "HELP_LOC",
+    0,
+    0.2117566903989437
+   ],
+   [
+    68,
+    "SHARE_DATA",
+    1,
+    0.06488369133160819
+   ],
+   [
+    83,
+    "HELP_BOTH",
+    1,
+    0.35655332317747496
+   ],
+   [
+    105,
+    "HELP_LOC",
+    0,
+    0.2884399369996409
+   ],
+   [
+    125,
+    "HELP_BOTH",
+    1,
+    0.4867874897248355
+   ],
+   [
+    184,
+    "HELP_LOC",
+    0,
+    2.064839683224166
+   ]
+  ],
+  "max_car_error": 2.181177376690052,
+  "car_decisions": 32,
+  "drone_decisions": 59,
+  "drone_ms": 670.9483275085173,
+  "wall_s": 47.57770657539368,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 7,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 765.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    30,
+    "HELP_LOC",
+    0,
+    0.9780035560502958
+   ],
+   [
+    63,
+    "HELP_LOC",
+    0,
+    0.4435048291820165
+   ],
+   [
+    95,
+    "HELP_LOC",
+    0,
+    0.20470033506832325
+   ],
+   [
+    125,
+    "HELP_LOC",
+    0,
+    0.9057460240377646
+   ],
+   [
+    139,
+    "SHARE_DATA",
+    2,
+    0.6283670140241157
+   ],
+   [
+    153,
+    "HELP_LOC",
+    0,
+    0.28918246153891697
+   ],
+   [
+    184,
+    "HELP_LOC",
+    0,
+    0.7944499154894362
+   ]
+  ],
+  "max_car_error": 1.1405844946800645,
+  "car_decisions": 32,
+  "drone_decisions": 61,
+  "drone_ms": 173.52086959011206,
+  "wall_s": 18.21092200279236,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 7,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 467.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 3,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    11,
+    "HELP_BOTH",
+    1,
+    0.7531233429658007
+   ],
+   [
+    32,
+    "HELP_BOTH",
+    1,
+    0.8652762399975831
+   ],
+   [
+    44,
+    "HELP_BOTH",
+    1,
+    0.3690898723937252
+   ],
+   [
+    60,
+    "HELP_LOC",
+    0,
+    0.07595496745744858
+   ],
+   [
+    101,
+    "HELP_LOC",
+    0,
+    0.34160398157986316
+   ],
+   [
+    143,
+    "HELP_LOC",
+    0,
+    0.7255611051484641
+   ]
+  ],
+  "max_car_error": 1.617303155230932,
+  "car_decisions": 32,
+  "drone_decisions": 57,
+  "drone_ms": 624.6698809473744,
+  "wall_s": 43.71308255195618,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 7,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 467.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 3,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    11,
+    "HELP_BOTH",
+    1,
+    0.7531233429658007
+   ],
+   [
+    32,
+    "HELP_BOTH",
+    1,
+    0.8652762399975831
+   ],
+   [
+    44,
+    "HELP_BOTH",
+    1,
+    0.3690898723937252
+   ],
+   [
+    60,
+    "HELP_LOC",
+    0,
+    0.07595496745744858
+   ],
+   [
+    101,
+    "HELP_LOC",
+    0,
+    0.34160398157986316
+   ],
+   [
+    143,
+    "HELP_LOC",
+    0,
+    0.7255611051484641
+   ]
+  ],
+  "max_car_error": 1.617303155230932,
+  "car_decisions": 32,
+  "drone_decisions": 57,
+  "drone_ms": 608.7862321228546,
+  "wall_s": 42.721447229385376,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 8,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 721.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    23,
+    "SHARE_DATA",
+    2,
+    1.2907348967372387
+   ],
+   [
+    33,
+    "HELP_LOC",
+    0,
+    1.7456526376682853
+   ],
+   [
+    61,
+    "HELP_LOC",
+    0,
+    0.3596981793953598
+   ],
+   [
+    93,
+    "HELP_LOC",
+    0,
+    0.5314931743937809
+   ],
+   [
+    125,
+    "HELP_LOC",
+    0,
+    0.7768088501232182
+   ],
+   [
+    159,
+    "HELP_LOC",
+    0,
+    0.057162864771233855
+   ],
+   [
+    188,
+    "HELP_LOC",
+    0,
+    0.7130917450713833
+   ]
+  ],
+  "max_car_error": 1.6839382194178976,
+  "car_decisions": 34,
+  "drone_decisions": 55,
+  "drone_ms": 171.6501380180654,
+  "wall_s": 17.882282733917236,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 8,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 680.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 5,
+  "helps_loc": 1,
+  "helps_poi": 1,
+  "helps_both": 3,
+  "help_log": [
+   [
+    16,
+    "HELP_BOTH",
+    1,
+    0.9724766776072266
+   ],
+   [
+    31,
+    "SHARE_DATA",
+    1,
+    0.9418138893980155
+   ],
+   [
+    52,
+    "HELP_BOTH",
+    0,
+    1.2858103766317184
+   ],
+   [
+    86,
+    "HELP_BOTH",
+    1,
+    1.0357436394899338
+   ],
+   [
+    112,
+    "HELP_LOC",
+    0,
+    0.8888244815028967
+   ]
+  ],
+  "max_car_error": 1.533197948539377,
+  "car_decisions": 32,
+  "drone_decisions": 61,
+  "drone_ms": 646.919148770543,
+  "wall_s": 47.74851155281067,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 8,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 680.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 5,
+  "helps_loc": 1,
+  "helps_poi": 1,
+  "helps_both": 3,
+  "help_log": [
+   [
+    16,
+    "HELP_BOTH",
+    1,
+    0.9724766776072266
+   ],
+   [
+    31,
+    "SHARE_DATA",
+    1,
+    0.9418138893980155
+   ],
+   [
+    52,
+    "HELP_BOTH",
+    0,
+    1.2858103766317184
+   ],
+   [
+    86,
+    "HELP_BOTH",
+    1,
+    1.0357436394899338
+   ],
+   [
+    112,
+    "HELP_LOC",
+    0,
+    0.8888244815028967
+   ]
+  ],
+  "max_car_error": 1.533197948539377,
+  "car_decisions": 32,
+  "drone_decisions": 61,
+  "drone_ms": 685.9531621966363,
+  "wall_s": 50.598347902297974,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 9,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 861.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    22,
+    "SHARE_DATA",
+    2,
+    0.3674582180842022
+   ],
+   [
+    29,
+    "HELP_LOC",
+    0,
+    0.790796693279941
+   ],
+   [
+    62,
+    "HELP_LOC",
+    0,
+    0.8432857931995598
+   ],
+   [
+    92,
+    "HELP_LOC",
+    0,
+    0.825695873078319
+   ],
+   [
+    124,
+    "HELP_LOC",
+    0,
+    0.570050627364946
+   ],
+   [
+    155,
+    "HELP_LOC",
+    0,
+    0.4091994309938041
+   ],
+   [
+    187,
+    "HELP_LOC",
+    0,
+    0.6137433180778255
+   ]
+  ],
+  "max_car_error": 1.0509277263764776,
+  "car_decisions": 30,
+  "drone_decisions": 59,
+  "drone_ms": 178.48369050847458,
+  "wall_s": 17.664356470108032,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 9,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 501.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 3,
+  "helps_loc": 1,
+  "helps_poi": 1,
+  "helps_both": 1,
+  "help_log": [
+   [
+    13,
+    "HELP_BOTH",
+    1,
+    0.30184202007904953
+   ],
+   [
+    40,
+    "SHARE_DATA",
+    1,
+    0.205241893470464
+   ],
+   [
+    56,
+    "HELP_LOC",
+    0,
+    0.32584978731176206
+   ]
+  ],
+  "max_car_error": 1.7378976064443896,
+  "car_decisions": 27,
+  "drone_decisions": 57,
+  "drone_ms": 1087.5097599472563,
+  "wall_s": 72.7365255355835,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 9,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 501.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 3,
+  "helps_loc": 1,
+  "helps_poi": 1,
+  "helps_both": 1,
+  "help_log": [
+   [
+    13,
+    "HELP_BOTH",
+    1,
+    0.30184202007904953
+   ],
+   [
+    40,
+    "SHARE_DATA",
+    1,
+    0.205241893470464
+   ],
+   [
+    56,
+    "HELP_LOC",
+    0,
+    0.32584978731176206
+   ]
+  ],
+  "max_car_error": 1.7378976064443896,
+  "car_decisions": 27,
+  "drone_decisions": 57,
+  "drone_ms": 930.7855118245163,
+  "wall_s": 61.745863914489746,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 10,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 626.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    27,
+    "SHARE_DATA",
+    2,
+    0.2137839486326166
+   ],
+   [
+    35,
+    "HELP_LOC",
+    0,
+    0.7184804969472515
+   ],
+   [
+    63,
+    "HELP_LOC",
+    0,
+    1.2873838411286673
+   ],
+   [
+    92,
+    "HELP_LOC",
+    0,
+    0.9698510546113016
+   ],
+   [
+    124,
+    "HELP_LOC",
+    0,
+    0.40385883573302184
+   ],
+   [
+    156,
+    "HELP_LOC",
+    0,
+    0.7541074491116262
+   ],
+   [
+    187,
+    "HELP_LOC",
+    0,
+    0.46879058828109277
+   ]
+  ],
+  "max_car_error": 1.1784972065316237,
+  "car_decisions": 34,
+  "drone_decisions": 62,
+  "drone_ms": 185.7466337097292,
+  "wall_s": 19.638280391693115,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 10,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 648.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 4,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    26,
+    "HELP_LOC",
+    0,
+    0.39563925892683877
+   ],
+   [
+    40,
+    "HELP_LOC",
+    0,
+    0.9457731875259993
+   ],
+   [
+    70,
+    "HELP_BOTH",
+    1,
+    1.4449334073062456
+   ],
+   [
+    83,
+    "HELP_BOTH",
+    0,
+    0.2825393526252193
+   ],
+   [
+    103,
+    "HELP_LOC",
+    0,
+    0.8288182868250138
+   ],
+   [
+    119,
+    "HELP_BOTH",
+    1,
+    0.8512727228009543
+   ],
+   [
+    165,
+    "HELP_LOC",
+    0,
+    0.4910341658337216
+   ]
+  ],
+  "max_car_error": 1.3289154997168446,
+  "car_decisions": 30,
+  "drone_decisions": 57,
+  "drone_ms": 1087.3649492632626,
+  "wall_s": 74.55012035369873,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 10,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 648.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 4,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    26,
+    "HELP_LOC",
+    0,
+    0.39563925892683877
+   ],
+   [
+    40,
+    "HELP_LOC",
+    0,
+    0.9457731875259993
+   ],
+   [
+    70,
+    "HELP_BOTH",
+    1,
+    1.4449334073062456
+   ],
+   [
+    83,
+    "HELP_BOTH",
+    0,
+    0.2825393526252193
+   ],
+   [
+    103,
+    "HELP_LOC",
+    0,
+    0.8288182868250138
+   ],
+   [
+    119,
+    "HELP_BOTH",
+    1,
+    0.8512727228009543
+   ],
+   [
+    165,
+    "HELP_LOC",
+    0,
+    0.4910341658337216
+   ]
+  ],
+  "max_car_error": 1.3289154997168446,
+  "car_decisions": 30,
+  "drone_decisions": 57,
+  "drone_ms": 1019.7492275085991,
+  "wall_s": 70.1993887424469,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 11,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 844.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    31,
+    "HELP_LOC",
+    0,
+    0.6345430991355514
+   ],
+   [
+    65,
+    "HELP_LOC",
+    0,
+    0.696715927871566
+   ],
+   [
+    96,
+    "HELP_LOC",
+    0,
+    1.147396405791428
+   ],
+   [
+    106,
+    "SHARE_DATA",
+    2,
+    0.18485173891020204
+   ],
+   [
+    125,
+    "HELP_LOC",
+    0,
+    0.3650065973640978
+   ],
+   [
+    155,
+    "HELP_LOC",
+    0,
+    1.1237894862561595
+   ],
+   [
+    182,
+    "HELP_LOC",
+    0,
+    0.634154820356629
+   ]
+  ],
+  "max_car_error": 1.4581547053976094,
+  "car_decisions": 33,
+  "drone_decisions": 63,
+  "drone_ms": 327.4914802538935,
+  "wall_s": 34.330459117889404,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 11,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 931.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 8,
+  "helps_loc": 6,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    5,
+    "HELP_BOTH",
+    1,
+    0.1022036927731858
+   ],
+   [
+    41,
+    "HELP_LOC",
+    0,
+    1.001593799922549
+   ],
+   [
+    63,
+    "HELP_LOC",
+    0,
+    0.23087072220538984
+   ],
+   [
+    78,
+    "HELP_LOC",
+    0,
+    0.43370192069778235
+   ],
+   [
+    112,
+    "HELP_LOC",
+    0,
+    0.6308885585233671
+   ],
+   [
+    128,
+    "HELP_BOTH",
+    1,
+    0.17479359567290667
+   ],
+   [
+    153,
+    "HELP_LOC",
+    0,
+    1.289597721604544
+   ],
+   [
+    164,
+    "HELP_LOC",
+    0,
+    0.4015150816915574
+   ]
+  ],
+  "max_car_error": 1.1388586937856047,
+  "car_decisions": 32,
+  "drone_decisions": 56,
+  "drone_ms": 1174.7599744999532,
+  "wall_s": 77.24514365196228,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 11,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 931.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 8,
+  "helps_loc": 6,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    5,
+    "HELP_BOTH",
+    1,
+    0.1022036927731858
+   ],
+   [
+    41,
+    "HELP_LOC",
+    0,
+    1.001593799922549
+   ],
+   [
+    63,
+    "HELP_LOC",
+    0,
+    0.23087072220538984
+   ],
+   [
+    78,
+    "HELP_LOC",
+    0,
+    0.43370192069778235
+   ],
+   [
+    112,
+    "HELP_LOC",
+    0,
+    0.6308885585233671
+   ],
+   [
+    128,
+    "HELP_BOTH",
+    1,
+    0.17479359567290667
+   ],
+   [
+    153,
+    "HELP_LOC",
+    0,
+    1.289597721604544
+   ],
+   [
+    164,
+    "HELP_LOC",
+    0,
+    0.4015150816915574
+   ]
+  ],
+  "max_car_error": 1.1388586937856047,
+  "car_decisions": 32,
+  "drone_decisions": 56,
+  "drone_ms": 956.1877906963089,
+  "wall_s": 63.400649309158325,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 12,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 736.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    27,
+    "SHARE_DATA",
+    2,
+    0.518894199741876
+   ],
+   [
+    28,
+    "HELP_LOC",
+    0,
+    0.639278613750507
+   ],
+   [
+    60,
+    "HELP_LOC",
+    0,
+    0.4099767367132786
+   ],
+   [
+    90,
+    "HELP_LOC",
+    0,
+    0.2666652890239668
+   ],
+   [
+    118,
+    "HELP_LOC",
+    0,
+    0.8693203599714362
+   ],
+   [
+    146,
+    "HELP_LOC",
+    0,
+    0.811270691819734
+   ],
+   [
+    178,
+    "HELP_LOC",
+    0,
+    0.42393828660636296
+   ]
+  ],
+  "max_car_error": 0.9608315208087124,
+  "car_decisions": 29,
+  "drone_decisions": 55,
+  "drone_ms": 277.6094125818252,
+  "wall_s": 26.483139991760254,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 12,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 673.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 3,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    10,
+    "HELP_BOTH",
+    1,
+    0.17955503111985843
+   ],
+   [
+    27,
+    "HELP_BOTH",
+    1,
+    0.5890822540054327
+   ],
+   [
+    37,
+    "HELP_LOC",
+    0,
+    0.1693042867445918
+   ],
+   [
+    49,
+    "HELP_BOTH",
+    1,
+    0.25674038001353117
+   ],
+   [
+    67,
+    "HELP_LOC",
+    0,
+    0.5381855228238156
+   ],
+   [
+    88,
+    "HELP_LOC",
+    0,
+    0.053902643572809224
+   ]
+  ],
+  "max_car_error": 1.0311262515872863,
+  "car_decisions": 31,
+  "drone_decisions": 56,
+  "drone_ms": 714.6703293928697,
+  "wall_s": 48.02030372619629,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 12,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 673.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 3,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    10,
+    "HELP_BOTH",
+    1,
+    0.17955503111985843
+   ],
+   [
+    27,
+    "HELP_BOTH",
+    1,
+    0.5890822540054327
+   ],
+   [
+    37,
+    "HELP_LOC",
+    0,
+    0.1693042867445918
+   ],
+   [
+    49,
+    "HELP_BOTH",
+    1,
+    0.25674038001353117
+   ],
+   [
+    67,
+    "HELP_LOC",
+    0,
+    0.5381855228238156
+   ],
+   [
+    88,
+    "HELP_LOC",
+    0,
+    0.053902643572809224
+   ]
+  ],
+  "max_car_error": 1.0311262515872863,
+  "car_decisions": 31,
+  "drone_decisions": 56,
+  "drone_ms": 635.569921374976,
+  "wall_s": 43.60000729560852,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 13,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 754.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    31,
+    "HELP_LOC",
+    0,
+    0.8000491207067966
+   ],
+   [
+    60,
+    "HELP_LOC",
+    0,
+    0.5344159245883228
+   ],
+   [
+    92,
+    "HELP_LOC",
+    0,
+    0.9857450427496187
+   ],
+   [
+    124,
+    "HELP_LOC",
+    0,
+    1.103079319663591
+   ],
+   [
+    135,
+    "SHARE_DATA",
+    2,
+    0.272925510446598
+   ],
+   [
+    153,
+    "HELP_LOC",
+    0,
+    0.683895660697323
+   ],
+   [
+    185,
+    "HELP_LOC",
+    0,
+    0.27802103895093677
+   ]
+  ],
+  "max_car_error": 1.1990857164938042,
+  "car_decisions": 27,
+  "drone_decisions": 55,
+  "drone_ms": 186.27250823635472,
+  "wall_s": 17.574116230010986,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 13,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 676.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 5,
+  "helps_loc": 2,
+  "helps_poi": 1,
+  "helps_both": 2,
+  "help_log": [
+   [
+    10,
+    "HELP_BOTH",
+    1,
+    0.2724314641587869
+   ],
+   [
+    42,
+    "HELP_BOTH",
+    1,
+    0.9718556145684981
+   ],
+   [
+    80,
+    "HELP_LOC",
+    0,
+    0.6747127976909512
+   ],
+   [
+    115,
+    "SHARE_DATA",
+    1,
+    0.50287766271256
+   ],
+   [
+    137,
+    "HELP_LOC",
+    0,
+    1.062082634308662
+   ]
+  ],
+  "max_car_error": 1.1226461400264343,
+  "car_decisions": 31,
+  "drone_decisions": 54,
+  "drone_ms": 723.2976033889187,
+  "wall_s": 47.16191816329956,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 13,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 676.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 5,
+  "helps_loc": 2,
+  "helps_poi": 1,
+  "helps_both": 2,
+  "help_log": [
+   [
+    10,
+    "HELP_BOTH",
+    1,
+    0.2724314641587869
+   ],
+   [
+    42,
+    "HELP_BOTH",
+    1,
+    0.9718556145684981
+   ],
+   [
+    80,
+    "HELP_LOC",
+    0,
+    0.6747127976909512
+   ],
+   [
+    115,
+    "SHARE_DATA",
+    1,
+    0.50287766271256
+   ],
+   [
+    137,
+    "HELP_LOC",
+    0,
+    1.062082634308662
+   ]
+  ],
+  "max_car_error": 1.1226461400264343,
+  "car_decisions": 31,
+  "drone_decisions": 54,
+  "drone_ms": 712.3940350925463,
+  "wall_s": 46.54769420623779,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 14,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 722.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    29,
+    "HELP_LOC",
+    0,
+    1.0972031522531893
+   ],
+   [
+    58,
+    "HELP_LOC",
+    0,
+    0.9211190822610563
+   ],
+   [
+    88,
+    "HELP_LOC",
+    0,
+    0.3229674440285038
+   ],
+   [
+    104,
+    "SHARE_DATA",
+    2,
+    0.30013788728253965
+   ],
+   [
+    117,
+    "HELP_LOC",
+    0,
+    0.6655028663408339
+   ],
+   [
+    145,
+    "HELP_LOC",
+    0,
+    0.5414024877119693
+   ],
+   [
+    174,
+    "HELP_LOC",
+    0,
+    0.24673156808295676
+   ]
+  ],
+  "max_car_error": 1.329879957807601,
+  "car_decisions": 31,
+  "drone_decisions": 58,
+  "drone_ms": 177.18902800001598,
+  "wall_s": 17.760189533233643,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 14,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 779.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 5,
+  "helps_poi": 1,
+  "helps_both": 1,
+  "help_log": [
+   [
+    12,
+    "SHARE_DATA",
+    1,
+    0.6318905439844362
+   ],
+   [
+    43,
+    "HELP_LOC",
+    0,
+    1.2525855695421866
+   ],
+   [
+    61,
+    "HELP_BOTH",
+    1,
+    0.317716032782939
+   ],
+   [
+    75,
+    "HELP_LOC",
+    0,
+    0.4555787957651688
+   ],
+   [
+    95,
+    "HELP_LOC",
+    0,
+    0.29126794152585433
+   ],
+   [
+    123,
+    "HELP_LOC",
+    0,
+    0.9603909533722655
+   ],
+   [
+    172,
+    "HELP_LOC",
+    0,
+    0.4459062115008499
+   ]
+  ],
+  "max_car_error": 1.3215499094539178,
+  "car_decisions": 31,
+  "drone_decisions": 56,
+  "drone_ms": 605.981861285792,
+  "wall_s": 41.17093324661255,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 14,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 779.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 5,
+  "helps_poi": 1,
+  "helps_both": 1,
+  "help_log": [
+   [
+    12,
+    "SHARE_DATA",
+    1,
+    0.6318905439844362
+   ],
+   [
+    43,
+    "HELP_LOC",
+    0,
+    1.2525855695421866
+   ],
+   [
+    61,
+    "HELP_BOTH",
+    1,
+    0.317716032782939
+   ],
+   [
+    75,
+    "HELP_LOC",
+    0,
+    0.4555787957651688
+   ],
+   [
+    95,
+    "HELP_LOC",
+    0,
+    0.29126794152585433
+   ],
+   [
+    123,
+    "HELP_LOC",
+    0,
+    0.9603909533722655
+   ],
+   [
+    172,
+    "HELP_LOC",
+    0,
+    0.4459062115008499
+   ]
+  ],
+  "max_car_error": 1.3215499094539178,
+  "car_decisions": 31,
+  "drone_decisions": 56,
+  "drone_ms": 601.9895901786834,
+  "wall_s": 40.9928617477417,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 15,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 735.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    18,
+    "SHARE_DATA",
+    2,
+    0.36550061456733984
+   ],
+   [
+    27,
+    "HELP_LOC",
+    0,
+    0.41594339783098433
+   ],
+   [
+    56,
+    "HELP_LOC",
+    0,
+    0.8811480823374831
+   ],
+   [
+    85,
+    "HELP_LOC",
+    0,
+    0.4242820068488932
+   ],
+   [
+    118,
+    "HELP_LOC",
+    0,
+    0.40264482413336367
+   ],
+   [
+    150,
+    "HELP_LOC",
+    0,
+    1.2090637001077063
+   ],
+   [
+    179,
+    "HELP_LOC",
+    0,
+    0.45703800011690443
+   ]
+  ],
+  "max_car_error": 1.2026688693419585,
+  "car_decisions": 34,
+  "drone_decisions": 59,
+  "drone_ms": 182.12743284764935,
+  "wall_s": 18.774638414382935,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 15,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 859.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 4,
+  "helps_loc": 1,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    46,
+    "HELP_BOTH",
+    1,
+    0.5434746157236726
+   ],
+   [
+    59,
+    "HELP_BOTH",
+    1,
+    0.27628844042492334
+   ],
+   [
+    107,
+    "HELP_LOC",
+    0,
+    0.6054328257248304
+   ],
+   [
+    176,
+    "HELP_BOTH",
+    1,
+    2.565893023822332
+   ]
+  ],
+  "max_car_error": 2.6857454315583653,
+  "car_decisions": 30,
+  "drone_decisions": 57,
+  "drone_ms": 757.0835832103879,
+  "wall_s": 50.370139598846436,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 15,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 859.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 4,
+  "helps_loc": 1,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    46,
+    "HELP_BOTH",
+    1,
+    0.5434746157236726
+   ],
+   [
+    59,
+    "HELP_BOTH",
+    1,
+    0.27628844042492334
+   ],
+   [
+    107,
+    "HELP_LOC",
+    0,
+    0.6054328257248304
+   ],
+   [
+    176,
+    "HELP_BOTH",
+    1,
+    2.565893023822332
+   ]
+  ],
+  "max_car_error": 2.6857454315583653,
+  "car_decisions": 30,
+  "drone_decisions": 57,
+  "drone_ms": 743.1467662279732,
+  "wall_s": 49.77476119995117,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 16,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 712.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    22,
+    "SHARE_DATA",
+    2,
+    0.4636754844303854
+   ],
+   [
+    30,
+    "HELP_LOC",
+    0,
+    0.2808474873357255
+   ],
+   [
+    61,
+    "HELP_LOC",
+    0,
+    0.7280480896567992
+   ],
+   [
+    92,
+    "HELP_LOC",
+    0,
+    0.4974021955631397
+   ],
+   [
+    126,
+    "HELP_LOC",
+    0,
+    0.4727151710117156
+   ],
+   [
+    157,
+    "HELP_LOC",
+    0,
+    0.19652837923280786
+   ],
+   [
+    186,
+    "HELP_LOC",
+    0,
+    1.048611582972919
+   ]
+  ],
+  "max_car_error": 1.0700083848484174,
+  "car_decisions": 30,
+  "drone_decisions": 57,
+  "drone_ms": 176.80667345612483,
+  "wall_s": 17.49653196334839,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 16,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 717.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 5,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    15,
+    "HELP_BOTH",
+    2,
+    0.5853491512982522
+   ],
+   [
+    27,
+    "HELP_LOC",
+    0,
+    0.6314719196876343
+   ],
+   [
+    52,
+    "HELP_LOC",
+    0,
+    0.515238308071745
+   ],
+   [
+    76,
+    "HELP_BOTH",
+    1,
+    0.3165750618428497
+   ],
+   [
+    94,
+    "HELP_LOC",
+    0,
+    0.4945631347470535
+   ],
+   [
+    135,
+    "HELP_LOC",
+    0,
+    0.5890579011415316
+   ],
+   [
+    157,
+    "HELP_LOC",
+    0,
+    0.5233430485430886
+   ]
+  ],
+  "max_car_error": 1.2104182725710428,
+  "car_decisions": 31,
+  "drone_decisions": 58,
+  "drone_ms": 676.8525412415266,
+  "wall_s": 46.38972043991089,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 16,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 717.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 5,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    15,
+    "HELP_BOTH",
+    2,
+    0.5853491512982522
+   ],
+   [
+    27,
+    "HELP_LOC",
+    0,
+    0.6314719196876343
+   ],
+   [
+    52,
+    "HELP_LOC",
+    0,
+    0.515238308071745
+   ],
+   [
+    76,
+    "HELP_BOTH",
+    1,
+    0.3165750618428497
+   ],
+   [
+    94,
+    "HELP_LOC",
+    0,
+    0.4945631347470535
+   ],
+   [
+    135,
+    "HELP_LOC",
+    0,
+    0.5890579011415316
+   ],
+   [
+    157,
+    "HELP_LOC",
+    0,
+    0.5233430485430886
+   ]
+  ],
+  "max_car_error": 1.2104182725710428,
+  "car_decisions": 31,
+  "drone_decisions": 58,
+  "drone_ms": 688.7234406895317,
+  "wall_s": 47.20897078514099,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 17,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 910.0,
+  "rescued": 1,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    28,
+    "HELP_LOC",
+    0,
+    0.22102296868638469
+   ],
+   [
+    58,
+    "HELP_LOC",
+    0,
+    0.8494209372465109
+   ],
+   [
+    88,
+    "HELP_LOC",
+    0,
+    0.7832590097804545
+   ],
+   [
+    100,
+    "SHARE_DATA",
+    2,
+    0.21481060690353831
+   ],
+   [
+    118,
+    "HELP_LOC",
+    0,
+    0.3059603526788476
+   ],
+   [
+    148,
+    "HELP_LOC",
+    0,
+    0.5599204176500057
+   ],
+   [
+    176,
+    "HELP_LOC",
+    0,
+    0.5276587549650432
+   ]
+  ],
+  "max_car_error": 1.033498173016231,
+  "car_decisions": 27,
+  "drone_decisions": 59,
+  "drone_ms": 183.9156600509973,
+  "wall_s": 18.15047526359558,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 17,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 880.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 3,
+  "helps_poi": 0,
+  "helps_both": 4,
+  "help_log": [
+   [
+    34,
+    "HELP_BOTH",
+    0,
+    0.5020145192001702
+   ],
+   [
+    63,
+    "HELP_BOTH",
+    1,
+    0.9141788575356368
+   ],
+   [
+    99,
+    "HELP_BOTH",
+    1,
+    1.14147132848688
+   ],
+   [
+    110,
+    "HELP_LOC",
+    0,
+    0.3927873989710916
+   ],
+   [
+    133,
+    "HELP_LOC",
+    0,
+    0.7297944679771919
+   ],
+   [
+    160,
+    "HELP_LOC",
+    0,
+    0.29322682509416365
+   ],
+   [
+    174,
+    "HELP_BOTH",
+    1,
+    0.43824403225309394
+   ]
+  ],
+  "max_car_error": 1.4982265431028357,
+  "car_decisions": 34,
+  "drone_decisions": 59,
+  "drone_ms": 715.1816351694941,
+  "wall_s": 50.499945878982544,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 17,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 763.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 4,
+  "helps_poi": 2,
+  "helps_both": 0,
+  "help_log": [
+   [
+    34,
+    "HELP_LOC",
+    0,
+    0.5020145192001702
+   ],
+   [
+    48,
+    "HELP_LOC",
+    0,
+    0.976577535260139
+   ],
+   [
+    61,
+    "SHARE_DATA",
+    1,
+    0.08794206936256166
+   ],
+   [
+    102,
+    "HELP_LOC",
+    0,
+    0.8288018714104635
+   ],
+   [
+    113,
+    "SHARE_DATA",
+    1,
+    0.2320848114298932
+   ],
+   [
+    123,
+    "HELP_LOC",
+    0,
+    0.1849625786021315
+   ]
+  ],
+  "max_car_error": 1.051401656124739,
+  "car_decisions": 29,
+  "drone_decisions": 63,
+  "drone_ms": 623.3546799681963,
+  "wall_s": 46.79161763191223,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 18,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 628.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    30,
+    "HELP_LOC",
+    0,
+    0.26473050808718135
+   ],
+   [
+    62,
+    "HELP_LOC",
+    0,
+    0.9282051715367196
+   ],
+   [
+    75,
+    "SHARE_DATA",
+    2,
+    0.5671109554387095
+   ],
+   [
+    93,
+    "HELP_LOC",
+    0,
+    1.3360423081797677
+   ],
+   [
+    126,
+    "HELP_LOC",
+    0,
+    0.936260377311138
+   ],
+   [
+    161,
+    "HELP_LOC",
+    0,
+    0.027892647979641094
+   ],
+   [
+    190,
+    "HELP_LOC",
+    0,
+    0.784278017618852
+   ]
+  ],
+  "max_car_error": 1.2361246451063677,
+  "car_decisions": 36,
+  "drone_decisions": 59,
+  "drone_ms": 171.74690566112,
+  "wall_s": 18.938578128814697,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 18,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 578.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 5,
+  "helps_loc": 3,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    13,
+    "HELP_BOTH",
+    1,
+    0.4504868900570101
+   ],
+   [
+    57,
+    "HELP_LOC",
+    0,
+    1.2374613402438979
+   ],
+   [
+    81,
+    "HELP_LOC",
+    0,
+    0.9645110413593799
+   ],
+   [
+    116,
+    "HELP_LOC",
+    0,
+    1.0648136791837386
+   ],
+   [
+    163,
+    "HELP_BOTH",
+    1,
+    0.11384302614376948
+   ]
+  ],
+  "max_car_error": 1.3134440205838502,
+  "car_decisions": 35,
+  "drone_decisions": 57,
+  "drone_ms": 683.9681512631757,
+  "wall_s": 46.85269236564636,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 18,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 578.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 5,
+  "helps_loc": 3,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    13,
+    "HELP_BOTH",
+    1,
+    0.4504868900570101
+   ],
+   [
+    57,
+    "HELP_LOC",
+    0,
+    1.2374613402438979
+   ],
+   [
+    81,
+    "HELP_LOC",
+    0,
+    0.9645110413593799
+   ],
+   [
+    116,
+    "HELP_LOC",
+    0,
+    1.0648136791837386
+   ],
+   [
+    163,
+    "HELP_BOTH",
+    1,
+    0.11384302614376948
+   ]
+  ],
+  "max_car_error": 1.3134440205838502,
+  "car_decisions": 35,
+  "drone_decisions": 57,
+  "drone_ms": 668.0346694034246,
+  "wall_s": 46.071287870407104,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 19,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 638.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    16,
+    "SHARE_DATA",
+    2,
+    0.5717877427387442
+   ],
+   [
+    32,
+    "HELP_LOC",
+    0,
+    1.026464165906339
+   ],
+   [
+    61,
+    "HELP_LOC",
+    0,
+    0.593030100386946
+   ],
+   [
+    91,
+    "HELP_LOC",
+    0,
+    0.8638938223541502
+   ],
+   [
+    124,
+    "HELP_LOC",
+    0,
+    1.8581787535546044
+   ],
+   [
+    156,
+    "HELP_LOC",
+    0,
+    1.0170135483954794
+   ],
+   [
+    188,
+    "HELP_LOC",
+    0,
+    0.3516064168148021
+   ]
+  ],
+  "max_car_error": 1.7440087910071118,
+  "car_decisions": 37,
+  "drone_decisions": 55,
+  "drone_ms": 177.1909378544065,
+  "wall_s": 19.20956516265869,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 19,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 538.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 3,
+  "helps_loc": 1,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    18,
+    "HELP_BOTH",
+    1,
+    0.40169870735888724
+   ],
+   [
+    37,
+    "HELP_BOTH",
+    1,
+    0.5980400195479789
+   ],
+   [
+    49,
+    "HELP_LOC",
+    0,
+    0.14700920131403122
+   ]
+  ],
+  "max_car_error": 3.0434402899985815,
+  "car_decisions": 34,
+  "drone_decisions": 56,
+  "drone_ms": 656.2862976249368,
+  "wall_s": 44.78074073791504,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 19,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 538.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 3,
+  "helps_loc": 1,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    18,
+    "HELP_BOTH",
+    1,
+    0.40169870735888724
+   ],
+   [
+    37,
+    "HELP_BOTH",
+    1,
+    0.5980400195479789
+   ],
+   [
+    49,
+    "HELP_LOC",
+    0,
+    0.14700920131403122
+   ]
+  ],
+  "max_car_error": 3.0434402899985815,
+  "car_decisions": 34,
+  "drone_decisions": 56,
+  "drone_ms": 658.2599662322407,
+  "wall_s": 45.23319101333618,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 20,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 667.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 8,
+  "helps_loc": 6,
+  "helps_poi": 2,
+  "helps_both": 0,
+  "help_log": [
+   [
+    33,
+    "HELP_LOC",
+    0,
+    1.3661078414666872
+   ],
+   [
+    58,
+    "SHARE_DATA",
+    2,
+    0.9478279925741935
+   ],
+   [
+    65,
+    "HELP_LOC",
+    0,
+    0.8558130744612147
+   ],
+   [
+    91,
+    "SHARE_DATA",
+    2,
+    0.6066613742110725
+   ],
+   [
+    96,
+    "HELP_LOC",
+    0,
+    0.5775819267462833
+   ],
+   [
+    127,
+    "HELP_LOC",
+    0,
+    0.47675973070770505
+   ],
+   [
+    160,
+    "HELP_LOC",
+    0,
+    0.8194059694640392
+   ],
+   [
+    193,
+    "HELP_LOC",
+    0,
+    0.9893600426902758
+   ]
+  ],
+  "max_car_error": 1.3775083888561468,
+  "car_decisions": 35,
+  "drone_decisions": 58,
+  "drone_ms": 176.0634998103781,
+  "wall_s": 19.018388509750366,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 20,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 673.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 5,
+  "helps_loc": 2,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    40,
+    "HELP_BOTH",
+    1,
+    1.1854158537343098
+   ],
+   [
+    53,
+    "HELP_BOTH",
+    1,
+    0.08894070759912835
+   ],
+   [
+    67,
+    "HELP_LOC",
+    0,
+    0.5779974642327996
+   ],
+   [
+    117,
+    "HELP_BOTH",
+    1,
+    0.48482951554705195
+   ],
+   [
+    135,
+    "HELP_LOC",
+    0,
+    0.23294081324257748
+   ]
+  ],
+  "max_car_error": 2.119149688604199,
+  "car_decisions": 28,
+  "drone_decisions": 58,
+  "drone_ms": 674.5293681550689,
+  "wall_s": 46.12951731681824,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 20,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 730.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 4,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    34,
+    "HELP_LOC",
+    0,
+    1.5145448194373872
+   ],
+   [
+    54,
+    "HELP_LOC",
+    0,
+    0.4888743060842807
+   ],
+   [
+    65,
+    "HELP_BOTH",
+    1,
+    0.5083965827837392
+   ],
+   [
+    86,
+    "HELP_BOTH",
+    0,
+    0.6449913682969831
+   ],
+   [
+    104,
+    "HELP_BOTH",
+    1,
+    0.6695906777904614
+   ],
+   [
+    153,
+    "HELP_LOC",
+    0,
+    0.4915722442678122
+   ],
+   [
+    183,
+    "HELP_LOC",
+    0,
+    0.6987058856260926
+   ]
+  ],
+  "max_car_error": 1.5405704642778688,
+  "car_decisions": 30,
+  "drone_decisions": 59,
+  "drone_ms": 658.2945955592473,
+  "wall_s": 46.08992862701416,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 21,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 762.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    30,
+    "HELP_LOC",
+    0,
+    1.071509594401846
+   ],
+   [
+    58,
+    "HELP_LOC",
+    0,
+    0.2277891232519321
+   ],
+   [
+    93,
+    "HELP_LOC",
+    0,
+    1.390338608924094
+   ],
+   [
+    122,
+    "HELP_LOC",
+    0,
+    0.4637907949223041
+   ],
+   [
+    152,
+    "HELP_LOC",
+    0,
+    1.167138573671667
+   ],
+   [
+    181,
+    "HELP_LOC",
+    0,
+    1.1107024154528344
+   ],
+   [
+    193,
+    "SHARE_DATA",
+    2,
+    0.5671701720583424
+   ]
+  ],
+  "max_car_error": 1.3613617040495019,
+  "car_decisions": 30,
+  "drone_decisions": 57,
+  "drone_ms": 187.52925703503072,
+  "wall_s": 19.37999439239502,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 21,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 780.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 4,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    33,
+    "HELP_BOTH",
+    1,
+    0.9524826636495325
+   ],
+   [
+    58,
+    "HELP_LOC",
+    0,
+    0.3116125337112536
+   ],
+   [
+    82,
+    "HELP_LOC",
+    0,
+    0.6742799433444928
+   ],
+   [
+    101,
+    "HELP_BOTH",
+    1,
+    0.6309524295056093
+   ],
+   [
+    125,
+    "HELP_LOC",
+    0,
+    0.47823131887316267
+   ],
+   [
+    151,
+    "HELP_LOC",
+    0,
+    0.999012541539506
+   ]
+  ],
+  "max_car_error": 1.129952708426721,
+  "car_decisions": 29,
+  "drone_decisions": 58,
+  "drone_ms": 725.6132786032422,
+  "wall_s": 50.35705089569092,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 21,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 780.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 4,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    33,
+    "HELP_BOTH",
+    1,
+    0.9524826636495325
+   ],
+   [
+    58,
+    "HELP_LOC",
+    0,
+    0.3116125337112536
+   ],
+   [
+    82,
+    "HELP_LOC",
+    0,
+    0.6742799433444928
+   ],
+   [
+    101,
+    "HELP_BOTH",
+    1,
+    0.6309524295056093
+   ],
+   [
+    125,
+    "HELP_LOC",
+    0,
+    0.47823131887316267
+   ],
+   [
+    151,
+    "HELP_LOC",
+    0,
+    0.999012541539506
+   ]
+  ],
+  "max_car_error": 1.129952708426721,
+  "car_decisions": 29,
+  "drone_decisions": 58,
+  "drone_ms": 687.9988472241919,
+  "wall_s": 48.134565591812134,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 22,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 667.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    12,
+    "SHARE_DATA",
+    2,
+    0.6968193730893555
+   ],
+   [
+    29,
+    "HELP_LOC",
+    0,
+    0.5967706368867254
+   ],
+   [
+    59,
+    "HELP_LOC",
+    0,
+    0.8608326704609746
+   ],
+   [
+    86,
+    "HELP_LOC",
+    0,
+    1.0272777869106489
+   ],
+   [
+    118,
+    "HELP_LOC",
+    0,
+    0.6137492009628488
+   ],
+   [
+    151,
+    "HELP_LOC",
+    0,
+    1.4235451769455547
+   ],
+   [
+    184,
+    "HELP_LOC",
+    0,
+    0.7015033530984318
+   ]
+  ],
+  "max_car_error": 1.4699583620223602,
+  "car_decisions": 30,
+  "drone_decisions": 61,
+  "drone_ms": 184.0568907868385,
+  "wall_s": 19.210057973861694,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 22,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 652.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 5,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    11,
+    "HELP_BOTH",
+    1,
+    0.6115156598130044
+   ],
+   [
+    26,
+    "HELP_BOTH",
+    1,
+    0.619989394999707
+   ],
+   [
+    42,
+    "HELP_LOC",
+    0,
+    0.2525784832838868
+   ],
+   [
+    75,
+    "HELP_LOC",
+    0,
+    0.8979131220675866
+   ],
+   [
+    101,
+    "HELP_LOC",
+    0,
+    0.6379711506195396
+   ],
+   [
+    125,
+    "HELP_LOC",
+    0,
+    0.08756983869154752
+   ],
+   [
+    174,
+    "HELP_LOC",
+    0,
+    0.8248581060589835
+   ]
+  ],
+  "max_car_error": 1.4720853949433588,
+  "car_decisions": 31,
+  "drone_decisions": 56,
+  "drone_ms": 636.3928279821981,
+  "wall_s": 43.49879002571106,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 22,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 652.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 5,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    11,
+    "HELP_BOTH",
+    1,
+    0.6115156598130044
+   ],
+   [
+    26,
+    "HELP_BOTH",
+    1,
+    0.619989394999707
+   ],
+   [
+    42,
+    "HELP_LOC",
+    0,
+    0.2525784832838868
+   ],
+   [
+    75,
+    "HELP_LOC",
+    0,
+    0.8979131220675866
+   ],
+   [
+    101,
+    "HELP_LOC",
+    0,
+    0.6379711506195396
+   ],
+   [
+    125,
+    "HELP_LOC",
+    0,
+    0.08756983869154752
+   ],
+   [
+    174,
+    "HELP_LOC",
+    0,
+    0.8248581060589835
+   ]
+  ],
+  "max_car_error": 1.4720853949433588,
+  "car_decisions": 31,
+  "drone_decisions": 56,
+  "drone_ms": 631.3299316784651,
+  "wall_s": 42.919657468795776,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 23,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 704.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    31,
+    "HELP_LOC",
+    0,
+    0.29399591756992877
+   ],
+   [
+    39,
+    "SHARE_DATA",
+    2,
+    0.08223825594949752
+   ],
+   [
+    62,
+    "HELP_LOC",
+    0,
+    0.965575590131957
+   ],
+   [
+    90,
+    "HELP_LOC",
+    0,
+    0.07568253451354036
+   ],
+   [
+    119,
+    "HELP_LOC",
+    0,
+    0.6747072016911599
+   ],
+   [
+    154,
+    "HELP_LOC",
+    0,
+    0.7768189078108607
+   ],
+   [
+    183,
+    "HELP_LOC",
+    0,
+    0.966217424226843
+   ]
+  ],
+  "max_car_error": 1.0363215534185855,
+  "car_decisions": 33,
+  "drone_decisions": 62,
+  "drone_ms": 177.62033401595545,
+  "wall_s": 19.476236820220947,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 23,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 740.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 8,
+  "helps_loc": 5,
+  "helps_poi": 1,
+  "helps_both": 2,
+  "help_log": [
+   [
+    4,
+    "HELP_LOC",
+    0,
+    0.20846458478180718
+   ],
+   [
+    22,
+    "HELP_LOC",
+    0,
+    0.3015699574968466
+   ],
+   [
+    51,
+    "HELP_LOC",
+    0,
+    1.2634153454135182
+   ],
+   [
+    93,
+    "HELP_BOTH",
+    1,
+    0.7880895685032112
+   ],
+   [
+    101,
+    "HELP_LOC",
+    0,
+    0.4471363394864872
+   ],
+   [
+    119,
+    "HELP_LOC",
+    0,
+    0.27242970437627057
+   ],
+   [
+    126,
+    "SHARE_DATA",
+    1,
+    0.11494458870369786
+   ],
+   [
+    158,
+    "HELP_BOTH",
+    1,
+    0.6350699367546333
+   ]
+  ],
+  "max_car_error": 1.2529351103390838,
+  "car_decisions": 29,
+  "drone_decisions": 64,
+  "drone_ms": 616.9886935937541,
+  "wall_s": 46.89095902442932,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 23,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 740.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 8,
+  "helps_loc": 5,
+  "helps_poi": 1,
+  "helps_both": 2,
+  "help_log": [
+   [
+    4,
+    "HELP_LOC",
+    0,
+    0.20846458478180718
+   ],
+   [
+    22,
+    "HELP_LOC",
+    0,
+    0.3015699574968466
+   ],
+   [
+    51,
+    "HELP_LOC",
+    0,
+    1.2634153454135182
+   ],
+   [
+    93,
+    "HELP_BOTH",
+    1,
+    0.7880895685032112
+   ],
+   [
+    101,
+    "HELP_LOC",
+    0,
+    0.4471363394864872
+   ],
+   [
+    119,
+    "HELP_LOC",
+    0,
+    0.27242970437627057
+   ],
+   [
+    126,
+    "SHARE_DATA",
+    1,
+    0.11494458870369786
+   ],
+   [
+    158,
+    "HELP_BOTH",
+    1,
+    0.6350699367546333
+   ]
+  ],
+  "max_car_error": 1.2529351103390838,
+  "car_decisions": 29,
+  "drone_decisions": 64,
+  "drone_ms": 610.5181872968615,
+  "wall_s": 46.969499826431274,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 24,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 460.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    5,
+    "SHARE_DATA",
+    2,
+    0.3405391658843096
+   ],
+   [
+    30,
+    "HELP_LOC",
+    0,
+    0.27186584804782
+   ],
+   [
+    60,
+    "HELP_LOC",
+    0,
+    0.5201729927724261
+   ],
+   [
+    88,
+    "HELP_LOC",
+    0,
+    0.9151793142016685
+   ],
+   [
+    119,
+    "HELP_LOC",
+    0,
+    0.41543178459345664
+   ],
+   [
+    151,
+    "HELP_LOC",
+    0,
+    0.6501629634556286
+   ],
+   [
+    179,
+    "HELP_LOC",
+    0,
+    0.25982868307984747
+   ]
+  ],
+  "max_car_error": 0.8990126316378184,
+  "car_decisions": 30,
+  "drone_decisions": 69,
+  "drone_ms": 151.31156333344455,
+  "wall_s": 17.90274453163147,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 24,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 573.0,
+  "rescued": 5,
+  "n_victims": 5,
+  "t_end": 197,
+  "helps": 5,
+  "helps_loc": 3,
+  "helps_poi": 1,
+  "helps_both": 1,
+  "help_log": [
+   [
+    5,
+    "SHARE_DATA",
+    2,
+    0.3405391658843096
+   ],
+   [
+    22,
+    "HELP_BOTH",
+    1,
+    0.12303719663484229
+   ],
+   [
+    60,
+    "HELP_LOC",
+    0,
+    0.7787711604325668
+   ],
+   [
+    91,
+    "HELP_LOC",
+    0,
+    0.8975138760022209
+   ],
+   [
+    183,
+    "HELP_LOC",
+    0,
+    0.6183602873867987
+   ]
+  ],
+  "max_car_error": 1.102368011181165,
+  "car_decisions": 31,
+  "drone_decisions": 57,
+  "drone_ms": 820.1691151405197,
+  "wall_s": 55.20130157470703,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 24,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 573.0,
+  "rescued": 5,
+  "n_victims": 5,
+  "t_end": 197,
+  "helps": 5,
+  "helps_loc": 3,
+  "helps_poi": 1,
+  "helps_both": 1,
+  "help_log": [
+   [
+    5,
+    "SHARE_DATA",
+    2,
+    0.3405391658843096
+   ],
+   [
+    22,
+    "HELP_BOTH",
+    1,
+    0.12303719663484229
+   ],
+   [
+    60,
+    "HELP_LOC",
+    0,
+    0.7787711604325668
+   ],
+   [
+    91,
+    "HELP_LOC",
+    0,
+    0.8975138760022209
+   ],
+   [
+    183,
+    "HELP_LOC",
+    0,
+    0.6183602873867987
+   ]
+  ],
+  "max_car_error": 1.102368011181165,
+  "car_decisions": 31,
+  "drone_decisions": 57,
+  "drone_ms": 783.5206771225721,
+  "wall_s": 53.08798933029175,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 25,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 681.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    30,
+    "HELP_LOC",
+    0,
+    0.6194777745501623
+   ],
+   [
+    60,
+    "HELP_LOC",
+    0,
+    0.8275961865810791
+   ],
+   [
+    69,
+    "SHARE_DATA",
+    2,
+    0.4261773936761016
+   ],
+   [
+    91,
+    "HELP_LOC",
+    0,
+    0.41468433273506644
+   ],
+   [
+    119,
+    "HELP_LOC",
+    0,
+    0.49691016506830515
+   ],
+   [
+    149,
+    "HELP_LOC",
+    0,
+    0.8608888843937819
+   ],
+   [
+    181,
+    "HELP_LOC",
+    0,
+    1.1424937394910013
+   ]
+  ],
+  "max_car_error": 1.1183953154459363,
+  "car_decisions": 38,
+  "drone_decisions": 63,
+  "drone_ms": 207.32756669834393,
+  "wall_s": 25.874164581298828,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 25,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 547.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 2,
+  "helps_loc": 0,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    51,
+    "HELP_BOTH",
+    1,
+    1.4897511507304833
+   ],
+   [
+    100,
+    "HELP_BOTH",
+    1,
+    0.21823578431999624
+   ]
+  ],
+  "max_car_error": 1.6711509040635628,
+  "car_decisions": 30,
+  "drone_decisions": 58,
+  "drone_ms": 1104.0236995171467,
+  "wall_s": 74.90578031539917,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 25,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 547.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 2,
+  "helps_loc": 0,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    51,
+    "HELP_BOTH",
+    1,
+    1.4897511507304833
+   ],
+   [
+    100,
+    "HELP_BOTH",
+    1,
+    0.21823578431999624
+   ]
+  ],
+  "max_car_error": 1.6711509040635628,
+  "car_decisions": 30,
+  "drone_decisions": 58,
+  "drone_ms": 1109.1976378104314,
+  "wall_s": 74.94797563552856,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 26,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 684.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 5,
+  "helps_poi": 0,
+  "helps_both": 1,
+  "help_log": [
+   [
+    33,
+    "HELP_BOTH",
+    2,
+    0.8420059449229893
+   ],
+   [
+    63,
+    "HELP_LOC",
+    0,
+    0.3663001760752643
+   ],
+   [
+    97,
+    "HELP_LOC",
+    0,
+    1.0389464655011749
+   ],
+   [
+    131,
+    "HELP_LOC",
+    0,
+    0.8372479967307359
+   ],
+   [
+    160,
+    "HELP_LOC",
+    0,
+    0.3161938187244564
+   ],
+   [
+    192,
+    "HELP_LOC",
+    0,
+    0.3184171715399351
+   ]
+  ],
+  "max_car_error": 1.2453109712036596,
+  "car_decisions": 35,
+  "drone_decisions": 60,
+  "drone_ms": 361.9032119501147,
+  "wall_s": 40.51843070983887,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 26,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 734.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 3,
+  "helps_loc": 2,
+  "helps_poi": 0,
+  "helps_both": 1,
+  "help_log": [
+   [
+    51,
+    "HELP_LOC",
+    0,
+    1.1362570915882468
+   ],
+   [
+    61,
+    "HELP_BOTH",
+    2,
+    0.2885839458092653
+   ],
+   [
+    121,
+    "HELP_LOC",
+    0,
+    0.5155255019620446
+   ]
+  ],
+  "max_car_error": 1.372373630257831,
+  "car_decisions": 29,
+  "drone_decisions": 59,
+  "drone_ms": 1034.1929885254735,
+  "wall_s": 72.86143827438354,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 26,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 734.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 3,
+  "helps_loc": 2,
+  "helps_poi": 0,
+  "helps_both": 1,
+  "help_log": [
+   [
+    51,
+    "HELP_LOC",
+    0,
+    1.1362570915882468
+   ],
+   [
+    61,
+    "HELP_BOTH",
+    2,
+    0.2885839458092653
+   ],
+   [
+    121,
+    "HELP_LOC",
+    0,
+    0.5155255019620446
+   ]
+  ],
+  "max_car_error": 1.372373630257831,
+  "car_decisions": 29,
+  "drone_decisions": 59,
+  "drone_ms": 933.5456581695202,
+  "wall_s": 65.80077457427979,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 27,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 713.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    28,
+    "HELP_LOC",
+    0,
+    0.8447486538752647
+   ],
+   [
+    59,
+    "HELP_LOC",
+    0,
+    0.4647457796636834
+   ],
+   [
+    89,
+    "HELP_LOC",
+    0,
+    0.6553225665177795
+   ],
+   [
+    99,
+    "SHARE_DATA",
+    2,
+    0.04718366257292409
+   ],
+   [
+    122,
+    "HELP_LOC",
+    0,
+    0.3613535762103216
+   ],
+   [
+    151,
+    "HELP_LOC",
+    0,
+    0.6120261804270966
+   ],
+   [
+    181,
+    "HELP_LOC",
+    0,
+    1.3538951854371664
+   ]
+  ],
+  "max_car_error": 1.4185669476165759,
+  "car_decisions": 31,
+  "drone_decisions": 58,
+  "drone_ms": 327.2596449826873,
+  "wall_s": 30.95013165473938,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 27,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 773.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 3,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    27,
+    "HELP_BOTH",
+    1,
+    0.9086085257737767
+   ],
+   [
+    52,
+    "HELP_LOC",
+    0,
+    0.50676177442922
+   ],
+   [
+    81,
+    "HELP_LOC",
+    0,
+    0.42410005622529995
+   ],
+   [
+    119,
+    "HELP_BOTH",
+    1,
+    0.36578961526463216
+   ],
+   [
+    145,
+    "HELP_BOTH",
+    1,
+    0.6209339971834806
+   ],
+   [
+    160,
+    "HELP_LOC",
+    0,
+    0.6158724791819026
+   ]
+  ],
+  "max_car_error": 0.9656041238407115,
+  "car_decisions": 35,
+  "drone_decisions": 59,
+  "drone_ms": 808.2329362372609,
+  "wall_s": 54.908775329589844,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 27,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 773.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 3,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    27,
+    "HELP_BOTH",
+    1,
+    0.9086085257737767
+   ],
+   [
+    52,
+    "HELP_LOC",
+    0,
+    0.50676177442922
+   ],
+   [
+    81,
+    "HELP_LOC",
+    0,
+    0.42410005622529995
+   ],
+   [
+    119,
+    "HELP_BOTH",
+    1,
+    0.36578961526463216
+   ],
+   [
+    145,
+    "HELP_BOTH",
+    1,
+    0.6209339971834806
+   ],
+   [
+    160,
+    "HELP_LOC",
+    0,
+    0.6158724791819026
+   ]
+  ],
+  "max_car_error": 0.9656041238407115,
+  "car_decisions": 35,
+  "drone_decisions": 59,
+  "drone_ms": 752.368733593311,
+  "wall_s": 52.14977526664734,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 28,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 660.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    30,
+    "HELP_LOC",
+    0,
+    0.7125520897463832
+   ],
+   [
+    31,
+    "SHARE_DATA",
+    2,
+    0.21924392913855983
+   ],
+   [
+    57,
+    "HELP_LOC",
+    0,
+    0.6529816224277968
+   ],
+   [
+    87,
+    "HELP_LOC",
+    0,
+    0.5112239559592394
+   ],
+   [
+    115,
+    "HELP_LOC",
+    0,
+    0.7185021355528257
+   ],
+   [
+    144,
+    "HELP_LOC",
+    0,
+    0.6145521234247069
+   ],
+   [
+    173,
+    "HELP_LOC",
+    0,
+    1.293424401154766
+   ]
+  ],
+  "max_car_error": 1.2245006960168765,
+  "car_decisions": 40,
+  "drone_decisions": 61,
+  "drone_ms": 195.47231999997882,
+  "wall_s": 22.66969132423401,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 28,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 449.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 3,
+  "helps_poi": 1,
+  "helps_both": 2,
+  "help_log": [
+   [
+    15,
+    "HELP_LOC",
+    0,
+    0.44628786139964005
+   ],
+   [
+    30,
+    "HELP_BOTH",
+    1,
+    0.320497234628407
+   ],
+   [
+    50,
+    "HELP_BOTH",
+    1,
+    0.12106522664223184
+   ],
+   [
+    64,
+    "SHARE_DATA",
+    1,
+    0.530324016253721
+   ],
+   [
+    85,
+    "HELP_LOC",
+    0,
+    0.5767904422122097
+   ],
+   [
+    96,
+    "HELP_LOC",
+    0,
+    0.7625974963432876
+   ]
+  ],
+  "max_car_error": 1.1617107528717514,
+  "car_decisions": 30,
+  "drone_decisions": 55,
+  "drone_ms": 645.5863671271469,
+  "wall_s": 42.7063090801239,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 28,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 449.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 3,
+  "helps_poi": 1,
+  "helps_both": 2,
+  "help_log": [
+   [
+    15,
+    "HELP_LOC",
+    0,
+    0.44628786139964005
+   ],
+   [
+    30,
+    "HELP_BOTH",
+    1,
+    0.320497234628407
+   ],
+   [
+    50,
+    "HELP_BOTH",
+    1,
+    0.12106522664223184
+   ],
+   [
+    64,
+    "SHARE_DATA",
+    1,
+    0.530324016253721
+   ],
+   [
+    85,
+    "HELP_LOC",
+    0,
+    0.5767904422122097
+   ],
+   [
+    96,
+    "HELP_LOC",
+    0,
+    0.7625974963432876
+   ]
+  ],
+  "max_car_error": 1.1617107528717514,
+  "car_decisions": 30,
+  "drone_decisions": 55,
+  "drone_ms": 754.99376738186,
+  "wall_s": 49.42897057533264,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 29,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 739.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    36,
+    "HELP_LOC",
+    0,
+    0.9320329348728531
+   ],
+   [
+    52,
+    "SHARE_DATA",
+    2,
+    0.29996758719300287
+   ],
+   [
+    67,
+    "HELP_LOC",
+    0,
+    0.7187943455818366
+   ],
+   [
+    98,
+    "HELP_LOC",
+    0,
+    0.46581518044746417
+   ],
+   [
+    129,
+    "HELP_LOC",
+    0,
+    0.7215081011410609
+   ],
+   [
+    156,
+    "HELP_LOC",
+    0,
+    0.3456584163283865
+   ],
+   [
+    188,
+    "HELP_LOC",
+    0,
+    1.3917839445130742
+   ]
+  ],
+  "max_car_error": 1.2383464341221069,
+  "car_decisions": 36,
+  "drone_decisions": 56,
+  "drone_ms": 170.3867717680753,
+  "wall_s": 18.427944898605347,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 29,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 605.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 3,
+  "helps_loc": 1,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    46,
+    "HELP_BOTH",
+    1,
+    0.9477244452431997
+   ],
+   [
+    63,
+    "HELP_BOTH",
+    2,
+    0.44679065745814783
+   ],
+   [
+    132,
+    "HELP_LOC",
+    0,
+    0.5812420702462522
+   ]
+  ],
+  "max_car_error": 1.3876530006534795,
+  "car_decisions": 34,
+  "drone_decisions": 57,
+  "drone_ms": 1016.2630899650826,
+  "wall_s": 73.05812811851501,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 29,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 605.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 3,
+  "helps_loc": 1,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    46,
+    "HELP_BOTH",
+    1,
+    0.9477244452431997
+   ],
+   [
+    63,
+    "HELP_BOTH",
+    2,
+    0.44679065745814783
+   ],
+   [
+    132,
+    "HELP_LOC",
+    0,
+    0.5812420702462522
+   ]
+  ],
+  "max_car_error": 1.3876530006534795,
+  "car_decisions": 34,
+  "drone_decisions": 57,
+  "drone_ms": 973.1357682279883,
+  "wall_s": 68.86958408355713,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 30,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 758.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 5,
+  "helps_poi": 0,
+  "helps_both": 1,
+  "help_log": [
+   [
+    29,
+    "HELP_LOC",
+    0,
+    0.28553893404797265
+   ],
+   [
+    60,
+    "HELP_BOTH",
+    2,
+    0.6948835275747334
+   ],
+   [
+    91,
+    "HELP_LOC",
+    0,
+    0.8990262879790129
+   ],
+   [
+    123,
+    "HELP_LOC",
+    0,
+    0.5872463199858683
+   ],
+   [
+    150,
+    "HELP_LOC",
+    0,
+    0.6081247841605399
+   ],
+   [
+    181,
+    "HELP_LOC",
+    0,
+    1.3076733457862861
+   ]
+  ],
+  "max_car_error": 1.398934556379897,
+  "car_decisions": 32,
+  "drone_decisions": 64,
+  "drone_ms": 251.6050060625048,
+  "wall_s": 27.657894134521484,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 30,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 616.0,
+  "rescued": 5,
+  "n_victims": 5,
+  "t_end": 188,
+  "helps": 5,
+  "helps_loc": 2,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    40,
+    "HELP_BOTH",
+    1,
+    0.9601529604038027
+   ],
+   [
+    98,
+    "HELP_BOTH",
+    1,
+    0.8115885542069232
+   ],
+   [
+    131,
+    "HELP_LOC",
+    0,
+    0.6043869829608195
+   ],
+   [
+    168,
+    "HELP_BOTH",
+    1,
+    1.504958929013155
+   ],
+   [
+    187,
+    "HELP_LOC",
+    0,
+    0.523895307989186
+   ]
+  ],
+  "max_car_error": 1.4817635787171999,
+  "car_decisions": 31,
+  "drone_decisions": 53,
+  "drone_ms": 1201.2322938678824,
+  "wall_s": 77.1657886505127,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 30,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 616.0,
+  "rescued": 5,
+  "n_victims": 5,
+  "t_end": 188,
+  "helps": 5,
+  "helps_loc": 2,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    40,
+    "HELP_BOTH",
+    1,
+    0.9601529604038027
+   ],
+   [
+    98,
+    "HELP_BOTH",
+    1,
+    0.8115885542069232
+   ],
+   [
+    131,
+    "HELP_LOC",
+    0,
+    0.6043869829608195
+   ],
+   [
+    168,
+    "HELP_BOTH",
+    1,
+    1.504958929013155
+   ],
+   [
+    187,
+    "HELP_LOC",
+    0,
+    0.523895307989186
+   ]
+  ],
+  "max_car_error": 1.4817635787171999,
+  "car_decisions": 31,
+  "drone_decisions": 53,
+  "drone_ms": 1160.7007853962266,
+  "wall_s": 72.05894756317139,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 31,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 792.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    29,
+    "HELP_LOC",
+    0,
+    1.0583243731461778
+   ],
+   [
+    35,
+    "SHARE_DATA",
+    2,
+    0.15171030339452046
+   ],
+   [
+    60,
+    "HELP_LOC",
+    0,
+    0.5573214707275225
+   ],
+   [
+    90,
+    "HELP_LOC",
+    0,
+    1.374933293396546
+   ],
+   [
+    119,
+    "HELP_LOC",
+    0,
+    0.7353238822600064
+   ],
+   [
+    149,
+    "HELP_LOC",
+    0,
+    1.0728238127869374
+   ],
+   [
+    180,
+    "HELP_LOC",
+    0,
+    0.3793171127712668
+   ]
+  ],
+  "max_car_error": 1.396315600758194,
+  "car_decisions": 29,
+  "drone_decisions": 63,
+  "drone_ms": 356.46448885716615,
+  "wall_s": 33.31004190444946,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 31,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 610.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 9,
+  "helps_loc": 6,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    22,
+    "HELP_BOTH",
+    1,
+    0.8491427039985956
+   ],
+   [
+    35,
+    "HELP_BOTH",
+    1,
+    0.23163206497387154
+   ],
+   [
+    49,
+    "HELP_LOC",
+    0,
+    0.2316169395981237
+   ],
+   [
+    64,
+    "HELP_LOC",
+    0,
+    0.27281649589428225
+   ],
+   [
+    75,
+    "HELP_LOC",
+    0,
+    0.4626055269190024
+   ],
+   [
+    86,
+    "HELP_LOC",
+    0,
+    0.6624134497692733
+   ],
+   [
+    99,
+    "HELP_LOC",
+    0,
+    0.2790092292543588
+   ],
+   [
+    124,
+    "HELP_BOTH",
+    1,
+    0.5297603598821949
+   ],
+   [
+    151,
+    "HELP_LOC",
+    0,
+    0.7031967139790414
+   ]
+  ],
+  "max_car_error": 0.9507110564870885,
+  "car_decisions": 28,
+  "drone_decisions": 60,
+  "drone_ms": 884.2477019834101,
+  "wall_s": 62.13571500778198,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 31,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 610.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 9,
+  "helps_loc": 6,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    22,
+    "HELP_BOTH",
+    1,
+    0.8491427039985956
+   ],
+   [
+    35,
+    "HELP_BOTH",
+    1,
+    0.23163206497387154
+   ],
+   [
+    49,
+    "HELP_LOC",
+    0,
+    0.2316169395981237
+   ],
+   [
+    64,
+    "HELP_LOC",
+    0,
+    0.27281649589428225
+   ],
+   [
+    75,
+    "HELP_LOC",
+    0,
+    0.4626055269190024
+   ],
+   [
+    86,
+    "HELP_LOC",
+    0,
+    0.6624134497692733
+   ],
+   [
+    99,
+    "HELP_LOC",
+    0,
+    0.2790092292543588
+   ],
+   [
+    124,
+    "HELP_BOTH",
+    1,
+    0.5297603598821949
+   ],
+   [
+    151,
+    "HELP_LOC",
+    0,
+    0.7031967139790414
+   ]
+  ],
+  "max_car_error": 0.9507110564870885,
+  "car_decisions": 28,
+  "drone_decisions": 60,
+  "drone_ms": 699.755189900073,
+  "wall_s": 51.01400828361511,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 32,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 614.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    27,
+    "HELP_LOC",
+    0,
+    0.3407472278210294
+   ],
+   [
+    44,
+    "SHARE_DATA",
+    2,
+    0.5820472273430571
+   ],
+   [
+    55,
+    "HELP_LOC",
+    0,
+    0.5532705539629221
+   ],
+   [
+    84,
+    "HELP_LOC",
+    0,
+    0.9946314471051211
+   ],
+   [
+    116,
+    "HELP_LOC",
+    0,
+    0.413325216123738
+   ],
+   [
+    147,
+    "HELP_LOC",
+    0,
+    0.4909918251166184
+   ],
+   [
+    177,
+    "HELP_LOC",
+    0,
+    1.0965709312127583
+   ]
+  ],
+  "max_car_error": 1.1799576451093017,
+  "car_decisions": 35,
+  "drone_decisions": 61,
+  "drone_ms": 208.34687677049007,
+  "wall_s": 22.972477674484253,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 32,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 581.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 2,
+  "helps_poi": 1,
+  "helps_both": 3,
+  "help_log": [
+   [
+    18,
+    "SHARE_DATA",
+    1,
+    0.44778235317697124
+   ],
+   [
+    35,
+    "HELP_BOTH",
+    1,
+    0.4911548787005295
+   ],
+   [
+    82,
+    "HELP_BOTH",
+    1,
+    1.1705756533160945
+   ],
+   [
+    116,
+    "HELP_BOTH",
+    1,
+    0.26104662874215734
+   ],
+   [
+    126,
+    "HELP_LOC",
+    0,
+    0.376466298750054
+   ],
+   [
+    151,
+    "HELP_LOC",
+    0,
+    0.3068668704007073
+   ]
+  ],
+  "max_car_error": 1.3257673236214478,
+  "car_decisions": 32,
+  "drone_decisions": 59,
+  "drone_ms": 784.0560927796074,
+  "wall_s": 55.44286870956421,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 32,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 581.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 2,
+  "helps_poi": 1,
+  "helps_both": 3,
+  "help_log": [
+   [
+    18,
+    "SHARE_DATA",
+    1,
+    0.44778235317697124
+   ],
+   [
+    35,
+    "HELP_BOTH",
+    1,
+    0.4911548787005295
+   ],
+   [
+    82,
+    "HELP_BOTH",
+    1,
+    1.1705756533160945
+   ],
+   [
+    116,
+    "HELP_BOTH",
+    1,
+    0.26104662874215734
+   ],
+   [
+    126,
+    "HELP_LOC",
+    0,
+    0.376466298750054
+   ],
+   [
+    151,
+    "HELP_LOC",
+    0,
+    0.3068668704007073
+   ]
+  ],
+  "max_car_error": 1.3257673236214478,
+  "car_decisions": 32,
+  "drone_decisions": 59,
+  "drone_ms": 784.7684084405292,
+  "wall_s": 57.14209794998169,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 33,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 595.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    27,
+    "SHARE_DATA",
+    2,
+    0.3973229796157818
+   ],
+   [
+    28,
+    "HELP_LOC",
+    0,
+    0.4407597077325134
+   ],
+   [
+    59,
+    "HELP_LOC",
+    0,
+    0.7047470694116514
+   ],
+   [
+    90,
+    "HELP_LOC",
+    0,
+    0.28636970580920007
+   ],
+   [
+    121,
+    "HELP_LOC",
+    0,
+    1.832654905670863
+   ],
+   [
+    153,
+    "HELP_LOC",
+    0,
+    0.7020239186752039
+   ],
+   [
+    187,
+    "HELP_LOC",
+    0,
+    0.6072926659899303
+   ]
+  ],
+  "max_car_error": 1.8034255920340567,
+  "car_decisions": 31,
+  "drone_decisions": 51,
+  "drone_ms": 225.89343056874804,
+  "wall_s": 20.711554765701294,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 33,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 685.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 4,
+  "helps_loc": 3,
+  "helps_poi": 0,
+  "helps_both": 1,
+  "help_log": [
+   [
+    55,
+    "HELP_BOTH",
+    1,
+    0.7051225097817327
+   ],
+   [
+    81,
+    "HELP_LOC",
+    0,
+    0.3358032330530772
+   ],
+   [
+    101,
+    "HELP_LOC",
+    0,
+    1.0501508744528372
+   ],
+   [
+    123,
+    "HELP_LOC",
+    0,
+    1.1181128474503086
+   ]
+  ],
+  "max_car_error": 1.5261844436376153,
+  "car_decisions": 36,
+  "drone_decisions": 57,
+  "drone_ms": 852.6734871228288,
+  "wall_s": 60.748382329940796,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 33,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 685.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 4,
+  "helps_loc": 3,
+  "helps_poi": 0,
+  "helps_both": 1,
+  "help_log": [
+   [
+    55,
+    "HELP_BOTH",
+    1,
+    0.7051225097817327
+   ],
+   [
+    81,
+    "HELP_LOC",
+    0,
+    0.3358032330530772
+   ],
+   [
+    101,
+    "HELP_LOC",
+    0,
+    1.0501508744528372
+   ],
+   [
+    123,
+    "HELP_LOC",
+    0,
+    1.1181128474503086
+   ]
+  ],
+  "max_car_error": 1.5261844436376153,
+  "car_decisions": 36,
+  "drone_decisions": 57,
+  "drone_ms": 805.6909454034961,
+  "wall_s": 56.874245405197144,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 34,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 657.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 6,
+  "helps_poi": 0,
+  "helps_both": 0,
+  "help_log": [
+   [
+    33,
+    "HELP_LOC",
+    0,
+    0.8664065381962612
+   ],
+   [
+    61,
+    "HELP_LOC",
+    0,
+    1.1888494172904114
+   ],
+   [
+    92,
+    "HELP_LOC",
+    0,
+    0.08219468181851114
+   ],
+   [
+    121,
+    "HELP_LOC",
+    0,
+    0.182828839527506
+   ],
+   [
+    149,
+    "HELP_LOC",
+    0,
+    0.4171067261831271
+   ],
+   [
+    178,
+    "HELP_LOC",
+    0,
+    0.4314045018640013
+   ]
+  ],
+  "max_car_error": 1.2054305233451899,
+  "car_decisions": 32,
+  "drone_decisions": 59,
+  "drone_ms": 226.76534888122953,
+  "wall_s": 23.11298441886902,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 34,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 567.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 5,
+  "helps_loc": 4,
+  "helps_poi": 0,
+  "helps_both": 1,
+  "help_log": [
+   [
+    21,
+    "HELP_BOTH",
+    2,
+    0.7524052887633839
+   ],
+   [
+    46,
+    "HELP_LOC",
+    0,
+    0.5504854052397683
+   ],
+   [
+    71,
+    "HELP_LOC",
+    0,
+    0.7095063657923389
+   ],
+   [
+    99,
+    "HELP_LOC",
+    0,
+    0.3335377070726937
+   ],
+   [
+    171,
+    "HELP_LOC",
+    0,
+    1.003653456509956
+   ]
+  ],
+  "max_car_error": 1.547101126125039,
+  "car_decisions": 36,
+  "drone_decisions": 61,
+  "drone_ms": 797.5828580164803,
+  "wall_s": 58.73562717437744,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 34,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 567.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 5,
+  "helps_loc": 4,
+  "helps_poi": 0,
+  "helps_both": 1,
+  "help_log": [
+   [
+    21,
+    "HELP_BOTH",
+    2,
+    0.7524052887633839
+   ],
+   [
+    46,
+    "HELP_LOC",
+    0,
+    0.5504854052397683
+   ],
+   [
+    71,
+    "HELP_LOC",
+    0,
+    0.7095063657923389
+   ],
+   [
+    99,
+    "HELP_LOC",
+    0,
+    0.3335377070726937
+   ],
+   [
+    171,
+    "HELP_LOC",
+    0,
+    1.003653456509956
+   ]
+  ],
+  "max_car_error": 1.547101126125039,
+  "car_decisions": 36,
+  "drone_decisions": 61,
+  "drone_ms": 752.4332139671701,
+  "wall_s": 55.54424166679382,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 35,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 831.0,
+  "rescued": 2,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    30,
+    "HELP_LOC",
+    0,
+    0.8972813652262314
+   ],
+   [
+    52,
+    "SHARE_DATA",
+    2,
+    0.46444930926459366
+   ],
+   [
+    64,
+    "HELP_LOC",
+    0,
+    0.6347502616888829
+   ],
+   [
+    97,
+    "HELP_LOC",
+    0,
+    1.216523583713049
+   ],
+   [
+    127,
+    "HELP_LOC",
+    0,
+    0.8388922399825597
+   ],
+   [
+    156,
+    "HELP_LOC",
+    0,
+    0.5862351818683893
+   ],
+   [
+    186,
+    "HELP_LOC",
+    0,
+    0.4307043582564947
+   ]
+  ],
+  "max_car_error": 1.1909794751032583,
+  "car_decisions": 28,
+  "drone_decisions": 55,
+  "drone_ms": 207.04262010893382,
+  "wall_s": 19.86422085762024,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 35,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 616.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 9,
+  "helps_loc": 6,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    4,
+    "HELP_BOTH",
+    1,
+    0.37535116411808117
+   ],
+   [
+    21,
+    "HELP_BOTH",
+    1,
+    0.6583016171972063
+   ],
+   [
+    32,
+    "HELP_LOC",
+    0,
+    0.6581705186570448
+   ],
+   [
+    61,
+    "HELP_LOC",
+    0,
+    0.5005275101898848
+   ],
+   [
+    74,
+    "HELP_LOC",
+    0,
+    1.2064585508701866
+   ],
+   [
+    83,
+    "HELP_BOTH",
+    1,
+    0.20769294992193538
+   ],
+   [
+    103,
+    "HELP_LOC",
+    0,
+    0.7899789300844186
+   ],
+   [
+    131,
+    "HELP_LOC",
+    0,
+    0.7925762879876023
+   ],
+   [
+    148,
+    "HELP_LOC",
+    0,
+    0.6087163071762762
+   ]
+  ],
+  "max_car_error": 1.1819285608727248,
+  "car_decisions": 33,
+  "drone_decisions": 61,
+  "drone_ms": 565.502607098544,
+  "wall_s": 42.758113861083984,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 35,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 616.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 9,
+  "helps_loc": 6,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    4,
+    "HELP_BOTH",
+    1,
+    0.37535116411808117
+   ],
+   [
+    21,
+    "HELP_BOTH",
+    1,
+    0.6583016171972063
+   ],
+   [
+    32,
+    "HELP_LOC",
+    0,
+    0.6581705186570448
+   ],
+   [
+    61,
+    "HELP_LOC",
+    0,
+    0.5005275101898848
+   ],
+   [
+    74,
+    "HELP_LOC",
+    0,
+    1.2064585508701866
+   ],
+   [
+    83,
+    "HELP_BOTH",
+    1,
+    0.20769294992193538
+   ],
+   [
+    103,
+    "HELP_LOC",
+    0,
+    0.7899789300844186
+   ],
+   [
+    131,
+    "HELP_LOC",
+    0,
+    0.7925762879876023
+   ],
+   [
+    148,
+    "HELP_LOC",
+    0,
+    0.6087163071762762
+   ]
+  ],
+  "max_car_error": 1.1819285608727248,
+  "car_decisions": 33,
+  "drone_decisions": 61,
+  "drone_ms": 535.6781810657043,
+  "wall_s": 40.704301595687866,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 36,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 724.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 8,
+  "helps_loc": 6,
+  "helps_poi": 2,
+  "helps_both": 0,
+  "help_log": [
+   [
+    31,
+    "HELP_LOC",
+    0,
+    1.3315636043109054
+   ],
+   [
+    32,
+    "SHARE_DATA",
+    1,
+    0.17983035948095064
+   ],
+   [
+    63,
+    "HELP_LOC",
+    0,
+    0.7075327163459527
+   ],
+   [
+    95,
+    "HELP_LOC",
+    0,
+    0.8334396014378739
+   ],
+   [
+    114,
+    "SHARE_DATA",
+    2,
+    0.7087412752512995
+   ],
+   [
+    125,
+    "HELP_LOC",
+    0,
+    0.3357526183664937
+   ],
+   [
+    153,
+    "HELP_LOC",
+    0,
+    0.7010532016014112
+   ],
+   [
+    181,
+    "HELP_LOC",
+    0,
+    0.7719072582853185
+   ]
+  ],
+  "max_car_error": 1.4611152410646995,
+  "car_decisions": 34,
+  "drone_decisions": 69,
+  "drone_ms": 174.5076952754681,
+  "wall_s": 21.16422152519226,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 36,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 805.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 4,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    19,
+    "HELP_BOTH",
+    1,
+    1.0800125953004434
+   ],
+   [
+    40,
+    "HELP_BOTH",
+    1,
+    0.5947782846279085
+   ],
+   [
+    60,
+    "HELP_LOC",
+    0,
+    0.5400226819039864
+   ],
+   [
+    77,
+    "HELP_LOC",
+    0,
+    0.5530354796792373
+   ],
+   [
+    94,
+    "HELP_LOC",
+    0,
+    0.6466415434968855
+   ],
+   [
+    126,
+    "HELP_LOC",
+    0,
+    0.2547262918341668
+   ],
+   [
+    187,
+    "HELP_BOTH",
+    1,
+    0.7005874563039952
+   ]
+  ],
+  "max_car_error": 1.01628869518174,
+  "car_decisions": 28,
+  "drone_decisions": 65,
+  "drone_ms": 641.1340052614833,
+  "wall_s": 48.739335775375366,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 36,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 805.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 4,
+  "helps_poi": 0,
+  "helps_both": 3,
+  "help_log": [
+   [
+    19,
+    "HELP_BOTH",
+    1,
+    1.0800125953004434
+   ],
+   [
+    40,
+    "HELP_BOTH",
+    1,
+    0.5947782846279085
+   ],
+   [
+    60,
+    "HELP_LOC",
+    0,
+    0.5400226819039864
+   ],
+   [
+    77,
+    "HELP_LOC",
+    0,
+    0.5530354796792373
+   ],
+   [
+    94,
+    "HELP_LOC",
+    0,
+    0.6466415434968855
+   ],
+   [
+    126,
+    "HELP_LOC",
+    0,
+    0.2547262918341668
+   ],
+   [
+    187,
+    "HELP_BOTH",
+    1,
+    0.7005874563039952
+   ]
+  ],
+  "max_car_error": 1.01628869518174,
+  "car_decisions": 28,
+  "drone_decisions": 65,
+  "drone_ms": 621.3978191845504,
+  "wall_s": 47.33686900138855,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 37,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 580.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    27,
+    "HELP_LOC",
+    0,
+    1.3953484458448684
+   ],
+   [
+    32,
+    "SHARE_DATA",
+    2,
+    0.28016388798664454
+   ],
+   [
+    57,
+    "HELP_LOC",
+    0,
+    0.5148604523241531
+   ],
+   [
+    86,
+    "HELP_LOC",
+    0,
+    0.7096244855861562
+   ],
+   [
+    118,
+    "HELP_LOC",
+    0,
+    0.5602156553468481
+   ],
+   [
+    148,
+    "HELP_LOC",
+    0,
+    1.3455179275251472
+   ],
+   [
+    178,
+    "HELP_LOC",
+    0,
+    0.5813018374129653
+   ]
+  ],
+  "max_car_error": 1.4315921163887955,
+  "car_decisions": 30,
+  "drone_decisions": 63,
+  "drone_ms": 179.68610566655,
+  "wall_s": 18.74583077430725,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 37,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 423.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 4,
+  "helps_loc": 2,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    24,
+    "HELP_BOTH",
+    1,
+    1.2375953359327516
+   ],
+   [
+    86,
+    "HELP_LOC",
+    0,
+    1.2253845345444203
+   ],
+   [
+    120,
+    "HELP_BOTH",
+    1,
+    0.17554160416529863
+   ],
+   [
+    150,
+    "HELP_LOC",
+    0,
+    1.414027767560707
+   ]
+  ],
+  "max_car_error": 1.3984486193086099,
+  "car_decisions": 27,
+  "drone_decisions": 63,
+  "drone_ms": 732.6900802857829,
+  "wall_s": 52.1368772983551,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 37,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 423.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 4,
+  "helps_loc": 2,
+  "helps_poi": 0,
+  "helps_both": 2,
+  "help_log": [
+   [
+    24,
+    "HELP_BOTH",
+    1,
+    1.2375953359327516
+   ],
+   [
+    86,
+    "HELP_LOC",
+    0,
+    1.2253845345444203
+   ],
+   [
+    120,
+    "HELP_BOTH",
+    1,
+    0.17554160416529863
+   ],
+   [
+    150,
+    "HELP_LOC",
+    0,
+    1.414027767560707
+   ]
+  ],
+  "max_car_error": 1.3984486193086099,
+  "car_decisions": 27,
+  "drone_decisions": 63,
+  "drone_ms": 720.7149652540032,
+  "wall_s": 51.43755483627319,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 38,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 719.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 8,
+  "helps_loc": 6,
+  "helps_poi": 2,
+  "helps_both": 0,
+  "help_log": [
+   [
+    34,
+    "HELP_LOC",
+    0,
+    1.428696918771648
+   ],
+   [
+    58,
+    "SHARE_DATA",
+    2,
+    1.441591928686423
+   ],
+   [
+    63,
+    "HELP_LOC",
+    0,
+    1.7361639467200767
+   ],
+   [
+    85,
+    "SHARE_DATA",
+    2,
+    0.7328238323311164
+   ],
+   [
+    92,
+    "HELP_LOC",
+    0,
+    0.9605400339133733
+   ],
+   [
+    123,
+    "HELP_LOC",
+    0,
+    0.5066356237973165
+   ],
+   [
+    157,
+    "HELP_LOC",
+    0,
+    0.7811727091186395
+   ],
+   [
+    185,
+    "HELP_LOC",
+    0,
+    0.6491328973587709
+   ]
+  ],
+  "max_car_error": 1.769205392806359,
+  "car_decisions": 30,
+  "drone_decisions": 59,
+  "drone_ms": 180.65450281346014,
+  "wall_s": 17.779874086380005,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 38,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 582.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 3,
+  "helps_poi": 1,
+  "helps_both": 2,
+  "help_log": [
+   [
+    11,
+    "HELP_LOC",
+    0,
+    0.6642738889114824
+   ],
+   [
+    38,
+    "SHARE_DATA",
+    1,
+    0.5171653927854019
+   ],
+   [
+    56,
+    "HELP_BOTH",
+    0,
+    0.7128303975010848
+   ],
+   [
+    68,
+    "HELP_BOTH",
+    1,
+    0.10025359333945506
+   ],
+   [
+    81,
+    "HELP_LOC",
+    0,
+    0.7276547301550831
+   ],
+   [
+    181,
+    "HELP_LOC",
+    0,
+    0.5571744230529366
+   ]
+  ],
+  "max_car_error": 1.4093260466654365,
+  "car_decisions": 37,
+  "drone_decisions": 57,
+  "drone_ms": 632.5646077194075,
+  "wall_s": 45.33305549621582,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 38,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 582.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 6,
+  "helps_loc": 3,
+  "helps_poi": 1,
+  "helps_both": 2,
+  "help_log": [
+   [
+    11,
+    "HELP_LOC",
+    0,
+    0.6642738889114824
+   ],
+   [
+    38,
+    "SHARE_DATA",
+    1,
+    0.5171653927854019
+   ],
+   [
+    56,
+    "HELP_BOTH",
+    0,
+    0.7128303975010848
+   ],
+   [
+    68,
+    "HELP_BOTH",
+    1,
+    0.10025359333945506
+   ],
+   [
+    81,
+    "HELP_LOC",
+    0,
+    0.7276547301550831
+   ],
+   [
+    181,
+    "HELP_LOC",
+    0,
+    0.5571744230529366
+   ]
+  ],
+  "max_car_error": 1.4093260466654365,
+  "car_decisions": 37,
+  "drone_decisions": 57,
+  "drone_ms": 596.8870276665257,
+  "wall_s": 43.20903968811035,
+  "model": "voa_free"
+ },
+ {
+  "policy": "threshold",
+  "world": 39,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 479.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 7,
+  "helps_loc": 6,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    18,
+    "SHARE_DATA",
+    2,
+    0.14546346277817954
+   ],
+   [
+    32,
+    "HELP_LOC",
+    0,
+    0.2721245237785382
+   ],
+   [
+    64,
+    "HELP_LOC",
+    0,
+    0.6823432711865902
+   ],
+   [
+    94,
+    "HELP_LOC",
+    0,
+    0.8540433837217939
+   ],
+   [
+    124,
+    "HELP_LOC",
+    0,
+    0.7083084797850819
+   ],
+   [
+    156,
+    "HELP_LOC",
+    0,
+    0.9629357669318523
+   ],
+   [
+    187,
+    "HELP_LOC",
+    0,
+    0.10701705427068452
+   ]
+  ],
+  "max_car_error": 1.2211479401461642,
+  "car_decisions": 36,
+  "drone_decisions": 60,
+  "drone_ms": 179.98061391669276,
+  "wall_s": 20.243318557739258,
+  "model": "rule_d0.5"
+ },
+ {
+  "policy": "voa",
+  "world": 39,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 568.0,
+  "rescued": 4,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 4,
+  "helps_loc": 3,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    38,
+    "SHARE_DATA",
+    1,
+    0.27064210303977165
+   ],
+   [
+    52,
+    "HELP_LOC",
+    0,
+    0.2799138432370409
+   ],
+   [
+    97,
+    "HELP_LOC",
+    0,
+    0.6292691586504168
+   ],
+   [
+    181,
+    "HELP_LOC",
+    0,
+    0.9076196417773994
+   ]
+  ],
+  "max_car_error": 1.2506000589394608,
+  "car_decisions": 30,
+  "drone_decisions": 64,
+  "drone_ms": 619.0898996875376,
+  "wall_s": 46.63876509666443,
+  "model": "voa"
+ },
+ {
+  "policy": "voa",
+  "world": 39,
+  "level": 3,
+  "tiles": 1,
+  "drone_far": false,
+  "grid": 20,
+  "J": 570.0,
+  "rescued": 3,
+  "n_victims": 5,
+  "t_end": 200,
+  "helps": 4,
+  "helps_loc": 3,
+  "helps_poi": 1,
+  "helps_both": 0,
+  "help_log": [
+   [
+    20,
+    "HELP_LOC",
+    0,
+    0.5127998814450492
+   ],
+   [
+    80,
+    "HELP_LOC",
+    0,
+    1.3596355932938329
+   ],
+   [
+    89,
+    "SHARE_DATA",
+    1,
+    0.45333541189671805
+   ],
+   [
+    114,
+    "HELP_LOC",
+    0,
+    0.18126711218599068
+   ]
+  ],
+  "max_car_error": 1.288470216924064,
+  "car_decisions": 33,
+  "drone_decisions": 57,
+  "drone_ms": 624.5001868068867,
+  "wall_s": 43.85443115234375,
+  "model": "voa_free"
+ }
+]
