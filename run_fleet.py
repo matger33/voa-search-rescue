@@ -33,7 +33,7 @@ procs = []
 def start(name, cmd, env=None):
     log = open(OUT / f"{name}.log", "w")
     p = subprocess.Popen(["bash", "-c", SETUP + "exec " + cmd], stdout=log, stderr=subprocess.STDOUT,
-                         start_new_session=True, env={**os.environ, "PYTHONUNBUFFERED": "1", **(env or {})})
+                         start_new_session=True, preexec_fn=lambda: signal.signal(signal.SIGINT, signal.SIG_DFL), env={**os.environ, "PYTHONUNBUFFERED": "1", **(env or {})})
     procs.append((name, p))
     return p
 
@@ -92,7 +92,17 @@ def nav2_params(cfg):
     ctl = p["controller_server"]["ros__parameters"]
     goal = ctl["general_goal_checker"]
     goal.update(xy_goal_tolerance=0.1, yaw_goal_tolerance=6.3)
-    ctl["FollowPath"]["xy_goal_tolerance"] = 0.1
+    # Turn towards the path, then drive at a constant speed: what the planner assumes (1 cell per tick). The default
+    # controller (DWB) stood still for a quarter of an episode when the path started behind or beside the car.
+    ctl["FollowPath"] = {
+        "plugin": "nav2_regulated_pure_pursuit_controller::RegulatedPurePursuitController",
+        "desired_linear_vel": 0.26, "lookahead_dist": 0.35, "min_lookahead_dist": 0.25, "max_lookahead_dist": 0.5,
+        "use_velocity_scaled_lookahead_dist": False, "transform_tolerance": 0.2,
+        "min_approach_linear_velocity": 0.1, "approach_velocity_scaling_dist": 0.25,
+        "use_collision_detection": True, "max_allowed_time_to_collision_up_to_carrot": 0.6,
+        "use_regulated_linear_velocity_scaling": False, "use_cost_regulated_linear_velocity_scaling": False,
+        "use_rotate_to_heading": True, "rotate_to_heading_min_angle": 0.6, "rotate_to_heading_angular_vel": 1.5,
+        "max_angular_accel": 3.2, "allow_reversing": False, "max_robot_pose_search_dist": 10.0}
     ctl["progress_checker"].update(required_movement_radius=0.2, movement_time_allowance=8.0)
     planner = p["planner_server"]["ros__parameters"]["GridBased"]
     planner.update(tolerance=0.3, allow_unknown=True)
@@ -114,6 +124,13 @@ def main():
     ap.add_argument("--rviz", action="store_true")
     ap.add_argument("--cameras", action="store_true", help="simulate the cameras too (slow)")
     a = ap.parse_args()
+
+    def interrupted(*_):
+        raise KeyboardInterrupt
+    for sig in (signal.SIGINT, signal.SIGTERM):                   # also when started in the background (nohup ... &)
+        signal.signal(sig, interrupted)
+    if subprocess.run(["pgrep", "-x", "gzserver"], capture_output=True).returncode == 0:
+        sys.exit("Gazebo is already running: stop the other episode first")
 
     import yaml
     from voa import make_world as mw

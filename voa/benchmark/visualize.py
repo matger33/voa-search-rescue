@@ -139,7 +139,7 @@ def draw(exp, run_dir, group, world, models, traces, records, path):
     level, tiles, far = group
     spec = make_world(level, tiles, world, int(exp["worlds"].get("victims", 5)), far)
     size, n = 20 * tiles, len(models)
-    fig, axes = plt.subplots(2, n, figsize=(3.9 * n + 0.6, 5.9), height_ratios=(3, 1.25), squeeze=False)
+    fig, axes = plt.subplots(2, n, figsize=(3.9 * n + 0.6, 5.9), gridspec_kw={"height_ratios": (3, 1.25)}, squeeze=False)
     t_max = max(len(traces[m]["car_err"]) for m in models) - 1
     max_err = 1.05 * max(0.5, max(max(traces[m]["car_err"]) for m in models))
     for k, m in enumerate(models):

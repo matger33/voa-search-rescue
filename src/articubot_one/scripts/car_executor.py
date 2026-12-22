@@ -8,6 +8,8 @@
 Drift is injected here: estimate = true position (/odom) + error; the error grows by sigma_odo * sqrt(cells driven)
 per axis, and every goal is sent shifted by the error, so the car really ends up off by it."""
 
+from types import SimpleNamespace
+
 import numpy as np
 from action_msgs.msg import GoalStatus
 from nav2_msgs.action import NavigateToPose
@@ -53,7 +55,7 @@ class CarExecutor(FleetNode):
         self.belief_pub = self.create_publisher(OccupancyGrid, "/car/belief", 1)
         self.listen_pose("/odom", self.odom)
         for s in self.cfg.car_sensors:
-            self.listen(f"/car/{s.name}_detections", lambda m, name=s.name: self.car.sense(self.world, {name: [tuple(c) for c in m["cells"]]}))
+            self.listen(f"/car/{s.name}_detections", lambda m, name=s.name: self.sense(name, m))
         self.listen("/fleet/robot_status", self.status)
         self.listen("/fleet/rescue", lambda m: self.car.on_rescue(self.world, tuple(m["cell"])))
         self.listen("/car/help", self.help)
@@ -77,6 +79,14 @@ class CarExecutor(FleetNode):
         if m["finished"] and not self.finished:
             self.finished = True
             self.cancel()
+
+    def sense(self, name, m):
+        """Detections are placed around where the car THOUGHT it was when they were made (true position then + error)."""
+        if self.world.car_true is None:
+            return
+        at = np.array(m["at"])
+        then = SimpleNamespace(car_true=at, car_error=self.world.car_error, car_est=at + self.world.car_error)
+        self.car.sense(then, {name: [tuple(c) for c in m["cells"]]})
 
     def help(self, m):
         self.car.on_help(self.world, loc=m["loc"], pois=[(int(i), int(j), p) for i, j, p in m["pois"]])

@@ -653,7 +653,7 @@ def main():
             self.group = ttk.Combobox(d, state="readonly", width=28)
             self.group.grid(row=0, column=0, padx=2)
             self.group.bind("<<ComboboxSelected>>", lambda _: self.fill_worlds())
-            self.world = ttk.Combobox(d, state="readonly", width=60)
+            self.world = ttk.Combobox(d, state="readonly", width=50)
             self.world.grid(row=0, column=1, padx=2)
             self.biggest = tk.BooleanVar()
             ttk.Checkbutton(d, text="biggest difference first", variable=self.biggest, command=self.fill_worlds).grid(row=0, column=2, padx=6)
@@ -662,7 +662,7 @@ def main():
             self.draw_b = ttk.Button(d, text="Draw", command=self.draw)
             self.draw_b.grid(row=1, column=1, sticky="w", padx=2)
             self.hint = ttk.Label(d, foreground="gray40")
-            self.hint.grid(row=1, column=1, columnspan=2, sticky="w", padx=110)
+            self.hint.grid(row=1, column=1, columnspan=2, sticky="w", padx=130)
 
         def refresh(self):
             self.tree.delete(*self.tree.get_children())
@@ -779,12 +779,25 @@ def main():
     if "--screens" in sys.argv:
         out = sys.argv[sys.argv.index("--screens") + 1]
         runs = [os.path.join(RESULTS, n, r) for n, rs in list_runs() for r in rs]
-        for name, args in (("home", (Home,)), ("create", (Create,)), ("past", (Past, runs[0] if runs else None))):
+        example = os.path.join(EXPERIMENTS, "example.yaml")
+        for name, args in (("home", (Home,)), ("create", (Create,)), ("past", (Past, runs[0] if runs else None)), ("running", (Running, example, True))):
             app.show(*args)
-            for _ in range(8):
+            for _ in range(8 if name != "running" else 2400):
                 app.update()
                 time.sleep(0.05)
+                if name == "past" and _ == 3 and runs:
+                    app.screen.draw()                              # a picture, as with the button
+                if name == "running" and str(app.screen.view["state"]) == "normal":
+                    break
+            if name == "past" and runs:
+                end = time.time() + 20
+                while time.time() < end and str(app.screen.draw_b["state"]) == "disabled":
+                    app.update()
+                    time.sleep(0.05)
+                app.update()
             subprocess.run(["import", "-window", "root", os.path.join(out, f"{name}.png")])
+        if app.proc and app.proc.poll() is None:
+            os.killpg(app.proc.pid, signal.SIGTERM)
         app.destroy()
         return
     app.mainloop()

@@ -1,0 +1,30 @@
+# Did the rebuild (2026-12-22) bring back the behavior of the lost code? Same setup as Table 1 of the proposal,
+# with the OLD choices switched back on (μ = 0 until the first POI, the drone sees through roofs).
+#     python3 -m voa.benchmark.run voa/experiments/validate_table1.yaml
+# The maps are new (the generator was rewritten), so compare the ORDER and the GAPS, not J world by world.
+# Old numbers:  never 806.5 (2.02 rescued)   rule d0.5 617.3 (3.85)   d1 703.1   d2 739.5   d1_n1 675.6   voa 542.5 (4.33)
+
+name: validate_table1
+description: the rebuilt code with the old settings, against Table 1 of the proposal
+
+worlds:
+  level: 3
+  tiles: 1
+  drone_far: false
+  seeds: 40
+  first_seed: 0
+  victims: 5
+
+budget: fast
+
+baseline: rule_d0.5
+
+config: {roofs_hide_from_drone: false}
+
+models:
+  never:       {policy: never}
+  rule_d0.5:   {policy: threshold, help_d0: 0.5, help_n0: 2}
+  rule_d1:     {policy: threshold, help_d0: 1.0, help_n0: 2}
+  rule_d2:     {policy: threshold, help_d0: 2.0, help_n0: 2}
+  rule_d1_n1:  {policy: threshold, help_d0: 1.0, help_n0: 1}
+  voa_old:     {policy: voa, voa_mu_default: 0.0}

@@ -9,6 +9,7 @@ Decisions run in a thread, so it keeps flying while it thinks; detections wait u
 Parameter help_policy: never | threshold | voa."""
 
 import threading
+from types import SimpleNamespace
 
 import numpy as np
 from geometry_msgs.msg import Twist
@@ -46,7 +47,7 @@ class DroneExecutor(FleetNode):
         self.cmd = self.create_publisher(Twist, "/drone/cmd_vel", 10)
         self.listen_pose("/drone/odom", self.odom)
         for s in self.cfg.drone_sensors:
-            self.listen(f"/drone/{s.name}_detections", lambda m, name=s.name: self.waiting.append({name: [tuple(c) for c in m["cells"]]}))
+            self.listen(f"/drone/{s.name}_detections", lambda m, name=s.name: self.waiting.append((np.array(m["at"]), {name: [tuple(c) for c in m["cells"]]})))
         self.listen("/fleet/robot_status", self.status)
         self.listen("/car/broadcast", self.broadcast)
         self.listen("/drone/help_ack", self.ack)
@@ -70,7 +71,8 @@ class DroneExecutor(FleetNode):
         d = self.drone
         if not self.thinking:
             while self.waiting:
-                d.sense(self.world, self.waiting.pop(0), self.bc["rescued_cells"])
+                at, seen = self.waiting.pop(0)
+                d.sense(SimpleNamespace(drone_pos=at), seen, self.bc["rescued_cells"])     # from where it was then
             helping = d.action is not None and d.action.is_help
             due = d.needs_decision or (not helping and self.world.t - d.last_decision_t >= self.cfg.drone_macro_ticks)
             if due:

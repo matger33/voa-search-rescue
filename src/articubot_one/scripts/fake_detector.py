@@ -2,7 +2,8 @@
 """Fake detections: the probabilistic sensor model on the true poses, once per tick (benchmark/truth_sim.py's detect).
 
   in   /fleet/robot_status
-  out  /car/<sensor>_detections, /drone/<sensor>_detections   {"cells": [[di, dj], ...], "tick"}: offsets from the robot
+  out  /car/<sensor>_detections, /drone/<sensor>_detections   {"cells": [[di, dj], ...], "tick", "at"}: offsets from the
+       robot's cell, and where the robot was then (like a stamped pose: it moves while the message is on its way)
 Replace this node to use a real detector: same topics."""
 
 import numpy as np
@@ -32,7 +33,7 @@ class FakeDetector(FleetNode):
             w.victim_grid[i, j] = False
         for robot in ("car", "drone"):
             for name, cells in w.detect(robot).items():
-                self.send(f"/{robot}/{name}_detections", {"cells": cells, "tick": tick})
+                self.send(f"/{robot}/{name}_detections", {"cells": cells, "tick": tick, "at": m[robot]})
 
 
 if __name__ == "__main__":

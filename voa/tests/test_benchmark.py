@@ -242,3 +242,14 @@ def test_same_episode_twice_is_identical():
     cfg = make_config(1, "tiny", t_max=60)
     a, b = (run_episode(cfg, make_world(3, 1, 0, 5), "voa", record=True) for _ in range(2))
     assert a["J"] == b["J"] and a["trace"] == b["trace"]
+
+
+def test_a_picture_of_a_saved_run(tmp_path):
+    from voa.benchmark.visualize import picture
+    exp = {"name": "x", "worlds": {"level": 3, "seeds": 1}, "budget": "tiny", "config": {"t_max": 15}, "models": {m: {"policy": m} for m in ("never", "threshold")}}
+    f = tmp_path / "x.yaml"
+    f.write_text(yaml.safe_dump(exp))
+    exp = ex.load(str(f))
+    results, wall = run_all(ex.tasks(exp), jobs=1, progress=False)
+    save(results, exp, str(f), str(tmp_path / "out"), wall, 1)
+    assert os.path.getsize(picture(str(tmp_path / "out"))) > 10000
