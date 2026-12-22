@@ -183,4 +183,17 @@ Status as of 2026-11-19: implemented and running in Gazebo: the car searches for
 
 **Full-Information is adapted, on purpose.** In Goshen & Keren the agent plans as if it saw the sampled state. Here all help *is information*, so that agent gains nothing from it and VOA would always be exactly 0. Our version keeps the deterministic, optimal, per-world plan, but the car may only drive directly to victims **marked in its map**, lands off by its error, and must sweep for the others. This deserves a sentence in the thesis.
 
-**Gazebo:** the drone flies at 0.9 m, above the walls, as in the planners' world and the proposal, so it needs no SLAM or Nav2 of its own (the lost version flew at 0.3 m with both). The car's wheel size in `gazebo_control.xacro` now matches the model (it drove at 2/3 of the commanded speed).
+**Gazebo:** the drone flies at 0.9 m, above the walls, as in the planners' world and the proposal, so it needs no SLAM or Nav2 of its own (the lost version flew at 0.3 m with both). The car's wheel size in `gazebo_control.xacro` now matches the model (it drove at 2/3 of the commanded speed), and Nav2 uses Regulated Pure Pursuit: with the default controller the car stood still for 26% of a full episode and drove 0.58 cells per tick; the planner assumes 1.
+
+**Validation against the proposal's Table 1** (`experiments/validate_table1.yaml`, level 3, 40 worlds; the maps differ, so only averages and gaps compare):
+
+| | Table 1: J, rescued | Rebuilt: J, rescued | Table 1: ΔJ vs rule 0.5 | Rebuilt: ΔJ vs rule 0.5 |
+|---|---|---|---|---|
+| never | 806.5, 2.02 | 785.9, 2.10 | +189.2 | +236.8 ± 23.6 |
+| rule 0.5 | 617.3, 3.85 | 549.1, 4.22 | - | - |
+| rule 1 | 703.1 | 651.8, 3.50 | +85.8 | +102.7 ± 25.4 |
+| rule 2 | 739.5 | 686.6, 2.75 | +122.2 | +137.4 ± 25.9 |
+| rule 1, n=1 | 675.6 | 610.4, 3.70 | +58.3 | +61.2 ± 25.4 |
+| VOA (settings of then) | 542.5, 4.33 | 529.6, 4.50 | **-74.8 ± 18.2** | **-19.5 ± 23.9** |
+
+The order of all six models is the same. VOA's advantage over the best rule is **not** reproduced as significant: it has the right sign but is within one standard error of 0.
