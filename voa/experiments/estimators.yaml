@@ -1,0 +1,25 @@
+# Step 0 of the proposal: the three single-step estimators (Goshen & Keren) in quality and time.
+# full_information is adapted to information help: see FullInformationEvaluator in voa/single_step_voa_drone.py.
+#     python3 -m voa.benchmark.run voa/experiments/estimators.yaml
+name: estimators
+description: "Rollout-Policy vs First-Action vs Full-Information"
+
+worlds:
+  level: 3
+  tiles: 1
+  drone_far: false
+  seeds: 40
+  first_seed: 0
+  victims: 5
+
+budget: fast
+
+baseline: rule_d0.5
+
+config: {}
+
+models:
+  rule_d0.5:         {policy: threshold, help_d0: 0.5, help_n0: 2}
+  rollout_policy:    {policy: voa}
+  first_action:      {policy: voa, voa_value_method: first_action}
+  full_information:  {policy: voa, voa_value_method: full_information}

@@ -1,0 +1,23 @@
+# VOA vs the best rule vs no help, on HELD-OUT seeds 40..79.
+#     python3 -m voa.benchmark.run voa/experiments/voa_vs_rule05_heldout.yaml
+name: voa_vs_rule05_heldout
+description: "never vs rule_d0.5 vs VOA on held-out seeds, open (L0) and obstacle (L3) maps"
+
+worlds:
+  level: [0, 3]
+  tiles: 1
+  drone_far: false
+  seeds: 40
+  first_seed: 40
+  victims: 5
+
+budget: fast
+
+baseline: never
+
+config: {}
+
+models:
+  never:             {policy: never}
+  rule_d0.5:         {policy: threshold, help_d0: 0.5, help_n0: 2}
+  voa:               {policy: voa}

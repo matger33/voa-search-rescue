@@ -1,0 +1,26 @@
+# The car models its own drift and reports it (car_models_own_drift), against the drone computing it.
+#     python3 -m voa.benchmark.run voa/experiments/own_drift.yaml
+name: own_drift
+description: "naive car vs aware car"
+
+worlds:
+  level: 3
+  tiles: [1, 3]
+  drone_far: false
+  seeds: 12
+  first_seed: 0
+  victims: 12
+
+budget: fast
+
+baseline: never
+
+config: {}
+
+models:
+  never:             {policy: never}
+  never_aware:       {policy: never, car_models_own_drift: true}
+  rule:              {policy: threshold, help_d0: 0.5, help_n0: 2}
+  rule_aware:        {policy: threshold, help_d0: 0.5, help_n0: 2, car_models_own_drift: true}
+  voa:               {policy: voa}
+  voa_aware:         {policy: voa, car_models_own_drift: true}

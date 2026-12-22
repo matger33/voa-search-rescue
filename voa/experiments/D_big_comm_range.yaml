@@ -1,0 +1,26 @@
+# Big worlds, stage D: how much depends on the radio range?
+#     python3 -m voa.benchmark.run voa/experiments/D_big_comm_range.yaml
+name: D_big_comm_range
+description: "3x3 maps, r_comm 2 / 4 / 8"
+
+worlds:
+  level: 3
+  tiles: 3
+  drone_far: false
+  seeds: 12
+  first_seed: 0
+  victims: 6
+
+budget: fast
+
+baseline: rule_r4
+
+config: {}
+
+models:
+  rule_r2:           {policy: threshold, help_d0: 1.0, help_n0: 2, r_comm: 2.0}
+  voa_r2:            {policy: voa, r_comm: 2.0}
+  rule_r4:           {policy: threshold, help_d0: 1.0, help_n0: 2, r_comm: 4.0}
+  voa_r4:            {policy: voa, r_comm: 4.0}
+  rule_r8:           {policy: threshold, help_d0: 1.0, help_n0: 2, r_comm: 8.0}
+  voa_r8:            {policy: voa, r_comm: 8.0}

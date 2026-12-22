@@ -1,0 +1,23 @@
+# A small example to copy. All settings: voa/benchmark/experiment.py
+#     python3 -m voa.benchmark.run voa/experiments/example.yaml
+name: example
+description: "never, the rule and VOA on two small worlds"
+
+worlds:
+  level: 3
+  tiles: 1
+  drone_far: false
+  seeds: 2
+  first_seed: 0
+  victims: 5
+
+budget: fast
+
+baseline: never
+
+config: {}
+
+models:
+  never:             {policy: never}
+  rule_d0.5:         {policy: threshold, help_d0: 0.5, help_n0: 2}
+  voa:               {policy: voa}

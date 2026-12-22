@@ -1,0 +1,24 @@
+# Big worlds, stage B: tune the rule on TRAINING worlds (seeds 100-111), so VOA meets its best opponent.
+#     python3 -m voa.benchmark.run voa/experiments/B_tune_3x3.yaml
+name: B_tune_3x3
+description: "3x3 maps, rule sweep on training worlds"
+
+worlds:
+  level: 3
+  tiles: 3
+  drone_far: false
+  seeds: 12
+  first_seed: 100
+  victims: 6
+
+budget: fast
+
+baseline: rule_d0.5
+
+config: {}
+
+models:
+  rule_d0.5:         {policy: threshold, help_d0: 0.5, help_n0: 2}
+  rule_d1:           {policy: threshold, help_d0: 1.0, help_n0: 2}
+  rule_d1.5:         {policy: threshold, help_d0: 1.5, help_n0: 2}
+  rule_d1_n3:        {policy: threshold, help_d0: 1.0, help_n0: 3}

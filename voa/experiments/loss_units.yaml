@@ -1,0 +1,23 @@
+# What did pricing the search loss in J from the start change? voa_free = the old μ = 0 until the first POI.
+#     python3 -m voa.benchmark.run voa/experiments/loss_units.yaml
+name: loss_units
+description: "the loss L_H: measured μ vs the old free start"
+
+worlds:
+  level: 3
+  tiles: 1
+  drone_far: false
+  seeds: 40
+  first_seed: 0
+  victims: 5
+
+budget: fast
+
+baseline: rule_d0.5
+
+config: {}
+
+models:
+  rule_d0.5:         {policy: threshold, help_d0: 0.5, help_n0: 2}
+  voa:               {policy: voa}
+  voa_free:          {policy: voa, voa_mu_default: 0.0}

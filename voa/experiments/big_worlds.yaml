@@ -1,0 +1,24 @@
+# The hypothesis of Step 0: VOA gains over the rule as worlds grow and the robots start far apart.
+# Long: about 2-6 minutes per episode at 3 x 3 maps.
+#     python3 -m voa.benchmark.run voa/experiments/big_worlds.yaml
+name: big_worlds
+description: "never, the rule and VOA by world size and start distance"
+
+worlds:
+  level: 3
+  tiles: [1, 2, 3]
+  drone_far: [false, true]
+  seeds: 12
+  first_seed: 0
+  victims: 9
+
+budget: fast
+
+baseline: never
+
+config: {}
+
+models:
+  never:             {policy: never}
+  rule_d0.5:         {policy: threshold, help_d0: 0.5, help_n0: 2}
+  voa:               {policy: voa}

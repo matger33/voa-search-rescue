@@ -1,0 +1,26 @@
+# Car homing (voa/homing.py): the camera sees a victim next to the car -> drive to the sighting.
+#     python3 -m voa.benchmark.run voa/experiments/homing_full.yaml
+name: homing_full
+description: "never / rule / VOA, each without and with car homing"
+
+worlds:
+  level: 3
+  tiles: [1, 3]
+  drone_far: [false, true]
+  seeds: 8
+  first_seed: 0
+  victims: 12
+
+budget: fast
+
+baseline: never
+
+config: {}
+
+models:
+  never:             {policy: never}
+  never_homing:      {policy: never, car_homing: true}
+  threshold:         {policy: threshold, help_d0: 0.5, help_n0: 2}
+  threshold_homing:  {policy: threshold, help_d0: 0.5, help_n0: 2, car_homing: true}
+  voa:               {policy: voa}
+  voa_homing:        {policy: voa, car_homing: true}

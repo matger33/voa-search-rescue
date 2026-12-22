@@ -1,0 +1,24 @@
+# Does dividing the sent POIs out of the car's belief beat counting them twice? Also for voa.benchmark.calibration.
+#     python3 -m voa.benchmark.run voa/experiments/sampler_ab.yaml
+name: sampler_ab
+description: "the VOA samplers"
+
+worlds:
+  level: 3
+  tiles: 1
+  drone_far: false
+  seeds: 40
+  first_seed: 0
+  victims: 5
+
+budget: fast
+
+baseline: never
+
+config: {}
+
+models:
+  never:             {policy: never}
+  voa_raw:           {policy: voa, voa_sampler: combined_raw}
+  voa_new:           {policy: voa, voa_sampler: combined}
+  voa_dpoi:          {policy: voa, voa_sampler: combined_drone_pois}

@@ -1,0 +1,23 @@
+# Big worlds, stage A: do big worlds run, and is the task neither hopeless nor trivial?
+#     python3 -m voa.benchmark.run voa/experiments/A_calib_3x3.yaml
+name: A_calib_3x3
+description: "3x3 maps, 4 worlds, first look"
+
+worlds:
+  level: 3
+  tiles: 3
+  drone_far: [false, true]
+  seeds: 4
+  first_seed: 0
+  victims: 6
+
+budget: fast
+
+baseline: never
+
+config: {}
+
+models:
+  never:             {policy: never}
+  rule_d0.5:         {policy: threshold, help_d0: 0.5, help_n0: 2}
+  voa:               {policy: voa}

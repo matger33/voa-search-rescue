@@ -1,0 +1,23 @@
+# What do obstacles change?
+#     python3 -m voa.benchmark.run voa/experiments/obstacles_vs_open.yaml
+name: obstacles_vs_open
+description: "levels 0-3, single maps"
+
+worlds:
+  level: [0, 1, 2, 3]
+  tiles: 1
+  drone_far: false
+  seeds: 20
+  first_seed: 0
+  victims: 5
+
+budget: fast
+
+baseline: never
+
+config: {}
+
+models:
+  never:             {policy: never}
+  rule_d0.5:         {policy: threshold, help_d0: 0.5, help_n0: 2}
+  voa:               {policy: voa}

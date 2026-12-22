@@ -1,0 +1,23 @@
+# Big worlds, stage C: the main comparison, on UNSEEN worlds. Put the best rule of stage B in rule_tuned first.
+#     python3 -m voa.benchmark.run voa/experiments/C_big_main.yaml
+name: C_big_main
+description: "3x3 maps, near and far"
+
+worlds:
+  level: 3
+  tiles: 3
+  drone_far: [false, true]
+  seeds: 24
+  first_seed: 0
+  victims: 6
+
+budget: fast
+
+baseline: rule_tuned
+
+config: {}
+
+models:
+  never:             {policy: never}
+  rule_tuned:        {policy: threshold, help_d0: 1.0, help_n0: 2}
+  voa:               {policy: voa}

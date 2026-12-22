@@ -1,0 +1,29 @@
+# VOA against a swept threshold rule and no help, on the same 40 worlds.
+# The sweep picks the best rule ON THESE worlds (that flatters the rule); confirm on held-out seeds.
+#     python3 -m voa.benchmark.run voa/experiments/voa_vs_rule.yaml
+name: voa_vs_rule
+description: "no help vs a swept threshold rule vs single-step VOA, level-3 maps"
+
+worlds:
+  level: 3
+  tiles: 1
+  drone_far: false
+  seeds: 40
+  first_seed: 0
+  victims: 5
+
+budget: fast
+
+baseline: never
+
+config: {}
+
+models:
+  never:             {policy: never}
+  rule_d0.5:         {policy: threshold, help_d0: 0.5, help_n0: 2}
+  rule_d1:           {policy: threshold, help_d0: 1.0, help_n0: 2}
+  rule_d2:           {policy: threshold, help_d0: 2.0, help_n0: 2}
+  rule_d3:           {policy: threshold, help_d0: 3.0, help_n0: 2}
+  rule_d1_n1:        {policy: threshold, help_d0: 1.0, help_n0: 1}
+  rule_d1_loc:       {policy: threshold, help_d0: 1.0, help_n0: 99}
+  voa:               {policy: voa}

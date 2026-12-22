@@ -1,0 +1,25 @@
+# How should the drone and the car split big worlds into regions?
+#     python3 -m voa.benchmark.run voa/experiments/explore_scaling.yaml
+name: explore_scaling
+description: "3x3 maps, never policy"
+
+worlds:
+  level: 3
+  tiles: 3
+  drone_far: false
+  seeds: 8
+  first_seed: 0
+  victims: 12
+
+budget: fast
+
+baseline: base
+
+config: {}
+
+models:
+  base:              {policy: never}
+  drone_all_regions: {policy: never, drone_k_regions: 0}
+  drone_reg4:        {policy: never, drone_regions_per_map: false}
+  drone_M15:         {policy: never, drone_macro_ticks: 15}
+  car_reg9:          {policy: never, region_rows: 9, region_cols: 9}
