@@ -1,0 +1,13 @@
+
+Level 3, 20x20 cells (1x1 maps), drone starts next to the car, 40 worlds
+  model               mean J        ΔJ vs rule_d0.5  better/same/worse  rescued  helps/ep  LOC/POI/BOTH  ms/decision  s/episode
+  rule_d0.5            691.5                      —                        3.15       7.0      236/40/3          196       20.3
+  rollout_policy       651.8         -39.8 ±   20.2            28/0/12     3.52       5.6     123/15/85          747       51.8
+  first_action         631.6         -59.9 ±   21.8            24/0/16     3.48       7.0     175/23/82         2163      135.1
+  full_information     617.3         -74.2 ±   21.6            28/0/12     3.42       5.1      110/5/89          419       31.9
+  model vs model (ΔJ = first - second; better/same/worse for the first):
+    rollout_policy vs first_action        +20.1 ±   22.4   22/0/18
+    rollout_policy vs full_information    +34.4 ±   20.0   18/0/22
+    first_action vs full_information      +14.3 ±   21.0   19/0/21
+
+Total 1427 s wall, 9563 s of episode time (7 job(s))
