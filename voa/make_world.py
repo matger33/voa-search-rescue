@@ -4,7 +4,7 @@ SAR world generator: writes a Gazebo .world and its matching layout JSON from (l
 
     python3 voa/make_world.py --level 3 --seed 7 --n-victims 5 [--preview]
     python3 voa/make_world.py --level 3 --seed 0 --n-victims 12 --tiles 3 [--drone-far] [--preview]
-        (a big world: 3 x 3 maps = 30 x 30 m, 60 x 60 cells; --drone-far = the drone starts far from the car)
+        (a big world: 30 x 30 m, 60 x 60 cells, with its own random rooms; --drone-far = the drone starts far from the car)
 
 Same (level, seed, N) -> same map. The layout JSON is what Config.from_layout / car_executor read
 (grid + discs), plus extra fields: level, seed, covered_cells (under a roof), blocked cells and links, spawns.
@@ -135,8 +135,8 @@ def pick_doors(rng, n, lo, hi, min_gap=1.6):
     return None
 
 
-def cave(name, i, j, horizontal, n_cells, closed_end):
-    """A roofed corridor one cell wide: two parallel walls, a roof, and an end wall if closed.
+def cave(name, i, j, horizontal, n_cells, closed_end, flip=False):
+    """A roofed corridor one cell wide: two parallel walls, a roof, and an end wall if closed (flip: at its first cell).
     (i, j) = its first corridor cell. Returns (boxes, corridor cells)."""
     cells = [(i + k, j) if horizontal else (i, j + k) for k in range(n_cells)]
     (xa, ya), (xb, yb) = cell_center(*cells[0]), cell_center(*cells[-1])
@@ -145,12 +145,12 @@ def cave(name, i, j, horizontal, n_cells, closed_end):
     if horizontal:
         b = [Box(name + "_a", cx, cy - gap, length, WALL_T), Box(name + "_b", cx, cy + gap, length, WALL_T)]
         if closed_end:
-            b.append(Box(name + "_end", cx + length / 2, cy, WALL_T, 2 * gap + WALL_T))
+            b.append(Box(name + "_end", cx + (-length if flip else length) / 2, cy, WALL_T, 2 * gap + WALL_T))
         b.append(Box(name + "_roof", cx, cy, length, 2 * gap + WALL_T, "roof"))
     else:
         b = [Box(name + "_a", cx - gap, cy, WALL_T, length), Box(name + "_b", cx + gap, cy, WALL_T, length)]
         if closed_end:
-            b.append(Box(name + "_end", cx, cy + length / 2, 2 * gap + WALL_T, WALL_T))
+            b.append(Box(name + "_end", cx, cy + (-length if flip else length) / 2, 2 * gap + WALL_T, WALL_T))
         b.append(Box(name + "_roof", cx, cy, 2 * gap + WALL_T, length, "roof"))
     return b, cells
 
@@ -310,14 +310,215 @@ def generate(level, seed, n_victims, max_tries=500):
     raise RuntimeError(f"no valid map for level={level} seed={seed} N={n_victims}")
 
 
-# ---------------------------------------------------------------- k x k maps
-def generate_world(level, seed, n_victims, tiles=1, drone_far=False, max_tries=20) -> GenWorld:
+# ---------------------------------------------------------------- big worlds
+ROOM_MIN = 3.0                                # smallest distance between parallel walls (m)
+ROOM_STOP = (4.5, 9.0)                        # a room whose long side is below a random value in this range isn't split
+POCKET_MAX = 0.5                              # largest area the car can't reach (m^2)
+WIDE_GAP = (2.0, 3.5)                         # some long walls get one wide opening instead of doors
+
+
+@dataclass
+class Door:
+    axis: str                     # the wall's direction
+    fixed: float                  # the wall's coordinate
+    at: float                     # the door's center along the wall
+    width: float = DOOR_W
+
+    @property
+    def xy(self):
+        return (self.at, self.fixed) if self.axis == "x" else (self.fixed, self.at)
+
+
+def floor_plan(rng, bounds, spawns):
+    """Split the area into rooms of random sizes: walls = [(axis, fixed, lo, hi, [Door])], rooms = [(x0, x1, y0, y1)]."""
+    walls, rooms, doors = [], [], []
+
+    def split(room, first=False):
+        x0, x1, y0, y1 = room
+        w, h = x1 - x0, y1 - y0
+        if not first and max(w, h) < rng.uniform(*ROOM_STOP):
+            rooms.append(room)
+            return
+        vertical = w > h if max(w, h) > 1.6 * min(w, h) else bool(rng.random() < w / (w + h))
+        for vert in (vertical, not vertical):
+            lo, hi, a, b = (x0, x1, y0, y1) if vert else (y0, y1, x0, x1)       # across the wall; along the wall
+            base = X0 if vert else Y0
+            spots = [float(c) for c in base + CELL * (np.arange(math.ceil((lo - base) / CELL), (hi - base) / CELL) + 0.5)
+                     if lo + ROOM_MIN <= c <= hi - ROOM_MIN]
+            point = (lambda c, t: (c, t)) if vert else (lambda c, t: (t, c))
+            spots = [c for c in spots
+                     if all(abs((sx if vert else sy) - c) >= SPAWN_CLEAR for sx, sy in spawns if x0 < sx < x1 and y0 < sy < y1)
+                     and all(math.dist(d.xy, point(c, e)) >= d.width / 2 + 0.7 for d in doors for e in (a, b))]
+            if not spots:
+                continue
+            c = spots[int(rng.integers(len(spots)))]
+            if b - a > 6 and rng.random() < 0.3:
+                width = round(float(rng.uniform(*WIDE_GAP)) / CELL) * CELL
+                centers, widths = [float(rng.uniform(a + width / 2 + 0.6, b - width / 2 - 0.6))], [width]
+            else:
+                n = 1 if b - a < 5 else 2 if b - a < 12 else int(rng.integers(2, 4))
+                centers = pick_doors(rng, n, a + 0.9, b - 0.9) or pick_doors(rng, 1, a + 0.9, b - 0.9)
+                widths = [DOOR_W] * len(centers)
+            mine = [Door("y" if vert else "x", c, t, wd) for t, wd in zip(centers, widths)]
+            doors.extend(mine)
+            walls.append(("y" if vert else "x", c, a, b, mine))
+            split((x0, c, y0, y1) if vert else (x0, x1, y0, c))
+            split((c, x1, y0, y1) if vert else (x0, x1, c, y1))
+            return
+        rooms.append(room)
+
+    split(bounds, True)
+    return walls, rooms
+
+
+def room_at(rooms, x, y):
+    return next(k for k, (x0, x1, y0, y1) in enumerate(rooms) if x0 <= x <= x1 and y0 <= y <= y1)
+
+
+def close_rooms(rng, walls, rooms, n):
+    """Level 3: choose up to n dead-end rooms and leave each ONE door, for a pushable box. The other rooms stay
+    connected to each other without passing a box. Returns [(room, its door)]; removes doors from `walls`."""
+    side = {}
+    for w in walls:
+        for d in w[4]:
+            (x, y), e = d.xy, 0.3
+            side[id(d)] = (room_at(rooms, x - e, y), room_at(rooms, x + e, y)) if d.axis == "y" else (room_at(rooms, x, y - e), room_at(rooms, x, y + e))
+    doors = [d for w in walls for d in w[4]]
+    start = room_at(rooms, *CAR_SPAWN)
+
+    def connected(ds, closed):
+        seen, todo = {start}, [start]
+        while todo:
+            k = todo.pop()
+            for d in ds:
+                if k in side[id(d)] and not any(q in closed for q in side[id(d)]):
+                    for q in side[id(d)]:
+                        if q not in seen:
+                            seen.add(q)
+                            todo.append(q)
+        return len(seen) == len(rooms) - len(closed)
+
+    chosen = {}
+    for k in rng.permutation(len(rooms)):
+        k = int(k)
+        mine = [d for d in doors if k in side[id(d)]]
+        keep = [d for d in mine if d.width == DOOR_W]
+        if len(chosen) == n or k == start or not keep or any(q in chosen for d in mine for q in side[id(d)]):
+            continue
+        door = keep[int(rng.integers(len(keep)))]
+        left = [d for d in doors if d is door or d not in mine]
+        if connected(left, set(chosen) | {k}):
+            doors, chosen[k] = left, door
+    for w in walls:
+        w[4][:] = [d for d in w[4] if any(d is q for q in doors)]
+    return list(chosen.items())
+
+
+def try_build_big(level, n_victims, tiles, rng, spawns):
+    """One attempt at a whole big world (tiles x tiles times the area, obstacles and roofed sections of a single map)."""
+    k2, far = tiles * tiles, (tiles - 1) * TILE_M
+    bounds = (X0, X1 + far, Y0, Y1 + far)
+    W, H = GRID_W * tiles, GRID_H * tiles
+    boxes, taken, corridors, closed, rooms = perimeter(*bounds), set(), [], [], []
+    near = lambda x, y, r=SPAWN_CLEAR: any(math.hypot(x - sx, y - sy) < r for sx, sy in spawns)
+    if level >= 2:
+        walls, rooms = floor_plan(rng, bounds, spawns)
+        if level == 3:
+            closed = close_rooms(rng, walls, rooms, k2)
+            if len(closed) < max(1, k2 // 2):
+                return None
+        for n, (axis, fixed, a, b, doors) in enumerate(walls):
+            start = a
+            for q, d in enumerate(sorted(doors, key=lambda d: d.at) + [None]):
+                end = b if d is None else d.at - d.width / 2
+                if end - start > 0.05:
+                    mid, length, name = (start + end) / 2, end - start, f"wall{n}_{q}"
+                    boxes.append(Box(name, mid, fixed, length, WALL_T) if axis == "x" else Box(name, fixed, mid, WALL_T, length))
+                if d is not None:
+                    start = d.at + d.width / 2
+            for t in np.arange(a + CELL / 2, b, CELL / 2):
+                taken.add(cell_of(t, fixed) if axis == "x" else cell_of(fixed, t))
+            for d in doors:                                  # keep both sides of every door clear
+                ci, cj = cell_of(*d.xy)
+                m = round(d.width / 2 / CELL)
+                taken |= {(ci + u, cj + v) if axis == "x" else (ci + v, cj + u) for u in range(-m, m + 1) for v in (-1, 0, 1)}
+        for n, (_, d) in enumerate(closed):
+            size = (0.7, 0.3) if d.axis == "x" else (0.3, 0.7)
+            boxes.append(Box(f"m{n}_pushable_box", *d.xy, *size, "push"))
+    if level == 3:
+        for q in range(2 * k2):
+            shut = q % 2 == 1
+            for _ in range(200):
+                horizontal, n, flip = bool(rng.integers(2)), int(rng.integers(3, 7)), bool(rng.integers(2))
+                i = int(rng.integers(2, W - 2 - (n if horizontal else 0)))
+                j = int(rng.integers(2, H - 2 - (0 if horizontal else n)))
+                b, cells = cave(f"m{q // 2}_{'cave' if shut else 'tunnel'}", i, j, horizontal, n, shut, flip)
+                foot = [(ci + u, cj + v) for ci, cj in cells for u in (-1, 0, 1) for v in (-1, 0, 1)]
+                if overlaps(foot, taken, 0) or any(near(*cell_center(*c)) for c in foot) \
+                        or room_at(rooms, *cell_center(*cells[0])) in [r for r, _ in closed]:
+                    continue
+                boxes += b
+                taken |= set(foot)
+                corridors.append(cells)
+                for (ei, ej), s, is_open in zip((cells[0], cells[-1]), (-1, 1), (not shut or flip, not shut or not flip)):
+                    if is_open:                              # keep the openings clear
+                        taken |= {(ei + (s * u if horizontal else 0), ej + (0 if horizontal else s * u)) for u in (1, 2)}
+                break
+            else:
+                return None
+
+    clutter = []
+    for _ in range(N_CLUTTER[level] * k2):
+        for _ in range(60):
+            x, y = float(rng.uniform(X0 + 0.6, bounds[1] - 0.6)), float(rng.uniform(Y0 + 0.6, bounds[3] - 0.6))
+            if near(x, y) or cell_of(x, y) in taken or any(math.hypot(x - a, y - b) < 0.7 for _, a, b in clutter):
+                continue
+            clutter.append(("barrel" if rng.random() < 0.5 else "cone", x, y))
+            break
+
+    R = Raster(bounds)
+    for _ in range(4 * k2):                                  # closed-off pockets: remove the obstacles around them
+        free = R.free_for_car(boxes, clutter, False)
+        reach = R.reachable(free, CAR_SPAWN)
+        lab, _ = label(free & ~reach)
+        size = np.bincount(lab.ravel())[1:]
+        if not len(size) or size.max() * RES ** 2 <= POCKET_MAX:
+            break
+        pi, pj = np.nonzero(lab == 1 + int(size.argmax()))
+        kept = [c for c in clutter if np.hypot(R.xs[pi] - c[1], R.ys[pj] - c[2]).min() > 0.5]
+        if len(kept) == len(clutter):
+            return None
+        clutter = kept
+    else:
+        return None
+    ok = R.cells(reach)
+    inside = [[(int(i), int(j)) for i, j in np.argwhere(ok) if x0 < cell_center(i, j)[0] < x1 and y0 < cell_center(i, j)[1] < y1]
+              for x0, x1, y0, y1 in (rooms[r] for r, _ in closed)]
+    if closed:
+        shut = R.cells(R.reachable(R.free_for_car(boxes, clutter, True), CAR_SPAWN))
+        if any(not g or any(shut[c] for c in g) for g in inside):               # the box must be the only way in
+            return None
+
+    # The victims: like in a single map, some are forced into the roofed sections and the closed rooms
+    cand = [(int(i), int(j)) for i, j in np.argwhere(ok) if not near(*cell_center(i, j), 1.0)]
+    pool = []
+    for g in [[c for c in g if ok[c]] for g in corridors] + inside:
+        if not g:
+            return None
+        pool.append(g[int(rng.integers(len(g)))])
+    rest = [c for c in cand if c not in pool]
+    n_rest = min(len(rest), max(n_victims, (n_victims - 3 * (level == 3)) * k2))
+    pool += [rest[int(q)] for q in rng.choice(len(rest), n_rest, replace=False)]
+    victims = [pool[int(q)] for q in rng.choice(len(pool), n_victims, replace=False)]
+    return boxes, clutter, victims, sorted({c for g in corridors for c in g})
+
+
+def generate_world(level, seed, n_victims, tiles=1, drone_far=False, max_tries=500) -> GenWorld:
     """tiles = 1: exactly generate(level, seed, N) (the classic 10 x 10 m map).
-    tiles = k: k x k maps side by side (map (tx, ty) = generate(level, seed*100 + tx*k + ty, N), shifted by 10 m),
-    the walls between neighbor maps get 2 doorways each (placed where both sides are normally reachable, so they
-    never bypass a level-3 pushable box), and N victims are picked from all maps' victims.
-    drone_far: the drone starts far from the car: in the far corner map, or in the far corner of a single map
-    (before 2026-12-22 a single map ignored it, so "near" and "far" were the same experiment)."""
+    tiles = k: one world of 10k x 10k m with its own random floor plan: rooms of different sizes and shapes, doors and
+    wide openings, k*k times the obstacles and roofed sections of a single map and up to k*k rooms closed by a box.
+    (Before 2026-12-22 it was k x k single maps side by side, which all had the same structure.)
+    drone_far: the drone starts far from the car: in the far corner of the world."""
     far = (tiles - 1) * TILE_M
     if not drone_far:
         drone_spawn = DRONE_SPAWN
@@ -325,68 +526,17 @@ def generate_world(level, seed, n_victims, tiles=1, drone_far=False, max_tries=2
         drone_spawn = DRONE_SPAWN_FAR
     else:
         drone_spawn = (DRONE_SPAWN[0] + far, DRONE_SPAWN[1] + far)
-    bounds = (X0, X1 + far, Y0, Y1 + far)
     if tiles == 1:
-        boxes, clutter, victims, covered = generate(level, seed, n_victims)
-        return _finish(GenWorld(level, seed, n_victims, 1, drone_far, boxes, clutter, victims, covered, bounds,
-                                CAR_SPAWN, drone_spawn))
-
-    rng = np.random.default_rng([seed, level, n_victims, tiles, 4242])
-    R1 = Raster()
-    for attempt in range(max_tries):
-        maps, boxes, clutter, cand, covered = {}, perimeter(*bounds), [], [], []
-        for tx in range(tiles):
-            for ty in range(tiles):
-                b, c, v, cov = generate(level, seed * 100 + tx * tiles + ty + attempt * 100003, n_victims)
-                maps[tx, ty] = R1.reachable(R1.free_for_car(b, c, True), CAR_SPAWN)     # reachable without pushing
-                ox, oy = tx * TILE_M, ty * TILE_M
-                boxes += [Box(f"t{tx}{ty}_{w.name}", w.x + ox, w.y + oy, w.sx, w.sy, w.kind)
-                          for w in b if w.name not in ("wall_s", "wall_n", "wall_w", "wall_e")]
-                clutter += [(k, x + ox, y + oy) for k, x, y in c]
-                cand += [(i + tx * GRID_W, j + ty * GRID_H) for i, j in v]
-                covered += [(i + tx * GRID_W, j + ty * GRID_H) for i, j in cov]
-
-        def doors_between(a, b, vertical):
-            """2 doorways where both sides are reachable without pushing (1 if 2 don't fit, None if none does)."""
-            good = []
-            for k in range(1, GRID_W - 1):
-                along = (Y0 if vertical else X0) + (k + 0.5) * CELL
-                pa = (X1 - 0.3, along) if vertical else (along, Y1 - 0.3)
-                pb = (X0 + 0.3, along) if vertical else (along, Y0 + 0.3)
-                if R1.at(maps[a], *pa) and R1.at(maps[b], *pb):
-                    good.append(along)
-            if not good:
-                return None
-            for _ in range(30):
-                d = sorted(float(v) for v in rng.choice(good, min(2, len(good)), replace=False))
-                if len(d) == 2 and d[1] - d[0] >= 1.6:
-                    return d
-            return [good[len(good) // 2]]
-
-        failed = False
-        for tx in range(tiles):
-            for ty in range(tiles):
-                ox, oy = tx * TILE_M, ty * TILE_M
-                if tx + 1 < tiles:
-                    d = doors_between((tx, ty), (tx + 1, ty), True)
-                    failed |= d is None
-                    if d:
-                        boxes += wall_with_doors(f"between_v{tx}{ty}", "y", X1 + ox, Y0 + oy, Y1 + oy, [v + oy for v in d])
-                if ty + 1 < tiles:
-                    d = doors_between((tx, ty), (tx, ty + 1), False)
-                    failed |= d is None
-                    if d:
-                        boxes += wall_with_doors(f"between_h{tx}{ty}", "x", Y1 + oy, X0 + ox, X1 + ox, [v + ox for v in d])
-        if failed:
-            continue
-        w = _finish(GenWorld(level, seed, n_victims, tiles, drone_far, boxes, clutter, [], sorted(set(covered)),
-                             bounds, CAR_SPAWN, drone_spawn))
-        cand = [c for c in cand if not w.blocked[c]]
-        if len(cand) < n_victims:
-            continue
-        w.victims = [cand[int(q)] for q in rng.choice(len(cand), n_victims, replace=False)]
-        return w
-    raise RuntimeError(f"no valid big map for level={level} tiles={tiles} seed={seed} N={n_victims}")
+        out = generate(level, seed, n_victims)
+    else:
+        rng = np.random.default_rng([seed, level, n_victims, tiles, 4242])
+        spawns = (CAR_SPAWN, DRONE_SPAWN, (DRONE_SPAWN[0] + far, DRONE_SPAWN[1] + far))
+        out = next((o for o in (try_build_big(level, n_victims, tiles, rng, spawns) for _ in range(max_tries)) if o), None)
+        if out is None:
+            raise RuntimeError(f"no valid big world for level={level} tiles={tiles} seed={seed} N={n_victims}")
+    boxes, clutter, victims, covered = out
+    return _finish(GenWorld(level, seed, n_victims, tiles, drone_far, boxes, clutter, victims, covered,
+                            (X0, X1 + far, Y0, Y1 + far), CAR_SPAWN, drone_spawn))
 
 
 def _finish(w: GenWorld) -> GenWorld:
@@ -519,7 +669,7 @@ def main():
     ap.add_argument("--level", type=int, choices=(1, 2, 3), required=True)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--n-victims", type=int, default=5)
-    ap.add_argument("--tiles", type=int, default=1, help="k = k x k maps")
+    ap.add_argument("--tiles", type=int, default=1, help="k = a world of 10k x 10k m")
     ap.add_argument("--drone-far", action="store_true", help="the drone starts far from the car")
     ap.add_argument("--preview", action="store_true", help="also save a PNG next to the layout")
     a = ap.parse_args()

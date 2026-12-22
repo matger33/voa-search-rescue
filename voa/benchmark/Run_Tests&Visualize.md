@@ -29,7 +29,7 @@ The home screen has two buttons: **Create & run a test** and **View past tests**
    - A new test compares `never`, `rule_d0.5` and `voa` on 40 level-3 worlds, like our earlier runs.
    - A saved file loads exactly as written. Pressing Run repeats that run.
 2. **Test, Worlds, Real world:** the same settings as an experiment file (section 1). The blue text below them shows how many episodes the test has and roughly how long it will take.
-   - **Episode length** is how many ticks each episode lasts, 200 by default. A victim not rescued by then costs the full length in J. On k×k maps the length is multiplied by k, as before. A length other than 200 is saved as `ticks:` in the file.
+   - **Episode length** is how many ticks each episode lasts, 200 by default. A victim not rescued by then costs the full length in J. In a k×k world the length is multiplied by k, as before. A length other than 200 is saved as `ticks:` in the file.
 3. **Models:** the list on the left. Use **+ Add**, **Duplicate**, **Rename** and **Remove** to have as many models as you need.
    - `⚙ All models (shared config)` sets a value for every model at once (the `config:` section).
 4. **Parameters:** click a model to see all its `config.py` parameters, grouped, with a **Value** and a **Default** column.
@@ -82,7 +82,7 @@ name: my_test                 # results go to voa/results/my_test/<date-time>/
 description: what this checks
 worlds:
   level: 3                    # 0 = open, 1-3 = obstacle levels          (a list = one table per value)
-  tiles: 1                    # k = k x k maps, 1-6                      (list ok)
+  tiles: 1                    # k = 10k x 10k m, 1-6                   (list ok)
   drone_far: false            # true = the drone starts far from the car (list ok)
   seeds: 40                   # how many worlds
   first_seed: 0

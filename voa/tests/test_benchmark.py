@@ -253,3 +253,38 @@ def test_a_picture_of_a_saved_run(tmp_path):
     results, wall = run_all(ex.tasks(exp), jobs=1, progress=False)
     save(results, exp, str(f), str(tmp_path / "out"), wall, 1)
     assert os.path.getsize(picture(str(tmp_path / "out"))) > 10000
+
+
+@pytest.mark.parametrize("level,tiles", [(1, 2), (2, 2), (3, 2), (3, 3)])
+def test_big_worlds_are_valid_and_repeatable(level, tiles):
+    for seed in range(6):
+        w, again = (mw.generate_world(level, seed, 10, tiles) for _ in range(2))
+        assert mw.world_sdf(w) == mw.world_sdf(again) and w.victims == again.victims
+        assert w.blocked.shape == (20 * tiles, 20 * tiles)
+        assert len(set(w.victims)) == 10 and not any(w.blocked[v] for v in w.victims)
+        for x, y in (w.car_spawn, w.drone_spawn):
+            assert not w.blocked[mw.cell_of(x, y)]
+
+
+def test_big_worlds_are_not_copies_of_one_floor_plan():
+    """The four quarters of a world have different walls, and so do different worlds."""
+    plans = set()
+    for seed in range(6):
+        w = mw.generate_world(2, seed, 10, 2)
+        walls = [b for b in w.boxes if b.name.startswith("wall") and b.name[4].isdigit()]
+        q = {(x, y): frozenset((round(b.x - 10 * x, 2), round(b.y - 10 * y, 2), round(b.sx, 2), round(b.sy, 2)) for b in walls
+                               if (b.x > 4) == x and (b.y > 5) == y) for x in (False, True) for y in (False, True)}
+        assert len(set(q.values())) == 4
+        plans.add(frozenset((b.x, b.y) for b in walls))
+    assert len(plans) == 6
+
+
+def test_a_box_is_the_only_way_into_its_room():
+    for seed in range(4):
+        w = mw.generate_world(3, seed, 10, 2)
+        assert sum(b.kind == "push" for b in w.boxes) >= 2
+        R = mw.Raster(w.bounds)
+        shut = R.cells(R.reachable(R.free_for_car(w.boxes, w.clutter, True), w.car_spawn))
+        free = R.free_for_car(w.boxes, w.clutter, False)
+        assert (free & ~R.reachable(free, w.car_spawn)).sum() * mw.RES ** 2 < 10              # no room is walled off
+        assert (shut & w.blocked).sum() == 0 and (~w.blocked & ~shut).sum() > 10      # some cells need the box pushed

@@ -2,7 +2,7 @@
 
     level 0      open ground, no obstacles (for comparison)
     level 1-3    make_world.py levels
-    tiles k      k x k maps = 20k x 20k cells
+    tiles k      one world of 20k x 20k cells with its own random rooms (the area of k x k maps)
 """
 
 from dataclasses import dataclass, field

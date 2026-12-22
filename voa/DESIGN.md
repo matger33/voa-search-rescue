@@ -135,7 +135,7 @@ Grid units: 1 cell = 0.5 m.
 
 Since the list below (2026-11-19):
 - **Drone:** search-only POMCP (`drone_task_planner.py`) with help rules (never / threshold), and single-step VOA as a decorator around it (`single_step_voa_drone.py`, `voa_core.py`). Cautious VOA decision (mean − z·SE) with a cooldown.
-- **Worlds:** generated maps of levels 1-3, tiled into k × k big worlds, drone near or far (`make_world.py`). The car drives around obstacles (`grid_paths.py`); the drone flies over them.
+- **Worlds:** generated maps of levels 1-3, or one big world of 10k × 10k m with its own random floor plan (rooms of different sizes, doors and wide openings; until 2026-12-22 it was k × k copies of the single-map structure), drone near or far (`make_world.py`). The car drives around obstacles (`grid_paths.py`); the drone flies over them.
 - **Offline benchmark** (`voa/benchmark/`): experiment files, saved results with every episode's paths, pictures, and a desktop GUI (`python3 -m voa.gui`).
 - **Referee node** in Gazebo: holds the truth, fake detections, the radio range, rescues and J.
 

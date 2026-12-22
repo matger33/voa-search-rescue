@@ -4,7 +4,7 @@
     description: free text
     worlds:
       level: 3                          # 0 = open, 1-3 = make_world.py levels      (a list = one table per value)
-      tiles: 1                          # k = k x k maps of 10 x 10 m = 20k x 20k cells, k = 1..6      (list ok)
+      tiles: 1                          # k = a 10k x 10k m world = 20k x 20k cells, k = 1..6      (list ok)
       drone_far: false                  # true = the drone starts in the far corner map              (list ok)
       seeds: 20                         # how many worlds
       first_seed: 0
