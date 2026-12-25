@@ -55,6 +55,7 @@ Root link `drone/base_footprint`. Gravity is off; it is spawned at 0.9 m (above 
 |---|---|---|---|
 | `/drone/odom` | nav_msgs/Odometry | Gazebo planar_move → all | The drone's true pose (it doesn't drift) |
 | `/drone/cmd_vel` | geometry_msgs/Twist | drone_executor → Gazebo | Velocity in the body frame. The plugin keeps the last command |
+| `/drone/camera/image_raw` | sensor_msgs/Image | Gazebo → RViz | The camera under the drone, looking straight down. Only with `--rviz` or `--cameras`; no node uses it |
 
 ## 4. The fleet's nodes (`src/articubot_one/scripts/`)
 
@@ -70,5 +71,7 @@ All messages are JSON in `std_msgs/String`; cells are `[i, j]`, positions are co
 | `/drone/help_request` | drone_executor → referee | kind, POIs with probabilities |
 | `/car/help`, `/drone/help_ack` | referee → car / drone | the help, only if the TRUE distance is within r_comm |
 | `/car/belief` | car_executor → RViz | OccupancyGrid |
+| `/drone/decision` | drone_executor → viz | every decision and its reasons: action, waypoints, unsent POIs, VOA and standard error per help, L_H |
+| `/viz/markers`, `/viz/decision` | viz → RViz | MarkerArray and Image. `viz.py` runs only with `--rviz`, also publishes TF `map → drone/odom`, and no robot reads it |
 
-Parameters of every node: `layout` (path), `config` (JSON of Config changes), `seed`; drone_executor also `help_policy`.
+Parameters of every node: `layout` (path), `config` (JSON of Config changes), `seed`; drone_executor also `help_policy`; car_executor also `truth_sigma` (the real drift, if different from `sigma_odo`).

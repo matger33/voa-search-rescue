@@ -4,6 +4,7 @@
     python3 run_fleet.py                                          # level 3, seed 0, the threshold rule
     python3 run_fleet.py --level 3 --seed 7 --help-policy voa
     python3 run_fleet.py --tiles 2 --drone-far --n-victims 9      # a big world
+    python3 run_fleet.py --help-policy voa --rviz                 # watch it: SLAM map, VOA decisions, drone camera
     python3 run_fleet.py --headless                               # no Gazebo window
     python3 run_fleet.py --set help_d0=0.5 --set r_comm=6         # change any Config field (voa/config.py)
 
@@ -39,6 +40,8 @@ def start(name, cmd, env=None):
 
 
 def stop_all():
+    for sig in (signal.SIGINT, signal.SIGTERM):                   # a second Ctrl-C must not leave Gazebo behind
+        signal.signal(sig, signal.SIG_IGN)
     for sig, wait in ((signal.SIGINT, 6), (signal.SIGKILL, 1)):
         alive = [p for _, p in reversed(procs) if group_alive(p)]
         for p in alive:
@@ -61,7 +64,7 @@ def group_alive(p):
 
 
 def urdf(xacro_file, cameras):
-    """The robot's URDF. Without --cameras the camera sensors are left out: nothing uses the pictures (detections are
+    """The robot's URDF. If not `cameras`, the camera sensors are left out: nothing uses the pictures (detections are
     simulated) and rendering them is slow."""
     r = subprocess.run(["bash", "-c", SETUP + f"xacro {PKG}/description/{xacro_file}"], capture_output=True, text=True)
     if r.returncode:
@@ -110,6 +113,19 @@ def nav2_params(cfg):
     return path
 
 
+def rviz_config(cfg):
+    """config/fleet.rviz, looking at the whole world from above."""
+    import yaml
+    c = yaml.safe_load((PKG / "config" / "fleet.rviz").read_text())
+    size = max(cfg.grid_w, cfg.grid_h) * cfg.cell_size
+    view = c["Visualization Manager"]["Views"]["Current"]
+    view["Distance"] = 1.45 * size
+    view["Focal Point"] = {"X": cfg.origin_x + cfg.grid_w * cfg.cell_size / 2, "Y": cfg.origin_y + cfg.grid_h * cfg.cell_size / 2, "Z": 0.0}
+    path = OUT / "fleet.rviz"
+    path.write_text(yaml.safe_dump(c))
+    return path
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--level", type=int, choices=(1, 2, 3), default=3)
@@ -120,14 +136,17 @@ def main():
     ap.add_argument("--help-policy", choices=("never", "threshold", "voa"), default="threshold")
     ap.add_argument("--set", action="append", default=[], metavar="FIELD=VALUE", help="change a Config field")
     ap.add_argument("--headless", action="store_true", help="no Gazebo window")
-    ap.add_argument("--rviz", action="store_true")
-    ap.add_argument("--cameras", action="store_true", help="simulate the cameras too (slow)")
+    ap.add_argument("--truth-sigma", type=float, default=-1.0, help="the car's real drift (default: sigma_odo, what the planners assume)")
+    ap.add_argument("--rviz", action="store_true", help="also show RViz: the SLAM map, the drone's decisions and its camera")
+    ap.add_argument("--cameras", action="store_true", help="simulate both robots' cameras (slow; --rviz turns on only the drone's)")
     a = ap.parse_args()
 
     def interrupted(*_):
         raise KeyboardInterrupt
     for sig in (signal.SIGINT, signal.SIGTERM):                   # also when started in the background (nohup ... &)
         signal.signal(sig, interrupted)
+    if (a.rviz or not a.headless) and not os.environ.get("DISPLAY"):
+        sys.exit("No screen: run it from a terminal on the machine's desktop, or with --headless and without --rviz")
     if subprocess.run(["pgrep", "-x", "gzserver"], capture_output=True).returncode == 0:
         sys.exit("Gazebo is already running: stop the other episode first")
 
@@ -137,7 +156,10 @@ def main():
     changes = {}
     for s in a.set:
         k, _, v = s.partition("=")
-        changes[k] = yaml.safe_load(v)
+        try:
+            changes[k] = json.loads(v)
+        except ValueError:
+            changes[k] = v                                        # a word
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
 
@@ -158,7 +180,7 @@ def main():
             start("gzclient", "gzclient", env)
         for name, xacro, (x, y), z in (("car", "robot.urdf.xacro", w.car_spawn, 0.05), ("drone", "drone.xacro", w.drone_spawn, DRONE_Z)):
             f = OUT / f"{name}.urdf"
-            f.write_text(urdf(xacro, a.cameras))
+            f.write_text(urdf(xacro, a.cameras or (a.rviz and name == "drone")))
             ns = "" if name == "car" else "-r __ns:=/drone "
             params = OUT / f"{name}_rsp.yaml"
             params.write_text(yaml.safe_dump({"/**": {"ros__parameters": {"use_sim_time": True, "robot_description": f.read_text()}}}))
@@ -169,26 +191,32 @@ def main():
         print("2/4 SLAM and Nav2")
         start("slam", "ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true")
         start("nav2", f"ros2 launch nav2_bringup navigation_launch.py use_sim_time:=true params_file:={nav2_params(cfg)}")
-        if a.rviz:
-            start("rviz", f"ros2 run rviz2 rviz2 -d {PKG}/config/main.rviz --ros-args -p use_sim_time:=true")
         print("3/4 The fleet")
         common = f"--ros-args -p layout:={layout} -p seed:={a.seed} -p config:='{json.dumps(json.dumps(changes))}'"
-        ref = start("referee", f"python3 {PKG}/scripts/referee.py {common}")
+        if a.rviz:
+            start("viz", f"python3 {PKG}/scripts/viz.py {common}")
+            start("rviz", f"ros2 run rviz2 rviz2 -d {rviz_config(cfg)} --ros-args -p use_sim_time:=true")
+        start("referee", f"python3 {PKG}/scripts/referee.py {common}")
         start("fake_detector", f"python3 {PKG}/scripts/fake_detector.py {common}")
-        start("car_executor", f"python3 {PKG}/scripts/car_executor.py {common}")
+        start("car_executor", f"python3 {PKG}/scripts/car_executor.py {common} -p truth_sigma:={a.truth_sigma}")
         start("drone_executor", f"python3 {PKG}/scripts/drone_executor.py {common} -p help_policy:={a.help_policy}")
         print(f"4/4 Running ({a.help_policy}, up to {cfg.t_max * cfg.tick_s / 60:.0f} minutes of simulated time). Ctrl-C to stop.")
-        seen = 0
+        seen = {"drone_executor": 0, "referee": 0}
         while True:
             time.sleep(1)
-            text = (OUT / "referee.log").read_text()
-            for line in text[seen:].splitlines():
-                print("  " + re.sub(r"^\[INFO\] \[[\d.]+\] ", "", line), flush=True)
-            seen = len(text)
+            for name in seen:
+                text = (OUT / f"{name}.log").read_text()
+                new = text[seen[name]:text.rfind("\n") + 1]
+                for line in new.splitlines():
+                    print("  " + re.sub(r"^\[INFO\] \[[\d.]+\] ", "", line), flush=True)
+                seen[name] += len(new)
             if "EPISODE FINISHED" in text:
                 code = 0
+                if a.rviz:                                        # leave the last picture on the screen
+                    print("Close RViz or press Ctrl-C to end", flush=True)
+                    next(p for n, p in procs if n == "rviz").wait()
                 break
-            dead = [n for n, p in procs if p.poll() is not None and not n.endswith("_spawn") and n != "gzclient"]
+            dead = [n for n, p in procs if p.poll() is not None and not n.endswith("_spawn") and n not in ("gzclient", "viz", "rviz")]
             if dead:
                 print(f"{', '.join(dead)} stopped: see {OUT}/{dead[0]}.log")
                 break

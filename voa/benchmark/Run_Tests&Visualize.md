@@ -21,7 +21,7 @@ Run every terminal command from `~/dev_ws`.
 cd ~/dev_ws && python3 -m voa.gui          # or, from any folder: python3 ~/dev_ws/voa/gui.py
 ```
 
-The home screen has two buttons: **Create & run a test** and **View past tests**. Every screen has a **← Back** button that returns to the home screen.
+The home screen has three buttons: **Create & run a test**, **View past tests** and **Watch a live run in Gazebo**. Every screen has a **← Back** button that returns to the home screen.
 
 ### Create & run a test
 
@@ -48,6 +48,27 @@ The home screen has two buttons: **Create & run a test** and **View past tests**
 - At the end the summary table appears in the output. **View the results →** opens the run.
 - **■ Stop** cancels the run. Results are saved only at the end, so a stopped run saves nothing.
 - Leaving with Back or closing the window during a run asks first, then stops the run.
+
+### Watch a live run in Gazebo
+
+Plays one world of a test in Gazebo, with the same world, model and settings as the benchmark's episode. There are three ways in:
+- **Home → Watch a live run in Gazebo.** Choose the settings from any experiment file.
+- **Create & run a test → Watch live in Gazebo.** Uses the test on the screen and the selected model.
+- **View past tests → Watch live in Gazebo.** Uses the chosen world. If exactly one model is selected it plays that one, otherwise the first `voa` model.
+
+Press **▶ Start**. The windows open within about 20 seconds, and an episode takes up to about 7 minutes (more in big worlds). **■ Stop** closes everything.
+Run the GUI from the machine's desktop: the windows need a screen. Level 0 exists only in the benchmark.
+
+The RViz window shows:
+- **The map** that SLAM builds from the car's lidar, with the car's route (green), the drone's plan (black) and both paths (car blue, drone orange).
+- **Beliefs:** blue squares are where the car thinks victims are. Orange squares are the drone's finds that it hasn't shared yet.
+- **The truth, for you only:** red discs are victims, green ones are rescued. The light blue ring is where the car *thinks* it is.
+- **The orange circle** is the radio range. A purple ring marks a help that reached the car.
+- **VOA decision:** the last decision and why. The drone helps only if VOA minus 2 standard errors (thick tick) is above L_H (red line).
+- **Drone camera:** looks straight down. It is only for watching: detections are simulated by the sensor model.
+
+J will differ from the benchmark's J for the same world: the driving, the timing and the random detections aren't the same.
+From the terminal: `python3 run_fleet.py --seed 3 --help-policy voa --rviz` (benchmark settings can be passed with `--set FIELD=VALUE`).
 
 ### View past tests
 

@@ -6,7 +6,7 @@
   action  /navigate_to_pose
 
 Drift is injected here: estimate = true position (/odom) + error; the error grows by sigma_odo * sqrt(cells driven)
-per axis, and every goal is sent shifted by the error, so the car really ends up off by it."""
+per axis (parameter truth_sigma: another real drift than the one the planners assume), and every goal is sent shifted by the error, so the car really ends up off by it."""
 
 from types import SimpleNamespace
 
@@ -45,6 +45,9 @@ class CarExecutor(FleetNode):
         super().__init__("car_executor")
         self.world = RosCarWorld()
         self.car = CarLite(self.cfg, self.seed + 1, self.obstacles)
+        self.declare_parameter("truth_sigma", -1.0)
+        sigma = self.get_parameter("truth_sigma").value
+        self.sigma = self.cfg.sigma_odo if sigma < 0 else sigma
         self.rng = np.random.default_rng([self.seed, 1])
         self.started = self.finished = False
         self.goal = None                   # the true point Nav2 is driving to (cells)
@@ -69,7 +72,7 @@ class CarExecutor(FleetNode):
             moved = float(np.hypot(*(pos - w.car_true)))
             if moved < 0.02:                                      # wait until it really moved: noise isn't driving
                 return
-            w.car_error = w.car_error + self.rng.normal(0.0, self.cfg.sigma_odo * np.sqrt(moved), 2)
+            w.car_error = w.car_error + self.rng.normal(0.0, self.sigma * np.sqrt(moved), 2)
             self.car.dist_since_loc += moved
         w.car_true = pos
 

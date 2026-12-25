@@ -56,3 +56,27 @@ def test_the_biggest_difference_first():
     r = lambda w, m, j: {"level": 3, "tiles": 1, "drone_far": False, "world": w, "model": m, "J": j}
     rec = [r(0, "a", 10), r(0, "b", 12), r(1, "a", 10), r(1, "b", 50)]
     assert [w for w, _ in gui.worlds_of(rec, (3, 1, False), True)] == [1, 0]
+
+
+def test_a_live_run_has_the_benchmarks_world_and_settings(tmp_path):
+    import json
+
+    from voa import make_world as mw
+    from voa.benchmark.worlds import make_config
+    from voa.config import Config
+    e = gui.new_test()
+    e["worlds"].update(tiles=[1, 2], victims=7, ticks=150)
+    e["config"] = {"help_d0": 0.75, "voa_mu_default": None}
+    e["models"]["voa"]["voa_value_method"] = "full_information"
+    e["truth"] = {"sigma_odo": 0.4}
+    cmd = gui.live_command(e, (3, 2, False), 12, "voa")
+    value = lambda name: cmd[cmd.index(name) + 1]
+    assert (value("--level"), value("--tiles"), value("--seed"), value("--n-victims")) == ("3", "2", "12", "7")
+    assert value("--help-policy") == "voa" and value("--truth-sigma") == "0.4" and "--rviz" in cmd and "--headless" not in cmd
+    changes = {k: json.loads(v) for k, v in (cmd[i + 1].split("=", 1) for i, c in enumerate(cmd) if c == "--set")}
+    layout = tmp_path / "layout.json"
+    layout.write_text(json.dumps(mw.layout_dict(mw.generate_world(3, 12, 7, 2))))
+    live = Config.from_layout(str(layout), **changes)
+    assert live == make_config(2, "fast", 7, t_max=300, help_d0=0.75, voa_mu_default=None, voa_value_method="full_information")
+    with pytest.raises(ex.ExperimentError):
+        gui.live_command(e, (0, 1, False), 1, "voa")

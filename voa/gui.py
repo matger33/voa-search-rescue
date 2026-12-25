@@ -3,7 +3,7 @@
 
     cd ~/dev_ws && python3 -m voa.gui        (or double-click "VOA benchmark" on the desktop)
 
-It only edits experiment files, starts voa.benchmark.run and shows its results: everything it does can also be done
+It only edits experiment files, starts voa.benchmark.run (or run_fleet.py for a live Gazebo run) and shows the results: everything it does can also be done
 from the terminal (voa/benchmark/Run_Tests&Visualize.md)."""
 
 import ast
@@ -175,6 +175,30 @@ def worlds_of(records, group, biggest_first=False):
     return [(w, f"world {w}   " + "   ".join(f"{m} {j:.0f}" for m, j in by[w].items())) for w in keys]
 
 
+def live_command(exp: dict, group, world: int, model: str, gazebo=True, rviz=True) -> list:
+    """run_fleet.py with the same world and the same settings as the benchmark's episode. Raises ExperimentError."""
+    e = copy.deepcopy(exp)
+    ex.validate(e)
+    level, tiles, far = group
+    if level == 0:
+        raise ex.ExperimentError("Level 0 (no obstacles) exists only in the benchmark. Choose level 1-3 for Gazebo")
+    e["worlds"].update(seeds=1, first_seed=int(world))
+    task = next(t for t in ex.tasks(e) if (t["level"], t["tiles"], t["drone_far"], t["model"]) == (level, tiles, far, model))
+    cmd = [sys.executable, "-u", os.path.join(ROOT, "run_fleet.py"), "--level", str(level), "--tiles", str(tiles), "--seed", str(world),
+           "--n-victims", str(task["victims"]), "--help-policy", task["policy"]]
+    cmd += (["--drone-far"] if far else []) + ([] if gazebo else ["--headless"]) + (["--rviz"] if rviz else [])
+    if task["truth_sigma"] is not None:
+        cmd += ["--truth-sigma", str(task["truth_sigma"])]
+    for k, v in {**BUDGETS[task["budget"]], **task["overrides"]}.items():
+        cmd += ["--set", f"{k}={json.dumps(v)}"]
+    return cmd
+
+
+def group_name(group) -> str:
+    level, tiles, far = group
+    return f"level {level}, {tiles}x{tiles} maps{', drone far' if far else ''}"
+
+
 def human(s: float) -> str:
     return f"{s:.0f} s" if s < 90 else f"{s / 60:.0f} min" if s < 5400 else f"{s / 3600:.1f} h"
 
@@ -210,7 +234,7 @@ def main():
             """Ask, then stop a running test. False = the user wants to keep it."""
             if self.proc is None or self.proc.poll() is not None:
                 return True
-            if not messagebox.askyesno("A test is running", "Stop it? Nothing is saved from a stopped run."):
+            if not messagebox.askyesno("Still running", "Stop it? Nothing is saved from a stopped run."):
                 return False
             os.killpg(self.proc.pid, signal.SIGTERM)
             self.proc = None
@@ -236,6 +260,7 @@ def main():
             ttk.Label(box, text="Compare drone help policies on the same simulated worlds").pack(pady=(0, 24))
             ttk.Button(box, text="Create & run a test", width=34, command=lambda: app.show(Create)).pack(ipady=12, pady=6)
             ttk.Button(box, text="View past tests", width=34, command=lambda: app.show(Past)).pack(ipady=12, pady=6)
+            ttk.Button(box, text="Watch a live run in Gazebo", width=34, command=lambda: app.show(Live)).pack(ipady=12, pady=6)
 
     # ------------------------------------------------------------------ create & run
     class Create(ttk.Frame):
@@ -261,6 +286,7 @@ def main():
             ttk.Button(foot, text="▶ Run", command=lambda: self.run(False)).pack(side="right", padx=4)
             ttk.Button(foot, text="Quick check (2 worlds)", command=lambda: self.run(True)).pack(side="right", padx=4)
             ttk.Button(foot, text="Save experiment file only", command=self.save).pack(side="right", padx=4)
+            ttk.Button(foot, text="Watch live in Gazebo", command=self.live).pack(side="right", padx=4)
             self.info = ttk.Label(foot, foreground="#1a56b0")
             self.info.pack(side="left")
             self.fill()
@@ -552,6 +578,15 @@ def main():
             if path := self.save(quiet=True):
                 self.app.show(Running, path, quick)
 
+        def live(self):
+            try:
+                self.read_form()
+                exp = clean(self.exp)
+            except ValueError as err:
+                return messagebox.showerror("Please fix", str(err))
+            m = self.current()
+            self.app.show(Live, {**self.exp, **exp}, None, None, None if m == SHARED else m)
+
     class Running(ttk.Frame):
         def __init__(self, app, path, quick):
             super().__init__(app)
@@ -661,8 +696,10 @@ def main():
             self.which.grid(row=1, column=0, pady=4)
             self.draw_b = ttk.Button(d, text="Draw", command=self.draw)
             self.draw_b.grid(row=1, column=1, sticky="w", padx=2)
+            self.live_b = ttk.Button(d, text="Watch live in Gazebo", command=self.live, state="disabled")
+            self.live_b.grid(row=1, column=1, sticky="w", padx=110)
             self.hint = ttk.Label(d, foreground="gray40")
-            self.hint.grid(row=1, column=1, columnspan=2, sticky="w", padx=130)
+            self.hint.grid(row=1, column=1, columnspan=2, sticky="w", padx=290)
 
         def refresh(self):
             self.tree.delete(*self.tree.get_children())
@@ -688,10 +725,10 @@ def main():
                 t.delete("1.0", "end")
                 with open(os.path.join(self.run_dir, name)) as f:
                     t.insert("1.0", f.read())
-            for b in (self.again, self.folder):
+            for b in (self.again, self.folder, self.live_b):
                 b.config(state="normal")
             self.groups = ex.world_groups(self.exp)
-            self.group["values"] = [f"level {lv}, {t}x{t} maps{', drone far' if far else ''}" for lv, t, far in self.groups]
+            self.group["values"] = [group_name(g) for g in self.groups]
             self.group.current(0)
             self.which.delete(0, "end")
             for m in self.exp["models"]:
@@ -767,6 +804,15 @@ def main():
                     self.fill_pictures(os.path.basename(out.strip().splitlines()[-1]))
             check()
 
+        def live(self):
+            """The chosen world with the first chosen model (auto = the world where the models differ most)."""
+            i, chosen = self.world.current(), self.which.curselection()
+            group = self.groups[self.group.current()]
+            world = self.worlds[i - 1][0] if i > 0 else worlds_of(self.records, group, True)[0][0]
+            voa = [m for m, v in self.exp["models"].items() if v["policy"] == "voa"]
+            model = self.which.get(chosen[0]) if len(chosen) == 1 else (voa or list(self.exp["models"]))[0]
+            self.app.show(Live, copy.deepcopy(self.exp), group, world, model)
+
         def edit_again(self):
             self.app.show(Create, copy.deepcopy(self.exp))
 
@@ -774,13 +820,115 @@ def main():
         def open_file(path):
             subprocess.Popen(["xdg-open", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+    # ------------------------------------------------------------------ one episode, live in Gazebo
+    class Live(ttk.Frame):
+        HERE = "(the test you came from)"
+
+        def __init__(self, app, exp=None, group=None, world=None, model=None):
+            super().__init__(app)
+            self.app, self.proc, self.lines = app, None, queue.Queue()
+            self.given = exp
+            header(self, "Watch a live run in Gazebo")
+            f = ttk.LabelFrame(self, text="What to run", padding=8)
+            f.pack(fill="x", padx=12, pady=4)
+            files = sorted(n[:-5] for n in os.listdir(EXPERIMENTS) if n.endswith(".yaml"))
+            self.source, self.group, self.model = (ttk.Combobox(f, state="readonly", width=34) for _ in range(3))
+            self.source["values"] = ([self.HERE] if exp else []) + [NEW_TEST] + files
+            self.source.current(0)
+            self.world = ttk.Entry(f, width=10)
+            for r, (label, w, note) in enumerate((("Settings from", self.source, ""), ("Worlds", self.group, ""),
+                                                  ("World number", self.world, "The same number is the same world as in the benchmark"), ("Model", self.model, ""))):
+                ttk.Label(f, text=label).grid(row=r, column=0, sticky="w", pady=2, padx=(0, 10))
+                w.grid(row=r, column=1, sticky="w", pady=2)
+                ttk.Label(f, text=note, foreground="gray40").grid(row=r, column=2, sticky="w", padx=10)
+            self.source.bind("<<ComboboxSelected>>", lambda _: self.fill())
+            self.gazebo, self.rviz = tk.BooleanVar(value=True), tk.BooleanVar(value=True)
+            ttk.Checkbutton(f, text="Gazebo window", variable=self.gazebo).grid(row=4, column=1, sticky="w")
+            ttk.Checkbutton(f, text="RViz window: the SLAM map, the VOA decisions and the drone's camera", variable=self.rviz).grid(row=5, column=1, columnspan=2, sticky="w")
+            b = ttk.Frame(self)
+            b.pack(fill="x", padx=12, pady=6)
+            self.start_b = ttk.Button(b, text="▶ Start", command=self.start)
+            self.start_b.pack(side="left")
+            self.stop_b = ttk.Button(b, text="■ Stop", command=self.stop, state="disabled")
+            self.stop_b.pack(side="left", padx=6)
+            self.label = ttk.Label(b, text="", font=("TkDefaultFont", 12))
+            self.label.pack(side="left", padx=12)
+            self.text = tk.Text(self, font="TkFixedFont", wrap="none")
+            self.text.pack(fill="both", expand=True, padx=12, pady=(0, 10))
+            self.fill(group, world, model)
+
+        def fill(self, group=None, world=None, model=None):
+            name = self.source.get()
+            try:
+                self.exp = self.given if name == self.HERE else new_test() if name == NEW_TEST else ex.load(os.path.join(EXPERIMENTS, name + ".yaml"))
+                full = copy.deepcopy(self.exp)
+                ex.validate(full)
+            except ValueError as err:
+                return messagebox.showerror("Can't read the test", str(err))
+            self.groups = ex.world_groups(full)
+            self.group["values"] = [group_name(g) for g in self.groups]
+            self.group.current(self.groups.index(tuple(group)) if group else 0)
+            models = list(self.exp["models"])
+            self.model["values"] = models
+            voa = [m for m in models if self.exp["models"][m]["policy"] == "voa"]
+            self.model.set(model or (voa or models)[0])
+            self.world.delete(0, "end")
+            self.world.insert(0, str(ex.seeds(full, False)[0] if world is None else world))
+
+        def start(self):
+            world = self.world.get().strip()
+            if not world.isdigit():
+                return messagebox.showerror("Please fix", "World number must be a whole number")
+            if not (self.gazebo.get() or self.rviz.get()):
+                return messagebox.showerror("Please fix", "Choose at least one window to watch")
+            try:
+                cmd = live_command(self.exp, self.groups[self.group.current()], int(world), self.model.get(), self.gazebo.get(), self.rviz.get())
+            except ValueError as err:
+                return messagebox.showerror("Please fix", str(err))
+            self.text.delete("1.0", "end")
+            self.result, self.stopping = None, False
+            self.proc = self.app.proc = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+            out, lines = self.proc.stdout, self.lines
+            threading.Thread(target=lambda: [lines.put(x) for x in out], daemon=True).start()
+            self.start_b.config(state="disabled")
+            self.stop_b.config(state="normal")
+            self.label.config(text="Starting: the windows open within about 20 seconds")
+            self.poll()
+
+        def poll(self):
+            if not self.winfo_exists():
+                return
+            running = self.proc.poll() is None
+            while not self.lines.empty():
+                line = self.lines.get()
+                self.text.insert("end", line)
+                self.text.see("end")
+                if m := re.search(r"EPISODE FINISHED: (.*?)\. Log", line):
+                    self.result = m[1]
+                    self.label.config(text=f"Finished: {m[1]}." + ("  Stop closes the windows" if self.rviz.get() else ""))
+                elif m := re.search(r"\[drone_executor\]: tick (\d+): (\S+)", line):
+                    self.label.config(text=f"Running: tick {m[1]}")
+            if running:
+                self.after(300, self.poll)
+                return
+            self.start_b.config(state="normal")
+            self.stop_b.config(state="disabled")
+            self.label.config(text=f"Finished: {self.result}" if self.result else "Stopped" if self.stopping else "It stopped early: see the output below")
+
+        def stop(self):
+            if self.proc.poll() is None:
+                self.stopping = True
+                self.stop_b.config(state="disabled")
+                self.label.config(text="Closing Gazebo ...")
+                os.killpg(self.proc.pid, signal.SIGTERM)
+
     # --screenshot: for checking the window without a person (tests/test_gui.py)
     app = App()
     if "--screens" in sys.argv:
         out = sys.argv[sys.argv.index("--screens") + 1]
         runs = [os.path.join(RESULTS, n, r) for n, rs in list_runs() for r in rs]
         example = os.path.join(EXPERIMENTS, "example.yaml")
-        for name, args in (("home", (Home,)), ("create", (Create,)), ("past", (Past, runs[0] if runs else None)), ("running", (Running, example, True))):
+        for name, args in (("home", (Home,)), ("create", (Create,)), ("past", (Past, runs[0] if runs else None)), ("live", (Live,)), ("running", (Running, example, True))):
             app.show(*args)
             for _ in range(8 if name != "running" else 2400):
                 app.update()
@@ -798,6 +946,24 @@ def main():
             subprocess.run(["import", "-window", "root", os.path.join(out, f"{name}.png")])
         if app.proc and app.proc.poll() is None:
             os.killpg(app.proc.pid, signal.SIGTERM)
+        if "--live" in sys.argv:                                   # also start a live episode, look at it and stop it
+            app.proc = None
+            app.show(Past, next((r for r in runs if not r.endswith("-quick")), None))
+            app.update()
+            app.screen.live()
+            app.screen.start()
+            seen, end = None, time.time() + 120
+            while time.time() < end and app.screen.proc.poll() is None and not (seen and time.time() > seen + 25):
+                app.update()
+                time.sleep(0.05)
+                if seen is None and app.screen.label["text"].startswith("Running"):
+                    seen = time.time()
+            subprocess.run(["import", "-window", "root", os.path.join(out, "live_running.png")])
+            app.screen.stop()
+            while app.screen.proc.poll() is None or str(app.screen.start_b["state"]) == "disabled":
+                app.update()
+                time.sleep(0.05)
+            subprocess.run(["import", "-window", "root", os.path.join(out, "live_stopped.png")])
         app.destroy()
         return
     app.mainloop()

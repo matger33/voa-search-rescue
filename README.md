@@ -24,5 +24,5 @@ pip install pomdp-py==1.3.5.1 pytest matplotlib pyyaml
 ```bash
 python3 -m pytest voa/tests                                          # seconds
 python3 -m voa.benchmark.run voa/experiments/example.yaml            # about a minute
-python3 run_fleet.py --help-policy voa                               # Gazebo, up to 7 minutes
+python3 run_fleet.py --help-policy voa --rviz                        # Gazebo + SLAM map, VOA decisions, drone camera; up to 7 minutes
 ```

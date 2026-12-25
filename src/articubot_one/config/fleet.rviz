@@ -1,0 +1,189 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+  Help Height: 60
+  Tree Height: 400
+  Property Tree Widget:
+    Expanded: null
+    Splitter Ratio: 0.5
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Map
+    Name: SLAM map
+    Enabled: true
+    Value: true
+    Alpha: 0.8
+    Color Scheme: map
+    Draw Behind: true
+    Use Timestamp: false
+    Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /map
+    Update Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /map_updates
+  - Class: rviz_default_plugins/LaserScan
+    Name: Car's lidar
+    Enabled: true
+    Value: true
+    Alpha: 1
+    Color Transformer: FlatColor
+    Color: 200; 30; 120
+    Position Transformer: XYZ
+    Style: Points
+    Size (Pixels): 3
+    Decay Time: 0
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /scan
+      Filter size: 10
+  - Class: rviz_default_plugins/Path
+    Name: Car's route (Nav2)
+    Enabled: true
+    Value: true
+    Alpha: 1
+    Color: 0; 200; 80
+    Line Style: Billboards
+    Line Width: 0.06
+    Buffer Length: 1
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0.05
+    Pose Style: None
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /plan
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Episode
+    Enabled: true
+    Value: true
+    Namespaces: {}
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/markers
+  - Class: rviz_default_plugins/RobotModel
+    Name: Car
+    Enabled: true
+    Value: true
+    Alpha: 1
+    Description Source: Topic
+    Description File: ''
+    Description Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot_description
+    Visual Enabled: true
+    Collision Enabled: false
+    TF Prefix: ''
+    Update Interval: 0
+  - Class: rviz_default_plugins/RobotModel
+    Name: Drone
+    Enabled: true
+    Value: true
+    Alpha: 1
+    Description Source: Topic
+    Description File: ''
+    Description Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /drone/robot_description
+    Visual Enabled: true
+    Collision Enabled: false
+    TF Prefix: ''
+    Update Interval: 0
+  - Class: rviz_default_plugins/Image
+    Name: VOA decision
+    Enabled: true
+    Value: true
+    Normalize Range: false
+    Max Value: 1
+    Min Value: 0
+    Median window: 5
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /viz/decision
+  - Class: rviz_default_plugins/Image
+    Name: Drone camera
+    Enabled: true
+    Value: true
+    Normalize Range: false
+    Max Value: 1
+    Min Value: 0
+    Median window: 5
+    Topic:
+      Depth: 5
+      Durability Policy: Volatile
+      History Policy: Keep Last
+      Reliability Policy: Best Effort
+      Value: /drone/camera/image_raw
+  Enabled: true
+  Global Options:
+    Background Color: 235; 235; 235
+    Fixed Frame: map
+    Frame Rate: 15
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Interact
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/FocusCamera
+  - Class: rviz_default_plugins/Measure
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Distance: 14.5
+      Pitch: 1.3
+      Yaw: 4.712
+      Focal Point:
+        X: -1.0
+        Y: 0.0
+        Z: 0.0
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05
+      Near Clip Distance: 0.01
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz_default_plugins)
+    Saved: null
+Window Geometry:
+  Displays:
+    collapsed: true
+  VOA decision:
+    collapsed: false
+  Drone camera:
+    collapsed: false
+  Height: 900
+  Width: 1500
+  X: 60
+  Y: 40
+  Hide Left Dock: true
+  Hide Right Dock: false
+  QMainWindow State: 000000ff00000000fd0000000200000000000000e600000360fc0200000001fb000000100044006900730070006c0061007900730000000024000003600000005e00ffffff000000010000023000000360fc0200000002fb000000180056004f00410020006400650063006900730069006f006e0100000024000001b20000005e00fffffffb0000001800440072006f006e0065002000630061006d00650072006101000001dc000001a80000005e00ffffff000003a60000036000000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000

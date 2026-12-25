@@ -2,7 +2,7 @@
 """The drone: DroneLite (belief, search, help decisions; the same code as the benchmark), flown by /drone/cmd_vel.
 
   in   /drone/odom, /drone/<sensor>_detections, /fleet/robot_status, /car/broadcast, /drone/help_ack
-  out  /drone/cmd_vel, /drone/help_request
+  out  /drone/cmd_vel, /drone/help_request, /drone/decision (every decision, for viz.py)
 
 It flies above the obstacles (run_fleet.py spawns it higher than the walls), straight to its waypoints.
 Decisions run in a thread, so it keeps flying while it thinks; detections wait until the decision is made.
@@ -13,6 +13,7 @@ from types import SimpleNamespace
 
 import numpy as np
 from geometry_msgs.msg import Twist
+from std_msgs.msg import String
 
 from fleet_common import FleetNode, run
 
@@ -32,7 +33,7 @@ class DroneExecutor(FleetNode):
     def __init__(self):
         super().__init__("drone_executor")
         self.declare_parameter("help_policy", "threshold")
-        policy = self.get_parameter("help_policy").value
+        self.policy = policy = self.get_parameter("help_policy").value
         self.world = RosDroneWorld()
         self.drone = DroneLite(self.cfg, make_drone_planner(self.cfg, policy, self.seed + 2), True, self.obstacles, self.covered)
         self.yaw = 0.0
@@ -45,6 +46,7 @@ class DroneExecutor(FleetNode):
         self.parked_since = None
         self.speed = self.cfg.drone_speed / self.cfg.tick_s                 # cells per second
         self.cmd = self.create_publisher(Twist, "/drone/cmd_vel", 10)
+        self._pubs["/drone/decision"] = self.create_publisher(String, "/drone/decision", 10)     # here, because think() is a thread
         self.listen_pose("/drone/odom", self.odom)
         for s in self.cfg.drone_sensors:
             self.listen(f"/drone/{s.name}_detections", lambda m, name=s.name: self.waiting.append((np.array(m["at"]), {name: [tuple(c) for c in m["cells"]]})))
@@ -98,11 +100,25 @@ class DroneExecutor(FleetNode):
             self.get_logger().info(f"tick {self.world.t}: {d.action} in {d.decision_s[-1]:.2f} s"
                                    + (f"  VOA {[(k, n, round(v), round(se)) for k, n, v, se in info['voa']]} vs L_H {info.get('base_utility', 0):.0f}"
                                       if info.get("voa") else ""))
+            self.report(bc, info)
         except Exception as e:                                    # a crash in a thread would be silent
             self.get_logger().error(f"decision failed: {e!r}")
             d.needs_decision = True
         self.parked_since = None
         self.thinking = False
+
+    def report(self, bc, info):
+        """The decision and its reasons, for RViz."""
+        d, a = self.drone, self.drone.action
+        view = d.view(self.world, bc)
+        base = getattr(d.planner, "base", d.planner)
+        self.send("/drone/decision", {
+            "tick": self.world.t, "policy": self.policy, "kind": a.kind, "target": a.target, "seconds": float(d.decision_s[-1]),
+            "waypoints": [[float(x), float(y)] for x, y in d.waypoints], "pois": [[int(i), int(j)] for i, j in d.planner.unsent_pois(view)],
+            "drift": float(base.drift_estimate(view)), "cooldown": bool(info.get("cooldown", False)),
+            "voa": [[k, int(n), float(v), float(se)] for k, n, v, se in info.get("voa") or []],
+            "l_h": float(info.get("base_utility", 0.0)), "flight_cost": float(info.get("flight_cost", 0.0)),
+            "margin": self.cfg.voa_margin_to_choose, "z": self.cfg.voa_confidence_z})
 
     def try_help(self):
         """Ask the referee's radio twice a second; give up if parked at the car's broadcast position for too long."""
