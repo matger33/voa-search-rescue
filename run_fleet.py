@@ -27,6 +27,7 @@ sys.path.insert(0, str(ROOT))
 OUT = pathlib.Path("/tmp/voa_fleet")
 PKG = ROOT / "src" / "articubot_one"
 SETUP = "source /opt/ros/humble/setup.bash; [ -f %s/install/setup.bash ] && source %s/install/setup.bash; " % (ROOT, ROOT)
+NAV2_WAIT_S, NAV2_TRIES = 20, 5         # it normally needs about 2 s
 DRONE_Z = 0.9                 # above the walls (0.6 m): it flies over obstacles, as in the planners' imagination
 procs = []
 
@@ -39,11 +40,9 @@ def start(name, cmd, env=None):
     return p
 
 
-def stop_all():
-    for sig in (signal.SIGINT, signal.SIGTERM):                   # a second Ctrl-C must not leave Gazebo behind
-        signal.signal(sig, signal.SIG_IGN)
+def stop(which):
     for sig, wait in ((signal.SIGINT, 6), (signal.SIGKILL, 1)):
-        alive = [p for _, p in reversed(procs) if group_alive(p)]
+        alive = [p for p in which if group_alive(p)]
         for p in alive:
             try:
                 os.killpg(p.pid, sig)
@@ -52,6 +51,29 @@ def stop_all():
         end = time.time() + wait
         while time.time() < end and any(group_alive(p) for p in alive):
             time.sleep(0.2)
+
+
+def stop_all():
+    for sig in (signal.SIGINT, signal.SIGTERM):                   # a second Ctrl-C must not leave Gazebo behind
+        signal.signal(sig, signal.SIG_IGN)
+    stop([p for _, p in reversed(procs)])
+
+
+def start_nav2(params):
+    """Start Nav2 and wait until it is active. Its lifecycle manager waits forever if one answer between Nav2's nodes
+    gets lost while they start (seen on a busy machine: both robots just stood still), so then it is started again."""
+    for k in range(NAV2_TRIES):
+        p = start("nav2", f"ros2 launch nav2_bringup navigation_launch.py use_sim_time:=true params_file:={params}")
+        end = time.time() + NAV2_WAIT_S
+        while time.time() < end and p.poll() is None:
+            if "Managed nodes are active" in (OUT / "nav2.log").read_text(errors="replace"):
+                return
+            time.sleep(0.3)
+        print(f"    Nav2 got stuck while starting ({k + 1}/{NAV2_TRIES})" + (": starting it again" if k + 1 < NAV2_TRIES else ""), flush=True)
+        (OUT / "nav2.log").rename(OUT / f"nav2_stuck{k + 1}.log")
+        procs.remove(("nav2", p))
+        stop([p])
+    sys.exit(f"Nav2 didn't start: see {OUT}/nav2_stuck{NAV2_TRIES}.log")
 
 
 def group_alive(p):
@@ -176,8 +198,6 @@ def main():
         env = {"GAZEBO_MODEL_DATABASE_URI": ""}
         plugins = "-s libgazebo_ros_init.so -s libgazebo_ros_factory.so"
         start("gzserver", f"gzserver {OUT}/sar.world {plugins}", env)
-        if not a.headless:
-            start("gzclient", "gzclient", env)
         for name, xacro, (x, y), z in (("car", "robot.urdf.xacro", w.car_spawn, 0.05), ("drone", "drone.xacro", w.drone_spawn, DRONE_Z)):
             f = OUT / f"{name}.urdf"
             f.write_text(urdf(xacro, a.cameras or (a.rviz and name == "drone")))
@@ -190,7 +210,9 @@ def main():
                 sys.exit(f"could not spawn the {name}: see {OUT}/{name}_spawn.log")
         print("2/4 SLAM and Nav2")
         start("slam", "ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true")
-        start("nav2", f"ros2 launch nav2_bringup navigation_launch.py use_sim_time:=true params_file:={nav2_params(cfg)}")
+        start_nav2(nav2_params(cfg))
+        if not a.headless:                                        # after Nav2: drawing takes most of the CPU
+            start("gzclient", "gzclient", env)
         print("3/4 The fleet")
         common = f"--ros-args -p layout:={layout} -p seed:={a.seed} -p config:='{json.dumps(json.dumps(changes))}'"
         if a.rviz:
