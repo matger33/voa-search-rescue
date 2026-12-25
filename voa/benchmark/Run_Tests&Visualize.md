@@ -51,13 +51,18 @@ The home screen has three buttons: **Create & run a test**, **View past tests** 
 
 ### Watch a live run in Gazebo
 
-Plays one world of a test in Gazebo, with the same world, model and settings as the benchmark's episode. There are three ways in:
-- **Home → Watch a live run in Gazebo.** Choose the settings from any experiment file.
-- **Create & run a test → Watch live in Gazebo.** Uses the test on the screen and the selected model.
-- **View past tests → Watch live in Gazebo.** Uses the chosen world. If exactly one model is selected it plays that one, otherwise the first `voa` model.
+Plays one world in Gazebo, with the same robots' logic as the benchmark. Three ways in:
+- **Home → Watch a live run in Gazebo.**
+- **Create & run a test → Watch live in Gazebo.** Starts from the test on the screen and the selected model.
+- **View past tests → Watch live in Gazebo.** Starts from the chosen world. If exactly one model is selected it plays that one, otherwise the first `voa` model.
 
-Press **▶ Start**. The windows open within about 20 seconds, and an episode takes up to about 7 minutes (more in big worlds). **■ Stop** closes everything.
-Run the GUI from the machine's desktop: the windows need a screen. Level 0 exists only in the benchmark.
+They only fill in the form. You can change everything before starting:
+- **World:** level 0-3, size 1x1 to 6x6, world number (**Random** picks one), victims, episode length, the car's real drift, and whether the drone starts far away. With the same settings and number, it is the benchmark's world.
+- **Run:** the model, the budget, and which windows to open.
+- **Parameters:** the same table as in Create, for this model. Changes apply only to this run and aren't saved to the test.
+
+Press **▶ Start**. The windows open within about 20 seconds, and an episode takes up to about 7 minutes (the blue text shows the limit for your settings). In big worlds the drone thinks longer about each decision: in a 4x4 world 6-12 s. **■ Stop** closes everything.
+Run the GUI from the machine's desktop: the windows need a screen.
 
 The RViz window shows:
 - **The map** that SLAM builds from the car's lidar, with the car's route (green), the drone's plan (black) and both paths (car blue, drone orange).

@@ -150,10 +150,10 @@ def rviz_config(cfg):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--level", type=int, choices=(1, 2, 3), default=3)
+    ap.add_argument("--level", type=int, choices=(0, 1, 2, 3), default=3)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--n-victims", type=int, default=5)
-    ap.add_argument("--tiles", type=int, default=1)
+    ap.add_argument("--tiles", type=int, choices=range(1, 7), default=1, help="k = a world of 10k x 10k m")
     ap.add_argument("--drone-far", action="store_true")
     ap.add_argument("--help-policy", choices=("never", "threshold", "voa"), default="threshold")
     ap.add_argument("--set", action="append", default=[], metavar="FIELD=VALUE", help="change a Config field")
@@ -174,6 +174,7 @@ def main():
 
     import yaml
     from voa import make_world as mw
+    from voa.benchmark.worlds import gazebo_world
     from voa.config import Config
     changes = {}
     for s in a.set:
@@ -186,7 +187,7 @@ def main():
     OUT.mkdir(parents=True)
 
     # The world and its layout
-    w = mw.generate_world(a.level, a.seed, a.n_victims, a.tiles, a.drone_far)
+    w = gazebo_world(a.level, a.tiles, a.seed, a.n_victims, a.drone_far)
     (OUT / "sar.world").write_text(mw.world_sdf(w))
     layout = OUT / "layout.json"
     layout.write_text(json.dumps(mw.layout_dict(w)))

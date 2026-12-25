@@ -12,6 +12,7 @@ import dataclasses
 import json
 import os
 import queue
+import random
 import re
 import signal
 import subprocess
@@ -34,6 +35,7 @@ EXPERIMENTS = os.path.join(ROOT, "voa", "experiments")
 RESULTS = os.path.join(ROOT, "voa", "results")
 SHARED = "⚙ All models (shared config)"
 NEW_TEST = "(new test)"
+GAZEBO_FIXED = {"origin_x", "origin_y", "cell_size"}         # Gazebo's worlds are built with the defaults
 EPISODE_S = {"never": 21, "threshold": 21, "voa": 42}       # one 1 x 1 episode, fast budget, 7 at a time
 
 
@@ -178,17 +180,17 @@ def worlds_of(records, group, biggest_first=False):
 def live_command(exp: dict, group, world: int, model: str, gazebo=True, rviz=True) -> list:
     """run_fleet.py with the same world and the same settings as the benchmark's episode. Raises ExperimentError."""
     e = copy.deepcopy(exp)
-    ex.validate(e)
     level, tiles, far = group
-    if level == 0:
-        raise ex.ExperimentError("Level 0 (no obstacles) exists only in the benchmark. Choose level 1-3 for Gazebo")
-    e["worlds"].update(seeds=1, first_seed=int(world))
-    task = next(t for t in ex.tasks(e) if (t["level"], t["tiles"], t["drone_far"], t["model"]) == (level, tiles, far, model))
+    e["worlds"].update(level=level, tiles=tiles, drone_far=far, seeds=1, first_seed=int(world))
+    ex.validate(e)
+    task = next(t for t in ex.tasks(e) if t["model"] == model)
     cmd = [sys.executable, "-u", os.path.join(ROOT, "run_fleet.py"), "--level", str(level), "--tiles", str(tiles), "--seed", str(world),
            "--n-victims", str(task["victims"]), "--help-policy", task["policy"]]
     cmd += (["--drone-far"] if far else []) + ([] if gazebo else ["--headless"]) + (["--rviz"] if rviz else [])
     if task["truth_sigma"] is not None:
         cmd += ["--truth-sigma", str(task["truth_sigma"])]
+    if fixed := GAZEBO_FIXED & set(task["overrides"]):
+        raise ex.ExperimentError(f"{', '.join(sorted(fixed))} can't be changed in Gazebo: its worlds are built with the defaults")
     for k, v in {**BUDGETS[task["budget"]], **task["overrides"]}.items():
         cmd += ["--set", f"{k}={json.dumps(v)}"]
     return cmd
@@ -262,8 +264,101 @@ def main():
             ttk.Button(box, text="View past tests", width=34, command=lambda: app.show(Past)).pack(ipady=12, pady=6)
             ttk.Button(box, text="Watch a live run in Gazebo", width=34, command=lambda: app.show(Live)).pack(ipady=12, pady=6)
 
+    class ParamTable:
+        """The table of config.py parameters of one model. Needs self.exp, current() (the model), store() (its settings),
+        policy_changed() and form_changed()."""
+        hidden = frozenset()
+
+        def build_table(self, p):
+            top = ttk.Frame(p)
+            top.pack(fill="x")
+            ttk.Label(top, text="Policy").pack(side="left")
+            self.policy = ttk.Combobox(top, state="readonly", values=list(POLICIES), width=12)
+            self.policy.pack(side="left", padx=4)
+            self.policy.bind("<<ComboboxSelected>>", self.policy_changed)
+            ttk.Label(top, text="Find").pack(side="left", padx=(16, 4))
+            self.find, self.only = tk.StringVar(), tk.BooleanVar()
+            self.find.trace_add("write", lambda *_: self.show_params())
+            ttk.Entry(top, textvariable=self.find, width=20).pack(side="left")
+            ttk.Checkbutton(top, text="only changed", variable=self.only, command=self.show_params).pack(side="left", padx=8)
+            ttk.Button(top, text="Reset to default", command=self.reset).pack(side="right")
+            f = ttk.Frame(p)
+            f.pack(fill="both", expand=True, pady=6)
+            self.tree = ttk.Treeview(f, columns=("value", "default"), selectmode="browse")
+            for c, t, w in (("#0", "Parameter", 300), ("value", "Value", 170), ("default", "Default", 210)):
+                self.tree.heading(c, text=t)
+                self.tree.column(c, width=w)
+            sb = ttk.Scrollbar(f, command=self.tree.yview)
+            self.tree.configure(yscrollcommand=sb.set)
+            sb.pack(side="right", fill="y")
+            self.tree.pack(side="left", fill="both", expand=True)
+            self.tree.tag_configure("changed", foreground="#1a56b0", font=("TkDefaultFont", 10, "bold"))
+            self.tree.tag_configure("unused", foreground="gray60")
+            self.tree.tag_configure("section", font=("TkDefaultFont", 10, "bold"))
+            self.tree.bind("<Double-1>", self.edit)
+            self.tree.bind("<<TreeviewSelect>>", self.explain)
+            self.help = tk.Message(p, width=720, text="", anchor="w", justify="left")
+            self.help.pack(fill="x")
+
+        def show_params(self):
+            m, st = self.current(), self.store()
+            policy = None if m == SHARED else st["policy"]
+            self.policy.config(state="disabled" if m == SHARED else "readonly")
+            self.policy.set(policy or "")
+            self.tree.delete(*self.tree.get_children())
+            for f, (section, _) in docs.items():
+                if f in self.hidden or self.find.get().lower() not in f.lower() or (self.only.get() and f not in st):
+                    continue
+                if not self.tree.exists("§" + section):
+                    self.tree.insert("", "end", "§" + section, text=section, open=True, tags=("section",))
+                d, src = default_of(self.exp, f, m)
+                tag = "changed" if f in st else "" if policy is None or used_by(f, policy) else "unused"
+                self.tree.insert("§" + section, "end", f, text=f, values=(st.get(f, d), f"{d} {src}"), tags=(tag,))
+
+        def explain(self, _=None):
+            s = self.tree.selection()
+            self.help.config(text=f"{s[0]}: {docs[s[0]][1]}" if s and s[0] in docs else "")
+
+        def edit(self, event):
+            f = self.tree.identify_row(event.y)
+            if f not in docs:
+                return
+            x, y, w, h = self.tree.bbox(f, "value")
+            e = ttk.Entry(self.tree)
+            e.insert(0, self.tree.set(f, "value"))
+            e.select_range(0, "end")
+            e.place(x=x, y=y, width=w, height=h)
+            e.focus()
+
+            def keep(_):
+                try:
+                    v = parse_value(f, e.get())
+                    Config(**{f: v})
+                except ValueError as err:
+                    return messagebox.showerror("Not a valid value", str(err))
+                self.store()[f] = v
+                e.destroy()
+                self.after_edit(f)
+            e.bind("<Return>", keep)
+            e.bind("<Escape>", lambda _: e.destroy())
+            e.bind("<FocusOut>", lambda _: e.destroy())
+            return "break"
+
+        def after_edit(self, f):
+            self.show_params()
+            if self.tree.exists(f):
+                self.tree.see(f)
+                self.tree.selection_set(f)
+            self.form_changed()
+
+        def reset(self):
+            s = self.tree.selection()
+            if s and s[0] in docs:
+                self.store().pop(s[0], None)
+                self.after_edit(s[0])
+
     # ------------------------------------------------------------------ create & run
-    class Create(ttk.Frame):
+    class Create(ParamTable, ttk.Frame):
         def __init__(self, app, exp=None):
             super().__init__(app)
             self.app, self.exp, self.vars = app, exp or new_test(), {}
@@ -329,35 +424,7 @@ def main():
                 ttk.Button(b, text=text, command=cmd).pack(fill="x", pady=1)
             p = ttk.LabelFrame(parent, text="Parameters (double-click a value to change it)", padding=8)
             p.pack(fill="both", expand=True, pady=4)
-            top = ttk.Frame(p)
-            top.pack(fill="x")
-            ttk.Label(top, text="Policy").pack(side="left")
-            self.policy = ttk.Combobox(top, state="readonly", values=list(POLICIES), width=12)
-            self.policy.pack(side="left", padx=4)
-            self.policy.bind("<<ComboboxSelected>>", self.policy_changed)
-            ttk.Label(top, text="Find").pack(side="left", padx=(16, 4))
-            self.find, self.only = tk.StringVar(), tk.BooleanVar()
-            self.find.trace_add("write", lambda *_: self.show_params())
-            ttk.Entry(top, textvariable=self.find, width=20).pack(side="left")
-            ttk.Checkbutton(top, text="only changed", variable=self.only, command=self.show_params).pack(side="left", padx=8)
-            ttk.Button(top, text="Reset to default", command=self.reset).pack(side="right")
-            f = ttk.Frame(p)
-            f.pack(fill="both", expand=True, pady=6)
-            self.tree = ttk.Treeview(f, columns=("value", "default"), selectmode="browse")
-            for c, t, w in (("#0", "Parameter", 300), ("value", "Value", 170), ("default", "Default", 210)):
-                self.tree.heading(c, text=t)
-                self.tree.column(c, width=w)
-            sb = ttk.Scrollbar(f, command=self.tree.yview)
-            self.tree.configure(yscrollcommand=sb.set)
-            sb.pack(side="right", fill="y")
-            self.tree.pack(side="left", fill="both", expand=True)
-            self.tree.tag_configure("changed", foreground="#1a56b0", font=("TkDefaultFont", 10, "bold"))
-            self.tree.tag_configure("unused", foreground="gray60")
-            self.tree.tag_configure("section", font=("TkDefaultFont", 10, "bold"))
-            self.tree.bind("<Double-1>", self.edit)
-            self.tree.bind("<<TreeviewSelect>>", self.explain)
-            self.help = tk.Message(p, width=760, text="", anchor="w", justify="left")
-            self.help.pack(fill="x")
+            self.build_table(p)
 
         # ---- the form <-> self.exp
         def fill(self):
@@ -483,67 +550,9 @@ def main():
                 self.exp["models"][m]["policy"] = self.policy.get()
                 self.fill_models(list(self.exp["models"]).index(m))
 
-        # ---- parameters
         def store(self):
             m = self.current()
             return self.exp["config"] if m == SHARED else self.exp["models"][m]
-
-        def show_params(self):
-            m, st = self.current(), self.store()
-            policy = None if m == SHARED else st["policy"]
-            self.policy.config(state="disabled" if m == SHARED else "readonly")
-            self.policy.set(policy or "")
-            self.tree.delete(*self.tree.get_children())
-            for f, (section, _) in docs.items():
-                if self.find.get().lower() not in f.lower() or (self.only.get() and f not in st):
-                    continue
-                if not self.tree.exists("§" + section):
-                    self.tree.insert("", "end", "§" + section, text=section, open=True, tags=("section",))
-                d, src = default_of(self.exp, f, m)
-                tag = "changed" if f in st else "" if policy is None or used_by(f, policy) else "unused"
-                self.tree.insert("§" + section, "end", f, text=f, values=(st.get(f, d), f"{d} {src}"), tags=(tag,))
-
-        def explain(self, _=None):
-            s = self.tree.selection()
-            self.help.config(text=f"{s[0]}: {docs[s[0]][1]}" if s and s[0] in docs else "")
-
-        def edit(self, event):
-            f = self.tree.identify_row(event.y)
-            if f not in docs:
-                return
-            x, y, w, h = self.tree.bbox(f, "value")
-            e = ttk.Entry(self.tree)
-            e.insert(0, self.tree.set(f, "value"))
-            e.select_range(0, "end")
-            e.place(x=x, y=y, width=w, height=h)
-            e.focus()
-
-            def keep(_):
-                try:
-                    v = parse_value(f, e.get())
-                    Config(**{f: v})
-                except ValueError as err:
-                    return messagebox.showerror("Not a valid value", str(err))
-                self.store()[f] = v
-                e.destroy()
-                self.after_edit(f)
-            e.bind("<Return>", keep)
-            e.bind("<Escape>", lambda _: e.destroy())
-            e.bind("<FocusOut>", lambda _: e.destroy())
-            return "break"
-
-        def after_edit(self, f):
-            self.show_params()
-            if self.tree.exists(f):
-                self.tree.see(f)
-                self.tree.selection_set(f)
-            self.form_changed()
-
-        def reset(self):
-            s = self.tree.selection()
-            if s and s[0] in docs:
-                self.store().pop(s[0], None)
-                self.after_edit(s[0])
 
         # ---- save, run
         def save(self, quiet=False):
@@ -821,30 +830,50 @@ def main():
             subprocess.Popen(["xdg-open", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     # ------------------------------------------------------------------ one episode, live in Gazebo
-    class Live(ttk.Frame):
+    class Live(ParamTable, ttk.Frame):
         HERE = "(the test you came from)"
+        hidden = GAZEBO_FIXED
 
         def __init__(self, app, exp=None, group=None, world=None, model=None):
             super().__init__(app)
-            self.app, self.proc, self.lines = app, None, queue.Queue()
-            self.given = exp
+            self.app, self.proc, self.lines, self.vars = app, None, queue.Queue(), {}
+            self.boxes = {}
+            self.given, self.filling = exp, True
             header(self, "Watch a live run in Gazebo")
-            f = ttk.LabelFrame(self, text="What to run", padding=8)
-            f.pack(fill="x", padx=12, pady=4)
+            top = ttk.Frame(self)
+            top.pack(fill="both", expand=True, padx=12)
+            left = ttk.Frame(top)
+            left.pack(side="left", fill="y")
             files = sorted(n[:-5] for n in os.listdir(EXPERIMENTS) if n.endswith(".yaml"))
-            self.source, self.group, self.model = (ttk.Combobox(f, state="readonly", width=34) for _ in range(3))
-            self.source["values"] = ([self.HERE] if exp else []) + [NEW_TEST] + files
+            f = ttk.LabelFrame(left, text="World", padding=8)
+            f.pack(fill="x", pady=4)
+            self.source = ttk.Combobox(f, state="readonly", width=24, values=([self.HERE] if exp else []) + [NEW_TEST] + files)
             self.source.current(0)
-            self.world = ttk.Entry(f, width=10)
-            for r, (label, w, note) in enumerate((("Settings from", self.source, ""), ("Worlds", self.group, ""),
-                                                  ("World number", self.world, "The same number is the same world as in the benchmark"), ("Model", self.model, ""))):
-                ttk.Label(f, text=label).grid(row=r, column=0, sticky="w", pady=2, padx=(0, 10))
-                w.grid(row=r, column=1, sticky="w", pady=2)
-                ttk.Label(f, text=note, foreground="gray40").grid(row=r, column=2, sticky="w", padx=10)
             self.source.bind("<<ComboboxSelected>>", lambda _: self.fill())
+            self.row(f, 0, "Start from", self.source)
+            self.row(f, 1, "Level", self.box(f, "level", ["0: open area", "1: a few obstacles", "2: rooms and clutter", "3: also roofs and boxes"]))
+            self.row(f, 2, "Size", self.box(f, "tiles", [f"{k}x{k}: {10 * k} x {10 * k} m" for k in range(1, 7)]))
+            w = ttk.Frame(f)
+            ttk.Entry(w, textvariable=self.var("world"), width=9).pack(side="left")
+            ttk.Button(w, text="Random", command=lambda: self.vars["world"].set(random.randrange(10000))).pack(side="left", padx=6)
+            self.row(f, 3, "World number", w)
+            for r, (label, key) in enumerate((("Victims", "victims"), ("Episode length (ticks)", "ticks"), ("Car's real drift (σ)", "sigma_odo")), 4):
+                self.row(f, r, label, ttk.Entry(f, textvariable=self.var(key), width=9))
+            self.far = tk.BooleanVar()
+            ttk.Checkbutton(f, text="The drone starts far from the car", variable=self.far).grid(row=7, column=0, columnspan=2, sticky="w")
+            ttk.Label(f, foreground="gray40", justify="left", text="The length is multiplied by the size (2x2: twice).\nEmpty drift = what the robots assume.\n"
+                                                                    "Same settings and number = the benchmark's world.").grid(row=8, column=0, columnspan=2, sticky="w", pady=(4, 0))
+            f = ttk.LabelFrame(left, text="Run", padding=8)
+            f.pack(fill="x", pady=4)
+            self.model = self.box(f, "model", [])
+            self.row(f, 0, "Model", self.model)
+            self.row(f, 1, "Budget", self.box(f, "budget", list(BUDGETS)))
             self.gazebo, self.rviz = tk.BooleanVar(value=True), tk.BooleanVar(value=True)
-            ttk.Checkbutton(f, text="Gazebo window", variable=self.gazebo).grid(row=4, column=1, sticky="w")
-            ttk.Checkbutton(f, text="RViz window: the SLAM map, the VOA decisions and the drone's camera", variable=self.rviz).grid(row=5, column=1, columnspan=2, sticky="w")
+            ttk.Checkbutton(f, text="Gazebo window", variable=self.gazebo).grid(row=2, column=0, columnspan=2, sticky="w")
+            ttk.Checkbutton(f, text="RViz: SLAM map, decisions, drone camera", variable=self.rviz).grid(row=3, column=0, columnspan=2, sticky="w")
+            p = ttk.LabelFrame(top, text="Parameters of this model (double-click a value to change it; only for this run)", padding=8)
+            p.pack(side="left", fill="both", expand=True, padx=(12, 0), pady=4)
+            self.build_table(p)
             b = ttk.Frame(self)
             b.pack(fill="x", padx=12, pady=6)
             self.start_b = ttk.Button(b, text="▶ Start", command=self.start)
@@ -853,36 +882,92 @@ def main():
             self.stop_b.pack(side="left", padx=6)
             self.label = ttk.Label(b, text="", font=("TkDefaultFont", 12))
             self.label.pack(side="left", padx=12)
-            self.text = tk.Text(self, font="TkFixedFont", wrap="none")
-            self.text.pack(fill="both", expand=True, padx=12, pady=(0, 10))
+            self.text = tk.Text(self, font="TkFixedFont", wrap="none", height=11)
+            self.text.pack(fill="x", padx=12, pady=(0, 10))
             self.fill(group, world, model)
+
+        @staticmethod
+        def row(parent, r, label, widget):
+            ttk.Label(parent, text=label).grid(row=r, column=0, sticky="w", pady=2, padx=(0, 8))
+            widget.grid(row=r, column=1, sticky="w", pady=2)
+
+        def var(self, key):
+            self.vars[key] = v = tk.StringVar()
+            v.trace_add("write", lambda *_: self.form_changed())
+            return v
+
+        def box(self, parent, key, values):
+            self.boxes[key] = values
+            return ttk.Combobox(parent, textvariable=self.var(key), values=values, state="readonly", width=24)
 
         def fill(self, group=None, world=None, model=None):
             name = self.source.get()
             try:
-                self.exp = self.given if name == self.HERE else new_test() if name == NEW_TEST else ex.load(os.path.join(EXPERIMENTS, name + ".yaml"))
-                full = copy.deepcopy(self.exp)
-                ex.validate(full)
+                exp = copy.deepcopy(self.given) if name == self.HERE else new_test() if name == NEW_TEST else ex.load(os.path.join(EXPERIMENTS, name + ".yaml"))
+                ex.validate(exp)
             except ValueError as err:
                 return messagebox.showerror("Can't read the test", str(err))
-            self.groups = ex.world_groups(full)
-            self.group["values"] = [group_name(g) for g in self.groups]
-            self.group.current(self.groups.index(tuple(group)) if group else 0)
-            models = list(self.exp["models"])
+            self.filling, self.exp = True, exp
+            level, tiles, far = group or ex.world_groups(exp)[0]
+            w, v = exp["worlds"], self.vars
+            v["level"].set(next(t for t in self.boxes["level"] if t.startswith(f"{level}:")))
+            v["tiles"].set(next(t for t in self.boxes["tiles"] if t.startswith(f"{tiles}x")))
+            self.far.set(far)
+            v["world"].set(ex.seeds(exp)[0] if world is None else world)
+            v["victims"].set(w.get("victims", 5))
+            v["ticks"].set(w.get("ticks", ex.DEFAULT_TICKS))
+            sigma = exp["truth"].get("sigma_odo")
+            v["sigma_odo"].set("" if sigma is None else sigma)
+            v["budget"].set(exp["budget"])
+            models = list(exp["models"])
             self.model["values"] = models
-            voa = [m for m in models if self.exp["models"][m]["policy"] == "voa"]
-            self.model.set(model or (voa or models)[0])
-            self.world.delete(0, "end")
-            self.world.insert(0, str(ex.seeds(full, False)[0] if world is None else world))
+            v["model"].set(model or next((m for m in models if exp["models"][m]["policy"] == "voa"), models[0]))
+            self.filling = False
+            self.form_changed()
+
+        def current(self):
+            return self.vars["model"].get()
+
+        def store(self):
+            return self.exp["models"][self.current()]
+
+        def policy_changed(self, _):
+            self.store()["policy"] = self.policy.get()
+            self.show_params()
+
+        def read_form(self):
+            """The form -> self.exp. Returns (group, world number)."""
+            w, v = self.exp["worlds"], {k: x.get().strip() for k, x in self.vars.items()}
+            for k, label in (("world", "World number"), ("victims", "Victims"), ("ticks", "Episode length")):
+                if not v[k].isdigit():
+                    raise ValueError(f"{label} must be a whole number")
+            w.update(victims=int(v["victims"]), ticks=int(v["ticks"]))
+            self.exp["budget"] = v["budget"]
+            try:
+                self.exp["truth"] = {"sigma_odo": float(v["sigma_odo"])} if v["sigma_odo"] else {}
+            except ValueError:
+                raise ValueError("The real drift must be a number, or empty") from None
+            return (int(v["level"][0]), int(v["tiles"][0]), self.far.get()), int(v["world"])
+
+        def form_changed(self):
+            if self.filling:
+                return
+            try:
+                (_, tiles, _), _ = self.read_form()
+                t_max = self.store().get("t_max", self.exp["config"].get("t_max", self.exp["worlds"]["ticks"] * tiles))
+                text, color = f"Up to {human(t_max * Config().tick_s)} of simulated time", "#1a56b0"
+            except ValueError as err:
+                text, color = str(err), "#b00020"
+            if self.proc is None or self.proc.poll() is not None:
+                self.label.config(text=text, foreground=color)
+            self.show_params()
 
         def start(self):
-            world = self.world.get().strip()
-            if not world.isdigit():
-                return messagebox.showerror("Please fix", "World number must be a whole number")
             if not (self.gazebo.get() or self.rviz.get()):
                 return messagebox.showerror("Please fix", "Choose at least one window to watch")
             try:
-                cmd = live_command(self.exp, self.groups[self.group.current()], int(world), self.model.get(), self.gazebo.get(), self.rviz.get())
+                group, world = self.read_form()
+                cmd = live_command(self.exp, group, world, self.current(), self.gazebo.get(), self.rviz.get())
             except ValueError as err:
                 return messagebox.showerror("Please fix", str(err))
             self.text.delete("1.0", "end")
@@ -892,7 +977,7 @@ def main():
             threading.Thread(target=lambda: [lines.put(x) for x in out], daemon=True).start()
             self.start_b.config(state="disabled")
             self.stop_b.config(state="normal")
-            self.label.config(text="Starting: the windows open within about 20 seconds")
+            self.label.config(text="Starting: the windows open within about 20 seconds", foreground="black")
             self.poll()
 
         def poll(self):
@@ -951,6 +1036,13 @@ def main():
             app.show(Past, next((r for r in runs if not r.endswith("-quick")), None))
             app.update()
             app.screen.live()
+            if "--size" in sys.argv:                               # not a world of the test: another size and parameter
+                k = int(sys.argv[sys.argv.index("--size") + 1])
+                app.screen.vars["level"].set(app.screen.boxes["level"][2])
+                app.screen.vars["tiles"].set(app.screen.boxes["tiles"][k - 1])
+                app.screen.vars["victims"].set(8)
+                app.screen.store()["voa_sample_amount"] = 10
+                app.screen.form_changed()
             app.screen.start()
             seen, end = None, time.time() + 120
             while time.time() < end and app.screen.proc.poll() is None and not (seen and time.time() > seen + 25):

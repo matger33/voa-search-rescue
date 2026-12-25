@@ -63,6 +63,18 @@ def make_world(level: int, tiles: int, seed: int, n_victims: int, drone_far: boo
                      ObstacleMap(w.blocked, w.edges), list(w.covered), drone_far)
 
 
+def gazebo_world(level: int, tiles: int, seed: int, n_victims: int, drone_far: bool = False) -> mw.GenWorld:
+    """The same world as make_world, as Gazebo needs it. Level 0 gets only its outer walls."""
+    if level > 0:
+        return _generated(level, seed, n_victims, tiles, drone_far)
+    spec = _open_world(tiles, seed, n_victims, drone_far)
+    far = (tiles - 1) * mw.TILE_M
+    bounds = (mw.X0, mw.X1 + far, mw.Y0, mw.Y1 + far)
+    drone = (mw.X0 + spec.drone_start[0] * mw.CELL, mw.Y0 + spec.drone_start[1] * mw.CELL)
+    return mw._finish(mw.GenWorld(0, seed, n_victims, tiles, drone_far, mw.perimeter(*bounds), [],
+                                  [(int(i), int(j)) for i, j in spec.victims], [], bounds, mw.CAR_SPAWN, drone))
+
+
 @lru_cache(maxsize=8)
 def _generated(level, seed, n_victims, tiles, drone_far):
     return mw.generate_world(level, seed, n_victims, tiles, drone_far)

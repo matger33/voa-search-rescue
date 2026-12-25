@@ -78,5 +78,22 @@ def test_a_live_run_has_the_benchmarks_world_and_settings(tmp_path):
     layout.write_text(json.dumps(mw.layout_dict(mw.generate_world(3, 12, 7, 2))))
     live = Config.from_layout(str(layout), **changes)
     assert live == make_config(2, "fast", 7, t_max=300, help_d0=0.75, voa_mu_default=None, voa_value_method="full_information")
+    # worlds that aren't in the test are fine too
+    cmd = gui.live_command(e, (0, 5, True), 99, "never", rviz=False)
+    assert (value("--level"), value("--tiles"), value("--seed"), value("--help-policy")) == ("0", "5", "99", "never")
+    assert "--drone-far" in cmd and "--rviz" not in cmd
+    e["config"]["cell_size"] = 0.25
     with pytest.raises(ex.ExperimentError):
-        gui.live_command(e, (0, 1, False), 1, "voa")
+        gui.live_command(e, (3, 1, False), 1, "voa")
+
+
+@pytest.mark.parametrize("level,tiles,far", [(0, 1, False), (0, 2, True), (1, 1, True), (3, 2, False)])
+def test_gazebo_gets_the_benchmarks_world(level, tiles, far):
+    import numpy as np
+
+    from voa import make_world as mw
+    from voa.benchmark.worlds import gazebo_world, make_world, to_cells
+    g, b = gazebo_world(level, tiles, 5, 6, far), make_world(level, tiles, 5, 6, far)
+    assert np.array_equal(g.victims, b.victims) and not any(g.blocked[tuple(v)] for v in g.victims)
+    assert np.allclose(to_cells(g.drone_spawn), b.drone_start) and np.allclose(to_cells(g.car_spawn), b.car_start)
+    assert mw.world_sdf(g).count("disc_") >= 6 and mw.layout_dict(g)["level"] == level
