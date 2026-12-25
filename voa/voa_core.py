@@ -100,7 +100,7 @@ class VOA_Core:
             belief = np.full((cfg.grid_w, cfg.grid_h), cfg.n_victims / (cfg.grid_w * cfg.grid_h))
         return CarState(victims=world.victims.copy(), rescued=np.zeros(len(world.victims), dtype=bool),
                         true_pos=est - world.pose_error, pose_error=world.pose_error.copy(),
-                        belief=belief, t=view.t)
+                        belief=belief, t=view.t, heading=view.car_heading)
 
     @staticmethod
     def to_drone_state(world: World, view: DroneView, cfg: Config) -> DroneState:

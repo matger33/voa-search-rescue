@@ -2,7 +2,7 @@
 """The car: CarLite (belief, POMCP decisions, help, rescues; the same code as the benchmark) driven by Nav2.
 
   in   /odom, /car/<sensor>_detections, /fleet/robot_status, /fleet/rescue, /car/help
-  out  /car/ready, /car/broadcast {"est", "rescued_cells", "dist_since_loc", "belief", "pose_std"}, /car/belief (RViz)
+  out  /car/ready, /car/broadcast {"est", "rescued_cells", "dist_since_loc", "heading", "belief", "pose_std"}, /car/belief (RViz)
   action  /navigate_to_pose
 
 Drift is injected here: estimate = true position (/odom) + error; the error grows by sigma_odo * sqrt(cells driven)
@@ -16,7 +16,7 @@ from nav2_msgs.action import NavigateToPose
 from nav_msgs.msg import OccupancyGrid
 from rclpy.action import ActionClient
 
-from fleet_common import FleetNode, run
+from fleet_common import FleetNode, run, seen_offsets
 
 from voa.benchmark.episode import CarLite
 
@@ -29,6 +29,7 @@ class RosCarWorld:
     def __init__(self):
         self.t = 0
         self.car_true = None
+        self.car_heading = 0.0             # radians: where the camera looks
         self.car_error = np.zeros(2)
 
     @property
@@ -68,6 +69,7 @@ class CarExecutor(FleetNode):
     # ---------------- in ----------------
     def odom(self, pos, yaw):
         w = self.world
+        w.car_heading = yaw
         if w.car_true is not None and self.started:
             moved = float(np.hypot(*(pos - w.car_true)))
             if moved < 0.02:                                      # wait until it really moved: noise isn't driving
@@ -88,7 +90,8 @@ class CarExecutor(FleetNode):
         if self.world.car_true is None:
             return
         at = np.array(m["at"])
-        then = SimpleNamespace(car_true=at, car_error=self.world.car_error, car_est=at + self.world.car_error)
+        then = SimpleNamespace(car_true=at, car_error=self.world.car_error, car_est=at + self.world.car_error,
+                               seen={("car", name): seen_offsets(m)})
         self.car.sense(then, {name: [tuple(c) for c in m["cells"]]})
 
     def help(self, m):

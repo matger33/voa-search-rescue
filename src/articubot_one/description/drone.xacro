@@ -29,11 +29,7 @@
             </geometry>
             <material name="dark_grey"/>
         </visual>
-        <collision>
-            <geometry>
-                <box size="0.25 0.25 0.06"/>
-            </geometry>
-        </collision>
+        <!-- no collision: it goes down next to roofs, and the car and its lidar must not bump into it -->
         <inertial>
             <mass value="1.2"/>
             <inertia ixx="0.01" ixy="0.0" ixz="0.0" iyy="0.01" iyz="0.0" izz="0.02"/>
@@ -95,6 +91,14 @@
         <origin xyz="0 0 -0.045" rpy="0 1.5708 0"/>
     </joint>
 
+    <!-- looks forward: under a roof, when the drone goes down in front of it -->
+    <link name="drone/front_camera_link"/>
+    <joint name="drone/front_camera_joint" type="fixed">
+        <parent link="drone/base_link"/>
+        <child link="drone/front_camera_link"/>
+        <origin xyz="0.14 0 0" rpy="0 0 0"/>
+    </joint>
+
     <link name="drone/camera_depth_optical_frame"/>
     <joint name="drone/camera_optical_joint" type="fixed">
         <parent link="drone/camera_link"/>
@@ -132,6 +136,33 @@
                 </ros>
                 <camera_name>camera</camera_name>
                 <frame_name>drone/camera_depth_optical_frame</frame_name>
+            </plugin>
+        </sensor>
+    </gazebo>
+
+    <gazebo reference="drone/front_camera_link">
+        <sensor name="drone_front_camera" type="camera">
+            <always_on>true</always_on>
+			<visualize>false</visualize>
+            <update_rate>5</update_rate>
+            <camera name="drone_front">
+                <horizontal_fov>1.089</horizontal_fov>
+                <image>
+                    <width>400</width>
+                    <height>300</height>
+                    <format>R8G8B8</format>
+                </image>
+                <clip>
+                    <near>0.03</near>
+                    <far>10.0</far>
+                </clip>
+            </camera>
+            <plugin name="drone_front_camera_controller" filename="libgazebo_ros_camera.so">
+                <ros>
+                    <namespace>/drone</namespace>
+                </ros>
+                <camera_name>front_camera</camera_name>
+                <frame_name>drone/front_camera_link</frame_name>
             </plugin>
         </sensor>
     </gazebo>

@@ -28,7 +28,6 @@ OUT = pathlib.Path("/tmp/voa_fleet")
 PKG = ROOT / "src" / "articubot_one"
 SETUP = "source /opt/ros/humble/setup.bash; [ -f %s/install/setup.bash ] && source %s/install/setup.bash; " % (ROOT, ROOT)
 NAV2_WAIT_S, NAV2_TRIES = 20, 5         # it normally needs about 2 s
-DRONE_Z = 0.9                 # above the walls (0.6 m): it flies over obstacles, as in the planners' imagination
 procs = []
 
 
@@ -175,7 +174,7 @@ def main():
     import yaml
     from voa import make_world as mw
     from voa.benchmark.worlds import gazebo_world
-    from voa.config import Config
+    from voa.config import DRONE_HEIGHT, Config
     changes = {}
     for s in a.set:
         k, _, v = s.partition("=")
@@ -199,7 +198,7 @@ def main():
         env = {"GAZEBO_MODEL_DATABASE_URI": ""}
         plugins = "-s libgazebo_ros_init.so -s libgazebo_ros_factory.so"
         start("gzserver", f"gzserver {OUT}/sar.world {plugins}", env)
-        for name, xacro, (x, y), z in (("car", "robot.urdf.xacro", w.car_spawn, 0.05), ("drone", "drone.xacro", w.drone_spawn, DRONE_Z)):
+        for name, xacro, (x, y), z in (("car", "robot.urdf.xacro", w.car_spawn, 0.05), ("drone", "drone.xacro", w.drone_spawn, DRONE_HEIGHT)):
             f = OUT / f"{name}.urdf"
             f.write_text(urdf(xacro, a.cameras or (a.rviz and name == "drone")))
             ns = "" if name == "car" else "-r __ns:=/drone "

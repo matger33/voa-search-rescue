@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """What RViz shows of a live episode (run_fleet.py --rviz). It only listens: the robots never read its topics.
 
-  in   /fleet/robot_status, /car/broadcast, /drone/decision, /car/help
+  in   /fleet/robot_status, /car/broadcast, /drone/decision, /car/help, /drone/look, the drone's two cameras
   out  /viz/markers    MarkerArray on the SLAM map: victims, beliefs, POIs, paths, radio range, where the drone is going
        /viz/decision   Image: the drone's last decision, with the VOA of every kind of help
+       /viz/drone_camera  Image: what the drone looks at: the ground, or under a roof while it is down (INSPECT)
        TF map -> drone/odom (Gazebo's drone odometry is its true pose, so the two are the same)
 
 The markers show the TRUTH too (victims, the car's real position), which the robots don't know."""
@@ -19,6 +20,9 @@ from visualization_msgs.msg import Marker, MarkerArray
 
 from fleet_common import FleetNode, run
 
+from voa.roofs import roof_sites
+from voa.sensors import SensorSuite, sensor_config
+
 RED, GREEN, BLUE, SKY = (0.9, 0.1, 0.1), (0.1, 0.7, 0.2), (0.12, 0.4, 0.9), (0.3, 0.75, 1.0)
 ORANGE, PURPLE, BLACK = (1.0, 0.55, 0.0), (0.6, 0.2, 0.8), (0.1, 0.1, 0.1)
 HELP_NAMES = {"HELP_LOC": "Position fix", "SHARE_DATA": "Share victims", "HELP_BOTH": "Both"}
@@ -30,6 +34,8 @@ W, H = 760, 560                               # the decision panel (pixels)
 def action_text(kind, target, n_pois) -> str:
     if kind == "EXPLORE":
         return f"Searching region {target}"
+    if kind == "INSPECT":
+        return f"Looking under a roof (opening {target})"
     return "Going to help: " + HELP_NAMES.get(kind, kind).lower() + (f" ({n_pois})" if n_pois else "")
 
 
@@ -48,7 +54,7 @@ def draw_panel(status, decision, history, cfg, car_error, n_helps, policy_text) 
     elif decision is None:
         d.text((14, 54), "Waiting for the first decision", font=bold[26], fill="#555555")
     else:
-        helping = decision["kind"] != "EXPLORE"
+        helping = decision["kind"] in HELP_NAMES
         d.text((14, 54), action_text(decision["kind"], decision["target"], len(decision["pois"]) if decision["kind"] != "HELP_LOC" else 0),
                font=bold[26], fill="#7a2bbf" if helping else "#c26a00")
         d.text((14, 90), f"decided at tick {decision['tick']} in {decision['seconds']:.1f} s"
@@ -104,6 +110,17 @@ class Viz(FleetNode):
         self.state = self.car = self.decision = None
         self.history, self.trails = [], {"car": [], "drone": []}
         self.help_at, self.n_helps = None, 0
+        self.look = {"low": False, "site": None}
+        self.sites = roof_sites(self.cfg, self.covered, self.obstacles)
+        self.suites = {}                          # each robot's camera: what it sees now
+        for robot, cfgs in (("car", self.cfg.car_sensors), ("drone", self.cfg.drone_sensors)):
+            if any(c.name == "camera" for c in cfgs):
+                self.suites[robot] = SensorSuite([sensor_config(cfgs, "camera")], self.cfg.grid_w, self.cfg.grid_h)
+                self.suites[robot].set_walls(None if self.obstacles is None or self.obstacles.open else self.obstacles.blocked)
+        self.view = self.create_publisher(Image, "/viz/drone_camera", 1)
+        self.create_subscription(Image, "/drone/camera/image_raw", lambda m: None if self.look["low"] else self.view.publish(m), 1)
+        self.create_subscription(Image, "/drone/front_camera/image_raw", lambda m: self.view.publish(m) if self.look["low"] else None, 1)
+        self.listen("/drone/look", lambda m: setattr(self, "look", m))
         self.markers = self.create_publisher(MarkerArray, "/viz/markers", 1)
         self.panel = self.create_publisher(Image, "/viz/decision", 1)
         self.listen("/fleet/robot_status", self.status)
@@ -162,6 +179,20 @@ class Viz(FleetNode):
         return self.marker(name, Marker.LINE_STRIP, color, alpha, (width, 1, 1),
                            [self.point(center[0] + radius * np.cos(t), center[1] + radius * np.sin(t), 0.06) for t in a])
 
+    def seen_now(self, robot):
+        """The cells the robot's camera sees now."""
+        if robot not in self.suites or (robot == "drone" and self.look["low"]):
+            k = self.look["site"]
+            return [] if robot == "car" or k is None else list(zip(self.sites.sites[k].xs, self.sites.sites[k].ys))
+        suite = self.suites[robot]
+        cell = tuple(int(np.clip(np.floor(v), 0, n - 1)) for v, n in zip(self.state[robot], (self.cfg.grid_w, self.cfg.grid_h)))
+        seen = suite.seen_from(cell, self.state["car_yaw"] if robot == "car" else 0.0)
+        xs, ys, idx = suite._cells_around(cell)
+        ok = suite.in_range[0, idx] if seen is None else (seen[0] & suite.in_range[0])[idx]
+        if robot == "drone" and self.covered is not None:
+            ok = ok & ~self.covered[xs, ys]
+        return list(zip(xs[ok], ys[ok]))
+
     def draw_markers(self):
         if self.state is None:
             return
@@ -170,6 +201,7 @@ class Viz(FleetNode):
         for name, cells, color in (("victims", [v for v in self.victims if v not in saved], RED), ("rescued", saved, GREEN)):
             out.append(self.marker(name, Marker.SPHERE_LIST, color, 1.0, (0.28, 0.28, 0.05), [self.point(i + 0.5, j + 0.5, 0.05) for i, j in cells]))
         for robot, color in (("car", BLUE), ("drone", ORANGE)):
+            out.append(self.cells(f"{robot} sees", self.seen_now(robot), color, 0.3, 0.02, 1.0))
             trail = self.trails[robot]
             out.append(self.marker(f"{robot} path", Marker.LINE_STRIP, color, 0.8, (0.04, 1, 1), [self.point(*p, 0.04) for p in trail] if len(trail) > 1 else ()))
             out.append(self.marker(f"{robot} name", Marker.TEXT_VIEW_FACING, color, 1.0, (1, 1, 0.3), at=self.point(s[robot][0], s[robot][1] + 0.9, 1.1), text=robot))
@@ -186,7 +218,7 @@ class Viz(FleetNode):
         d = self.decision
         if d is not None:
             out.append(self.cells("drone finds", d["pois"], ORANGE))
-            helping = d["kind"] != "EXPLORE"
+            helping = d["kind"] in HELP_NAMES
             path = [s["drone"]] + ([self.car["est"]] if helping and self.car is not None else d["waypoints"])
             out.append(self.marker("drone plan", Marker.LINE_STRIP, PURPLE if helping else BLACK, 0.9, (0.05, 1, 1),
                                    [self.point(*p, 0.9) for p in path] if len(path) > 1 and not s["finished"] else ()))

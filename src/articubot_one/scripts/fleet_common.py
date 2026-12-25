@@ -61,6 +61,11 @@ class FleetNode(Node):
         self.create_subscription(Odometry, topic, cb, 10)
 
 
+def seen_offsets(m):
+    """The "seen" field of a detection message as a bool array (None = everything in range)."""
+    return None if m.get("seen") is None else np.frombuffer(m["seen"].encode(), dtype=np.uint8) == ord("1")
+
+
 def run(node_class):
     rclpy.init()
     node = node_class()

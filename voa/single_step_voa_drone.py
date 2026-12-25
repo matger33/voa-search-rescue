@@ -57,7 +57,8 @@ class VoaValue:
 def car_view_of(state: CarState) -> CarView:
     """What the imagined car knows: its ESTIMATED position, its belief, how many victims are left.
     Never the true victims (the imagined car must not cheat)."""
-    return CarView(t=state.t, pos=state.est_pos, belief=state.belief, n_remaining=int((~state.rescued).sum()))
+    return CarView(t=state.t, pos=state.est_pos, belief=state.belief, n_remaining=int((~state.rescued).sum()),
+                   heading=state.heading)
 
 
 class GreedyCarPolicy:
@@ -230,7 +231,7 @@ class FirstActionEvaluator(VoaEvaluator):
             s.pending_help = (help_tick, option.loc, option.pois)
         car_view = CarView(t=view.t, pos=np.asarray(view.car_pos, dtype=float), belief=states[0].belief,
                            n_remaining=cfg.n_victims - len(view.rescued_cells), blocked=view.blocked,
-                           obstacle_map=view.obstacle_map)
+                           obstacle_map=view.obstacle_map, heading=view.car_heading)
         self.car_planner.rng = np.random.default_rng(seed)
         random.seed(seed)
         self.car_planner.decide(car_view, num_sims=cfg.voa_first_action_num_sims, particles=states,

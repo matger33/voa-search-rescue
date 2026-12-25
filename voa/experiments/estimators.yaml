@@ -16,7 +16,8 @@ budget: fast
 
 baseline: rule_d0.5
 
-config: {}
+# the sensors of 2026-12-22, when its saved results were made
+config: {realistic_cameras: false, drone_can_look_under_roofs: false}
 
 models:
   rule_d0.5:         {policy: threshold, help_d0: 0.5, help_n0: 2}

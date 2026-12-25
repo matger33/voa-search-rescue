@@ -25,9 +25,10 @@ import numpy as np
 from ..belief import P_MIN, GridBelief, combine
 from ..car_planner import EXPLORE as CAR_EXPLORE, CarPlanner, CarView, own_pose_std
 from ..config import Config
-from ..drone_task_planner import EXPLORE, HELP_BOTH, HELP_LOC, SHARE_DATA, DroneView
+from ..drone_task_planner import HELP_BOTH, HELP_LOC, INSPECT, SHARE_DATA, DroneView
 from ..help_effect import help_changes_plan
 from ..homing import homing_offset
+from ..roofs import LOOK, roof_sites
 from ..sensors import SensorSuite
 from .policies import make_drone_planner
 from .truth_sim import TruthParams, TruthWorld
@@ -66,6 +67,7 @@ class CarLite:
     def broadcast(self, world: TruthWorld) -> dict:
         return {"est": world.car_est.copy(), "rescued_cells": list(self.rescued_cells),
                 "dist_since_loc": self.dist_since_loc, "belief": self.belief.p.copy(),
+                "heading": getattr(world, "car_heading", 0.0),
                 "pose_std": own_pose_std(self.cfg, self.dist_since_loc) if self.cfg.car_models_own_drift else None}
 
     def maybe_decide(self, world: TruthWorld):
@@ -81,7 +83,7 @@ class CarLite:
         view = CarView(t=world.t, pos=world.car_est.copy(), belief=self.belief.p.copy(),
                        n_remaining=self.cfg.n_victims - len(self.rescued_cells),
                        blocked=None if self.obstacles is None else self.obstacles.blocked,
-                       obstacle_map=self.obstacles)
+                       obstacle_map=self.obstacles, heading=getattr(world, "car_heading", 0.0))
         action = self.planner.decide(view, pose_error_std=own_pose_std(self.cfg, self.dist_since_loc))
         self.action = action
         self.waypoints = list(self.planner.macro_waypoints(action, view.pos))
@@ -117,7 +119,8 @@ class CarLite:
         theta = self.cfg.candidate_theta
         for name, hits in detections.items():
             suite = self.suites[name]
-            reading = suite.reading_from_cells(ec, [(ec[0] + di, ec[1] + dj) for di, dj in hits])
+            reading = suite.reading_from_cells(ec, [(ec[0] + di, ec[1] + dj) for di, dj in hits],
+                                               getattr(world, "seen", {}).get(("car", name)))
             lv, le = suite.likelihoods(reading)
             before = self.belief.p[reading.xs, reading.ys].copy()
             self.belief.update(reading.xs, reading.ys, lv, le)
@@ -167,6 +170,8 @@ class DroneLite:
         self.cfg = cfg
         self.obstacles = obstacles            # for the car's sake (VOA's imagined car); the drone flies over
         self.covered = covered                # (W, H) bool: cells under a roof, which the drone can't see into
+        self.sites = roof_sites(cfg, covered, obstacles)      # the roofs it can look under
+        self.low = 0                          # INSPECT: ticks since it started going down (0 = it is up)
         self.planner = planner
         self.share_car_belief = share_car_belief
         self.suites = {c.name: SensorSuite([c], cfg.grid_w, cfg.grid_h) for c in cfg.drone_sensors}
@@ -187,12 +192,16 @@ class DroneLite:
                          rescued_cells=list(bc["rescued_cells"]), sent_pois=sorted(self.sent_pois),
                          sent_poi_p=dict(self.sent_poi_p),
                          car_pos=bc["est"].copy(), car_dist_since_loc=bc["dist_since_loc"],
-                         car_pose_std=bc.get("pose_std"),
+                         car_pose_std=bc.get("pose_std"), car_heading=bc.get("heading", 0.0),
                          car_belief=bc["belief"] if self.share_car_belief else None,
                          blocked=None if self.obstacles is None else self.obstacles.blocked,
                          obstacle_map=self.obstacles, covered=self.covered)
 
     def maybe_decide(self, world: TruthWorld, bc: dict):
+        if self.low:                                              # once it goes down it finishes the look
+            if self.low < self.sites.ticks:
+                return
+            self.low, self.needs_decision = 0, True               # up again
         helping = self.action is not None and self.action.is_help
         if not helping and world.t - self.last_decision_t >= self.cfg.drone_macro_ticks:
             self.needs_decision = True                            # re-decide every M ticks
@@ -215,6 +224,11 @@ class DroneLite:
             _, arrived = world.move_drone(bc["est"], step)
             self.parked_ticks = self.parked_ticks + 1 if arrived else 0
             return
+        if self.action is not None and self.action.kind == INSPECT:
+            if not self.low and self.waypoints and world.move_drone(self.waypoints[0], step)[0] > 1e-6:
+                return                                            # still flying there
+            self.low += 1
+            return
         while step > 1e-9:
             if not self.waypoints:
                 self.needs_decision = True                        # sweep done
@@ -224,19 +238,33 @@ class DroneLite:
             if arrived:
                 self.waypoints.pop(0)
 
+    def report_height(self, world: TruthWorld):
+        """Tell the world whether the drone went down (INSPECT) and which roof it looks under now."""
+        world.drone_low = self.low > 0
+        world.drone_look = self.action.target if 1 < self.low < 2 + self.cfg.drone_look_ticks else None
+
     def sense(self, world: TruthWorld, detections: dict, rescued_cells):
         cell = raw_cell(world.drone_pos)
         theta = self.cfg.poi_theta
         for name, hits in detections.items():
-            suite = self.suites[name]
-            reading = suite.reading_from_cells(cell, [(cell[0] + di, cell[1] + dj) for di, dj in hits])
-            lv, le = suite.likelihoods(reading)
-            if self.covered is not None:                          # it sees nothing under a roof: no evidence
-                hidden = self.covered[reading.xs, reading.ys]
-                lv, le = np.where(hidden, 1.0, lv), np.where(hidden, 1.0, le)
-            before = self.belief.p[reading.xs, reading.ys].copy()
-            self.belief.update(reading.xs, reading.ys, lv, le)
-            if np.any((before <= theta) & (self.belief.p[reading.xs, reading.ys] > theta)):
+            if name == LOOK:                                      # looking under a roof
+                site = world.drone_look
+                s = self.sites.sites[site]
+                seen = {(cell[0] + di, cell[1] + dj) for di, dj in hits}
+                xs, ys = s.xs, s.ys
+                lv, le = self.sites.likelihoods(site, np.array([c in seen for c in zip(xs.tolist(), ys.tolist())]))
+            else:
+                suite = self.suites[name]
+                reading = suite.reading_from_cells(cell, [(cell[0] + di, cell[1] + dj) for di, dj in hits],
+                                                   getattr(world, "seen", {}).get(("drone", name)))
+                xs, ys = reading.xs, reading.ys
+                lv, le = suite.likelihoods(reading)
+                if self.covered is not None:                      # it sees nothing under a roof: no evidence
+                    hidden = self.covered[xs, ys]
+                    lv, le = np.where(hidden, 1.0, lv), np.where(hidden, 1.0, le)
+            before = self.belief.p[xs, ys].copy()
+            self.belief.update(xs, ys, lv, le)
+            if np.any((before <= theta) & (self.belief.p[xs, ys] > theta)):
                 if self.action is None or not self.action.is_help:
                     self.needs_decision = True                    # new POI (a help in progress isn't interrupted)
         for i, j in rescued_cells:                                # nobody is waiting there any more
@@ -291,6 +319,7 @@ def run_episode(cfg: Config, spec: WorldSpec, policy: str, truth: Optional[Truth
         drone.maybe_decide(world, bc)
         car.move(world)
         drone.move(world, bc)
+        drone.report_height(world)
         world.tick()
         cell = world.check_rescue()
         if cell is not None:

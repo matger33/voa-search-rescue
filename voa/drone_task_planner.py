@@ -4,7 +4,7 @@ The POMCP does NOT model the car: the question is how much VOA improves a planne
 
 One decision:
   1. The help rule may answer first (meet the car). VOA replaces the rule (single_step_voa_drone.py).
-  2. Otherwise POMCP picks a region to EXPLORE.
+  2. Otherwise POMCP picks a region to EXPLORE, or a roof to look under (INSPECT, voa/roofs.py).
      Root particles = imagined worlds with exactly N - rescued victims, cells chosen ∝ drone belief.
      POMCP imagines futures with the blackbox model (simulate_macro) and a greedy rollout policy.
 
@@ -25,11 +25,12 @@ from .belief import P_MIN, bayes_update
 from .car_planner import GridRegions
 from .config import Config
 from .drone_planner import DronePlanner
+from .roofs import roof_sites
 from .samplers import sample_victims
 from .sensors import SensorSuite
 
 Cell = Tuple[int, int]
-EXPLORE, SHARE_DATA, HELP_LOC, HELP_BOTH = "EXPLORE", "SHARE_DATA", "HELP_LOC", "HELP_BOTH"
+EXPLORE, INSPECT, SHARE_DATA, HELP_LOC, HELP_BOTH = "EXPLORE", "INSPECT", "SHARE_DATA", "HELP_LOC", "HELP_BOTH"
 HELP_KINDS = (SHARE_DATA, HELP_LOC, HELP_BOTH)
 
 
@@ -37,7 +38,7 @@ HELP_KINDS = (SHARE_DATA, HELP_LOC, HELP_BOTH)
 # POMDP pieces
 # ----------------------------------------------------------------------
 class DroneAction(pomdp_py.Action):
-    """EXPLORE(region), or a help: fly to the car's broadcast position and send
+    """EXPLORE(region), INSPECT(roof site), or a help: fly to the car's broadcast position and send
     SHARE_DATA = POIs, HELP_LOC = its true position, HELP_BOTH = both."""
 
     def __init__(self, kind: str, target=None, pois: Sequence[Cell] = ()):
@@ -57,7 +58,7 @@ class DroneAction(pomdp_py.Action):
             (self.kind, self.target, self.pois) == (other.kind, other.target, other.pois))
 
     def __repr__(self):
-        return f"{self.kind}({self.target})" if self.kind == EXPLORE else f"{self.kind}({len(self.pois)} POIs)"
+        return f"{self.kind}({self.target})" if not self.is_help else f"{self.kind}({len(self.pois)} POIs)"
 
 
 class DroneObservation(pomdp_py.Observation):
@@ -108,6 +109,7 @@ class DroneView:
     car_dist_since_loc: float = 0.0               # cells the car drove since its last LOC
     car_pose_std: Optional[float] = None          # the car's OWN reported pose uncertainty (per-axis std, cells), if it
                                                   # broadcasts one (Config.car_models_own_drift); None = the drone computes it
+    car_heading: float = 0.0                      # radians, from its broadcast
     blocked: Optional[np.ndarray] = None          # (grid_w, grid_h) bool: obstacle cells (prior 0)
     # (grid_w, grid_h) the car's belief, for VOA; None = unknown. To be filled by ONE entry point in the
     # drone executor (from the car's broadcast), so Ext 1 (estimating it instead) only changes that function.
@@ -163,6 +165,10 @@ class DroneTaskPlanner(DronePlanner):
         self.leaf = leaf or NoHeuristic()
         self.blocked: Optional[np.ndarray] = None
         self.covered: Optional[np.ndarray] = None
+        self.sites = None                                 # the roofs it can look under (RoofSites)
+        self._sites_of = None
+        low = [c for c in self.sensors.cfgs if c.name != "camera"]     # what works while it is low
+        self.low_sensors = SensorSuite(low, cfg.grid_w, cfg.grid_h) if low else None
         self.last_info = {}
         # Region centers and which region each cell is in, for the greedy rollout
         b = np.array(self.regions.bounds)
@@ -176,6 +182,9 @@ class DroneTaskPlanner(DronePlanner):
     def decide(self, view: DroneView) -> DroneAction:
         """The help rule first, then one POMCP decision. last_info["action_value"] = the search value (POIs)."""
         self.blocked, self.covered = view.blocked, view.covered
+        self.sensors.set_walls(view.blocked)
+        if view.covered is not self._sites_of:
+            self.sites, self._sites_of = roof_sites(self.cfg, view.covered, view.obstacle_map), view.covered
         help_action = self.help_rule.decide(self, view)
         if help_action is not None:
             self.last_info = {"help": True, "drift_estimate": self.drift_estimate(view)}
@@ -206,12 +215,17 @@ class DroneTaskPlanner(DronePlanner):
         return action
 
     def root_actions(self, s: DroneState) -> List[DroneAction]:
-        """The regions the tree chooses from: the drone_k_regions best by the greedy score (0 = all of them)."""
+        """What the tree chooses from: the drone_k_regions regions best by the greedy score (0 = all of them) and the
+        drone_k_inspect best roof sites."""
         n, k = len(self.regions), self.cfg.drone_k_regions
+        looks = []
+        if self.sites is not None:
+            order = np.argsort(-self.sites.scores(self._unfound(s), s.pos), kind="stable")
+            looks = [DroneAction(INSPECT, int(v)) for v in order[:self.cfg.drone_k_inspect]]
         if k <= 0 or n <= k:
-            return [DroneAction(EXPLORE, r) for r in range(n)]
+            return [DroneAction(EXPLORE, r) for r in range(n)] + looks
         best = np.argsort(-self.region_scores(s), kind="stable")[:k]
-        return [DroneAction(EXPLORE, int(r)) for r in best]
+        return [DroneAction(EXPLORE, int(r)) for r in best] + looks
 
     def sample_state(self, view: DroneView, n_remaining: int) -> DroneState:
         """One imagined world: exactly n_remaining victims, cells drawn ∝ belief (rescued cells excluded)."""
@@ -237,6 +251,8 @@ class DroneTaskPlanner(DronePlanner):
         """Where an action flies, in cell coordinates. EXPLORE starts at the nearest lane waypoint."""
         if action.is_help:
             return [] if car_pos is None else [(float(car_pos[0]), float(car_pos[1]))]
+        if action.kind == INSPECT:
+            return [self.sites.center(action.target)]
         wps = self.regions.waypoints(action.target)
         d = [(x - pos[0]) ** 2 + (y - pos[1]) ** 2 for x, y in wps]
         return wps[d.index(min(d)):]
@@ -259,8 +275,14 @@ class DroneTaskPlanner(DronePlanner):
         victim_grid[s.victims[:, 0], s.victims[:, 1]] = True
         wps = self.macro_waypoints(action, (x, y))
         wi, ticks, n_new, reward, discount = 0, 0, 0, 0.0, 1.0
+        site = action.target if action.kind == INSPECT else None
+        low = 0                                                # INSPECT: ticks since it started going down
+        if site is not None and np.hypot(wps[0][0] - x, wps[0][1] - y) < 1e-6:
+            wi = 1                                             # already there
         while True:
             step = cfg.drone_speed
+            if site is not None and wi >= len(wps):
+                low += 1
             while step > 1e-9 and wi < len(wps):
                 dx, dy = wps[wi][0] - x, wps[wi][1] - y
                 n = (dx * dx + dy * dy) ** 0.5
@@ -273,20 +295,34 @@ class DroneTaskPlanner(DronePlanner):
             ticks += 1
 
             # Sense and update the imagined belief
-            r = self.sensors.sense(self._cell_of((x, y)), victim_grid, self.rng)
-            lv, le = self.sensors.likelihoods(r)
-            if self.covered is not None:                       # nothing is seen under a roof
-                hidden = self.covered[r.xs, r.ys]
-                lv, le = np.where(hidden, 1.0, lv), np.where(hidden, 1.0, le)
-            bayes_update(belief, r.xs, r.ys, lv, le)
-            new = (belief[r.xs, r.ys] > cfg.poi_theta) & ~found[r.xs, r.ys]
-            if new.any():
-                nx, ny = r.xs[new], r.ys[new]
-                found[nx, ny] = True
-                n_new += len(nx)
-                reward += discount * (len(nx) - cfg.false_poi_penalty * float((~victim_grid[nx, ny]).sum()))
+            readings = []                                      # (xs, ys, P(reading | victim), P(reading | empty))
+            suite = self.low_sensors if low else self.sensors
+            if suite is not None:
+                r = suite.sense(self._cell_of((x, y)), victim_grid, self.rng)
+                lv, le = suite.likelihoods(r)
+                if self.covered is not None:                   # nothing is seen under a roof
+                    hidden = self.covered[r.xs, r.ys]
+                    lv, le = np.where(hidden, 1.0, lv), np.where(hidden, 1.0, le)
+                readings.append((r.xs, r.ys, lv, le))
+            if 1 < low < self.sites_ticks:                     # looking in
+                s_ = self.sites.sites[site]
+                readings.append((s_.xs, s_.ys, *self.sites.likelihoods(site, self.sites.sense(site, victim_grid, self.rng))))
+            for xs, ys, lv, le in readings:
+                bayes_update(belief, xs, ys, lv, le)
+                new = (belief[xs, ys] > cfg.poi_theta) & ~found[xs, ys]
+                if new.any():
+                    nx, ny = xs[new], ys[new]
+                    found[nx, ny] = True
+                    n_new += len(nx)
+                    reward += discount * (len(nx) - cfg.false_poi_penalty * float((~victim_grid[nx, ny]).sum()))
             discount *= cfg.drone_discount
-            if wi >= len(wps) or ticks >= cfg.drone_macro_ticks or s.t + ticks >= cfg.t_max:
+            if s.t + ticks >= cfg.t_max:
+                break
+            if low:                                            # once it goes down it finishes the look
+                if low >= self.sites_ticks:
+                    break
+                continue
+            if (wi >= len(wps) and site is None) or ticks >= cfg.drone_macro_ticks:
                 break
         nxt = DroneState(s.victims, np.array([x, y]), belief, found, s.t + ticks)
         if cfg.drone_horizon_ticks > 0 and s.t < self._t_cut <= nxt.t < cfg.t_max:
@@ -295,18 +331,33 @@ class DroneTaskPlanner(DronePlanner):
 
     def region_scores(self, s: DroneState) -> np.ndarray:
         """Per region: unfound belief mass / (1 + distance)."""
-        b = np.where(s.found, 0.0, s.belief)
-        for hidden in (self.blocked, self.covered):          # no victims there / the drone can't find them there
-            if hidden is not None:
-                b[hidden] = 0.0
+        b = self._unfound(s)
+        if self.covered is not None:                         # it can't find them there from above
+            b[self.covered] = 0.0
         mass = np.bincount(self._flat_region, weights=b.ravel(), minlength=len(self.regions))
         return mass / (1.0 + np.hypot(self._rx - s.pos[0], self._ry - s.pos[1]))
 
     def greedy_action(self, s: DroneState) -> DroneAction:
-        """Rollout policy: EXPLORE the region with the most unfound belief mass / (1 + distance)."""
-        return DroneAction(EXPLORE, int(np.argmax(self.region_scores(s))))
+        """Rollout policy: EXPLORE the region (or INSPECT the roof) with the most unfound belief mass / (1 + distance)."""
+        regions = self.region_scores(s)
+        if self.sites is not None:
+            looks = self.sites.scores(self._unfound(s), s.pos)
+            if looks.max() > regions.max():
+                return DroneAction(INSPECT, int(np.argmax(looks)))
+        return DroneAction(EXPLORE, int(np.argmax(regions)))
 
     # ---------------- helpers ----------------
+    def _unfound(self, s: DroneState) -> np.ndarray:
+        """Belief mass that isn't a POI yet, 0 where no victim can be."""
+        b = np.where(s.found, 0.0, s.belief)
+        if self.blocked is not None:
+            b[self.blocked] = 0.0
+        return b
+
+    @property
+    def sites_ticks(self) -> int:
+        return self.sites.ticks if self.sites is not None else 0
+
     def _root_belief(self, view: DroneView) -> np.ndarray:
         b = self._masked(view.belief).copy()
         for i, j in view.rescued_cells:

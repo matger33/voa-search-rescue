@@ -77,7 +77,7 @@ class CarState(pomdp_py.State):
     """One imagined world."""
 
     def __init__(self, victims: np.ndarray, rescued: np.ndarray, true_pos: np.ndarray, pose_error: np.ndarray,
-                 belief: np.ndarray, t: int, pending_help=None):
+                 belief: np.ndarray, t: int, pending_help=None, heading: float = 0.0):
         self.victims = victims        # (n, 2) int cells of the imagined (still unrescued at the root) victims
         self.rescued = rescued        # (n,) bool
         self.true_pos = true_pos      # (2,) continuous cell coordinates
@@ -87,6 +87,7 @@ class CarState(pomdp_py.State):
         self.t = t
         # (tick, loc, pois): a help on its way, delivered at that tick (First-Action VOA). None = nothing coming.
         self.pending_help = pending_help
+        self.heading = heading        # radians: where the camera looks = the direction it last drove
 
     @property
     def est_pos(self) -> np.ndarray:
@@ -109,6 +110,7 @@ class CarView:
     n_remaining: int                      # N - rescued so far
     blocked: Optional[np.ndarray] = None  # (grid_w, grid_h) bool: obstacle cells (prior 0, no victims)
     obstacle_map: Optional[ObstacleMap] = None   # how to drive around obstacles; None = straight lines
+    heading: float = 0.0                  # radians
 
 
 # ----------------------------------------------------------------------
@@ -176,6 +178,12 @@ class DriftForVOA(NoDrift):
         return true_pos, pose_error, moved, arrived
 
 
+def heading_after(before, after, heading: float) -> float:
+    """The direction of a tick's drive (radians); the old heading if it (almost) didn't move."""
+    dx, dy = after[0] - before[0], after[1] - before[1]
+    return heading if dx * dx + dy * dy < 0.01 else math.atan2(dy, dx)
+
+
 def own_pose_std(cfg: Config, dist_since_loc: float) -> float:
     """The car's own estimate of its pose error (per-axis std, cells): sigma * sqrt(cells driven since the last LOC).
     0 unless cfg.car_models_own_drift (then the car trusts its estimate, as before). Same rule in the benchmark car
@@ -219,6 +227,7 @@ class CarPlanner:
         Its blocked cells also can't hold victims."""
         self.obstacles = obstacles
         self.blocked = None if obstacles is None or obstacles.open else obstacles.blocked
+        self.sensors.set_walls(self.blocked)
 
     # ---------------- the decision ----------------
     def decide(self, view: CarView, planning_time_s: Optional[float] = None, pose_error_std: float = 0.0,
@@ -284,7 +293,8 @@ class CarPlanner:
         victims = sample_victims(self._masked(view.belief), view.n_remaining, self.rng)
         err = np.zeros(2) if pose_error is None else np.asarray(pose_error, dtype=float).copy()
         est = np.asarray(view.pos, dtype=float)
-        return CarState(victims, np.zeros(len(victims), dtype=bool), est - err, err, view.belief.copy(), view.t)
+        return CarState(victims, np.zeros(len(victims), dtype=bool), est - err, err, view.belief.copy(), view.t,
+                        heading=view.heading)
 
     def apply_help(self, s: CarState, loc: bool = False, pois=()) -> CarState:
         """Help arriving in an imagined world. Why: VOA plays 'help arrives at the meeting' into the future.
@@ -300,7 +310,7 @@ class CarPlanner:
             if self.cfg.in_grid(int(i), int(j)):
                 belief[int(i), int(j)] = combine(belief[int(i), int(j)], float(p), prior)
         err = np.zeros(2) if loc else s.pose_error.copy()
-        return CarState(s.victims, s.rescued.copy(), s.true_pos.copy(), err, belief, s.t)
+        return CarState(s.victims, s.rescued.copy(), s.true_pos.copy(), err, belief, s.t, heading=s.heading)
 
     def deliver_pending(self, s: CarState) -> CarState:
         """Apply the state's pending help if its tick has come (First-Action VOA: the help arrives at the MEETING,
@@ -350,13 +360,13 @@ class CarPlanner:
         victim_grid[alive[:, 0], alive[:, 1]] = True
 
         wps = self.macro_waypoints(action, true_pos + err)     # the car plans from its estimate
-        wi, reward, ticks = 0, 0.0, 0
+        wi, reward, ticks, heading = 0, 0.0, 0, s.heading
         got_rescue = got_candidate = False
         home = None                                            # car_homing: a camera sighting to drive to (est frame)
 
         while True:
             # Move 1 cell along the waypoints. The motion model moves the TRUE position (and may grow the error)
-            step = 1.0
+            step, before_move = 1.0, true_pos
             while step > 1e-9 and home is not None:            # homing comes first; the plan waits
                 true_pos, err, moved, arrived = self.motion.move(true_pos, err, home, step, self.rng, self.obstacles)
                 step -= moved
@@ -368,13 +378,14 @@ class CarPlanner:
                 step -= moved
                 if arrived:
                     wi += 1
+            heading = heading_after(before_move, true_pos, heading)
             t += 1
             ticks += 1
             reward -= float((~rescued).sum())             # every waiting victim waits this tick
 
             # Sense at the TRUE cell; record it around the ESTIMATED cell (a pose error shifts the car's map)
             cell = self._cell_of(true_pos)
-            reading = self.sensors.sense(cell, victim_grid, self.rng)
+            reading = self.sensors.sense(cell, victim_grid, self.rng, heading)
             lv, le = self.sensors.likelihoods(reading)
             si, sj = np.subtract(self._raw_cell(true_pos + err), self._raw_cell(true_pos))
             xs, ys = reading.xs + si, reading.ys + sj
@@ -408,7 +419,7 @@ class CarPlanner:
                     or rescued.all() or (max_ticks is not None and ticks >= max_ticks)):
                 break
 
-        nxt = self.deliver_pending(CarState(victims, rescued, true_pos, err, belief, t, s.pending_help))
+        nxt = self.deliver_pending(CarState(victims, rescued, true_pos, err, belief, t, s.pending_help, heading))
         return nxt, CarObservation(got_rescue, got_candidate), reward, ticks
 
     def greedy_action(self, s: CarState) -> CarAction:

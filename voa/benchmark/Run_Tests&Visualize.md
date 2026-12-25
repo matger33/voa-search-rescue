@@ -70,7 +70,8 @@ The RViz window shows:
 - **The truth, for you only:** red discs are victims, green ones are rescued. The light blue ring is where the car *thinks* it is.
 - **The orange circle** is the radio range. A purple ring marks a help that reached the car.
 - **VOA decision:** the last decision and why. The drone helps only if VOA minus 2 standard errors (thick tick) is above L_H (red line).
-- **Drone camera:** looks straight down. It is only for watching: detections are simulated by the sensor model.
+- **What each camera sees now:** the light blue cells (car, forward) and light orange cells (drone, all around it). Walls cut them off.
+- **Drone camera:** the ground below, or the view under a roof while the drone is down. It is only for watching: detections are simulated by the sensor model.
 
 J will differ from the benchmark's J for the same world: the driving, the timing and the random detections aren't the same.
 From the terminal: `python3 run_fleet.py --seed 3 --help-policy voa --rviz` (benchmark settings can be passed with `--set FIELD=VALUE`).

@@ -51,7 +51,8 @@ The imagination may be simpler than reality, e.g. no drift for the car or straig
 
 - Interface: `sense()` (what is seen) and `likelihood()` (how much to trust it, for the Bayes update).
 - Model: P(detect | victim) = p_max · exp(−d² / 2s²) within range R; P(detect | empty) = ε.
-- **Both robots carry a signal sensor** (the signal received from the discs) **and a camera**.
+- **Both robots carry a signal sensor** (the signal received from the discs; it passes through walls) **and a camera** (since 2026-12-25 with a field of view, and walls block it).
+- What a camera can't see (outside its view, behind a wall) gives no evidence. The robot knows what it saw, as from a depth image.
 - Beliefs: per-cell grid with Bayes updates (histogram filter), cells assumed independent.
 - Planners always keep the probabilistic model for imagined futures, even when real detection replaces the referee's sensing part.
 
@@ -125,9 +126,12 @@ Grid units: 1 cell = 0.5 m.
 | Sensor | R (cells) | p_max | s (cells) | ε |
 |---|---|---|---|---|
 | Drone signal | 6 | 0.5 | 3 | 0.03 |
-| Drone camera | 3 | 0.8 | 1.5 | 0.01 |
+| Drone camera | 6, all around, looks down from 2 m | 0.8 | 3 | 0.01 |
+| Drone look, under a roof (INSPECT) | 8, along the corridor | 0.8 | 4 | 0.01 |
 | Car signal | 4 | 0.5 | 2 | 0.03 |
-| Car camera | 1 | 0.95 | 1 | 0.001 |
+| Car camera | 8, 62° forward | 0.95 | 5 | 0.001 |
+
+`realistic_cameras: false` gives the first version back: drone camera 3 / 0.8 / 1.5, car camera 1 / 0.95 / 1, all around and through walls. The new ranges are reasonable guesses, not measurements of a certain camera.
 
 ---
 
@@ -197,3 +201,22 @@ Status as of 2026-11-19: implemented and running in Gazebo: the car searches for
 | VOA (settings of then) | 542.5, 4.33 | 529.6, 4.50 | **-74.8 ± 18.2** | **-19.5 ± 23.9** |
 
 The order of all six models is the same. VOA's advantage over the best rule is **not** reproduced as significant: it has the right sign but is within one standard error of 0.
+
+
+## 10. Looking under roofs and realistic cameras (2026-12-25)
+
+**INSPECT** (`voa/roofs.py`). From above the drone sees nothing under a roof. Now its search tree can also choose a roof opening: fly there, 1 tick down, 3 ticks looking along the corridor, 1 tick up. Nothing forces it: it is worth it when the victims it may find there are worth the time. VOA includes it by itself, because L_H is the value of this search. It doesn't fly in, and once it goes down it finishes the look.
+**Cameras** (`Config.realistic_cameras`, section 4). The car's camera sees 4 m, 62° around the direction it last drove, and walls block it. The drone's sees 3 m around from 2 m high, except right behind walls. The same rule is used by the truth, both planners and VOA's imagined car.
+
+40 worlds each, level 3, 1x1, `fast` budget, ± = standard error:
+
+| | Rule 0.5: J, rescued | VOA: J, rescued | VOA - rule |
+|---|---|---|---|
+| Before (worlds 0-39) | 691.5, 3.15 | 651.8, 3.52 | -39.8 ± 20.2 |
+| + INSPECT (0-39) | 601.8, 3.98 | 570.2, 4.17 | -31.5 ± 23.0 |
+| + INSPECT + cameras (0-39) | 543.6, 4.33 | 452.5, 4.78 | -91.2 ± 16.0 |
+| + INSPECT + cameras, **new worlds (300-339)** | 526.7, 4.40 | 462.5, 4.72 | **-64.2 ± 18.5** |
+
+Experiments: `look_under_roofs`, `realistic_cameras`, `voa_vs_rule_real`. The older experiments are pinned to the old sensors and give their saved results exactly.
+
+**Limits:** the camera ranges are guesses. The signal sensor passes through walls, but the drone still gets no signal from under a roof. The car knows its direction exactly (only its position drifts). With 30 simulations the drone doesn't always choose the best roof or region.

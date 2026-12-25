@@ -16,7 +16,7 @@ Levels (each adds to the previous one):
      (a tunnel open at both ends + a dead-end cave). Some victims are forced into them.
 
 Heights this relies on (see description/*.xacro and run_fleet.py):
-  car top ~0.26 m, car lidar scan plane ~0.235 m; drone flies at z = 0.90 m (planar, gravity off).
+  car top ~0.26 m, car lidar scan plane ~0.235 m; drone flies at z = 2 m (config.DRONE_HEIGHT; planar, gravity off).
   - Pushable box: 0.20 m tall -> below the car lidar plane, so SLAM / Nav2 never see it and plan
     straight through the doorway; the car pushes it away physically. It slides easily (PUSH_MU): the
     planners assume it costs no time, and with normal friction the car's wheels slipped (0.02 instead of 0.26 m/s).

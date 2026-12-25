@@ -139,7 +139,7 @@ Visualization Manager:
       Durability Policy: Volatile
       History Policy: Keep Last
       Reliability Policy: Best Effort
-      Value: /drone/camera/image_raw
+      Value: /viz/drone_camera
   Enabled: true
   Global Options:
     Background Color: 235; 235; 235

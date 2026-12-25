@@ -29,20 +29,27 @@ class SensorConfig:
     p_max: float      # detection probability at distance 0 (blinking folded in)
     falloff: float    # Gaussian width s, cells
     eps: float        # false-alarm probability per cell per tick
+    fov_deg: float = 360.0       # it sees this wide, around the robot's heading. 360 = all around
+    walls_block: bool = False    # walls and clutter hide what is behind them (sensors.sight_table)
+    sees_over: float = 0.0       # walls_block: the first part of the line of sight that passes above the walls (0 = none, a robot on the ground)
 
 
-def _default_car_sensors():
-    return [
-        SensorConfig("signal", range=4.0, p_max=0.5, falloff=2.0, eps=0.03),
-        SensorConfig("camera", range=1.0, p_max=0.95, falloff=1.0, eps=0.001),
-    ]
+DRONE_HEIGHT, WALL_HEIGHT = 2.0, 0.6      # meters (run_fleet.py, make_world.WALL_H)
 
 
-def _default_drone_sensors():
-    return [
-        SensorConfig("signal", range=6.0, p_max=0.5, falloff=3.0, eps=0.03),
-        SensorConfig("camera", range=3.0, p_max=0.8, falloff=1.5, eps=0.01),
-    ]
+def _default_car_sensors(realistic: bool = True):
+    signal = SensorConfig("signal", range=4.0, p_max=0.5, falloff=2.0, eps=0.03)              # radio: passes walls
+    if realistic:             # looks forward, 4 m, as wide as the camera in description/camera.xacro
+        return [signal, SensorConfig("camera", range=8.0, p_max=0.95, falloff=5.0, eps=0.001, fov_deg=62.4, walls_block=True)]
+    return [signal, SensorConfig("camera", range=1.0, p_max=0.95, falloff=1.0, eps=0.001)]
+
+
+def _default_drone_sensors(realistic: bool = True):
+    signal = SensorConfig("signal", range=6.0, p_max=0.5, falloff=3.0, eps=0.03)
+    if realistic:             # looks down from 2 m: a circle of 3 m, minus the strips hidden behind the walls
+        return [signal, SensorConfig("camera", range=6.0, p_max=0.8, falloff=3.0, eps=0.01, walls_block=True,
+                                     sees_over=1.0 - WALL_HEIGHT / DRONE_HEIGHT)]
+    return [signal, SensorConfig("camera", range=3.0, p_max=0.8, falloff=1.5, eps=0.01)]
 
 
 @dataclass
@@ -61,6 +68,9 @@ class Config:
 
     # --- Car drift (the car executor injects it; 0 = no drift) ---
     sigma_odo: float = 0.1       # the car's ACTUAL odometry noise: per-axis std grows by sigma_odo * sqrt(cells driven)
+
+    realistic_cameras: bool = True   # the car's camera sees 4 m forward (62 deg), the drone's 3 m around, and walls block them.
+                                     # False = 0.5 m / 1.5 m, all around and through walls (before 2026-12-25)
 
     # --- Car ---
     car_sensors: List[SensorConfig] = field(default_factory=_default_car_sensors)
@@ -95,6 +105,10 @@ class Config:
                                          # with 144 regions and 30 simulations POMCP only ever tried the first 30 = the bottom strip of a 3 x 3 world
     drone_lane_spacing: int = 3          # cells between sweep lanes inside a drone region
     roofs_hide_from_drone: bool = True   # level 3: the drone sees nothing in cells under a roof, and knows it. False = it sees through roofs (before 2026-12-22)
+    drone_can_look_under_roofs: bool = True   # INSPECT: go down in front of a roof's opening and look in (voa/roofs.py). False = it never finds victims under roofs
+    drone_look_ticks: int = 3            # ticks of looking in; going down and up take one more tick each
+    drone_look_sensor: SensorConfig = field(default_factory=lambda: SensorConfig("look", range=8.0, p_max=0.8, falloff=4.0, eps=0.01))
+    drone_k_inspect: int = 4             # the tree chooses among this many INSPECT sites, the best by the greedy score
     poi_theta: float = 0.7               # θ: a cell becomes a POI when the drone's belief first crosses it
     false_poi_penalty: float = 0.0       # optional reward penalty for an imagined POI on an empty cell
     drone_planning_time_s: float = 0.5   # POMCP thinking time per decision
@@ -194,4 +208,8 @@ class Config:
         return cls(**values)
 
     def __post_init__(self):
+        # realistic_cameras picks the default sensors; sensors given explicitly stay as they are
+        for f, default in (("car_sensors", _default_car_sensors), ("drone_sensors", _default_drone_sensors)):
+            if getattr(self, f) == default(not self.realistic_cameras):
+                setattr(self, f, default(self.realistic_cameras))
         self.voa_sampler = Config.Voa_Sampling_Types(self.voa_sampler)      # accept the plain name from a YAML file

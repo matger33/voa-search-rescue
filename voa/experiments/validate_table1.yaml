@@ -19,7 +19,7 @@ budget: fast
 
 baseline: rule_d0.5
 
-config: {roofs_hide_from_drone: false}
+config: {roofs_hide_from_drone: false, realistic_cameras: false, drone_can_look_under_roofs: false}
 
 models:
   never:       {policy: never}

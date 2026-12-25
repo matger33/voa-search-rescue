@@ -1,0 +1,24 @@
+# VOA against the rules with the realistic cameras and INSPECT, on worlds no earlier test used.
+#     python3 -m voa.benchmark.run voa/experiments/voa_vs_rule_real.yaml
+name: voa_vs_rule_real
+description: "VOA vs the rules, realistic cameras + INSPECT, new worlds"
+
+worlds:
+  level: 3
+  tiles: 1
+  drone_far: false
+  seeds: 40
+  first_seed: 300
+  victims: 5
+
+budget: fast
+
+baseline: rule_d0.5
+
+config: {}
+
+models:
+  never:        {policy: never}
+  rule_d0.5:    {policy: threshold, help_d0: 0.5, help_n0: 2}
+  rule_d1:      {policy: threshold, help_d0: 1.0, help_n0: 2}
+  voa:          {policy: voa}

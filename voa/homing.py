@@ -16,14 +16,15 @@ from typing import Iterable, Optional, Tuple
 import numpy as np
 
 
-def homing_offset(offsets: Iterable[Tuple[float, float]], min_dist: float = 0.5) -> Optional[np.ndarray]:
-    """The camera sighting to drive to: the nearest one at least `min_dist` away (closer = the car is already on
-    it; the rescue happens there). Offsets in the caller's units (cells offline, meters in ROS).
+def homing_offset(offsets: Iterable[Tuple[float, float]], min_dist: float = 0.5,
+                  max_dist: float = 1.5) -> Optional[np.ndarray]:
+    """The camera sighting to drive to: the nearest one, `min_dist` to `max_dist` away (closer = the car is already on
+    it; the rescue happens there). Offsets in cells.
     Returns None when there is nothing to home in on. Ties go to the first sighting (deterministic)."""
     best, best_d = None, None
     for off in offsets:
         o = np.asarray(off, dtype=float)
         d = float(np.hypot(*o))
-        if d >= min_dist and (best_d is None or d < best_d):
+        if min_dist <= d <= max_dist and (best_d is None or d < best_d):
             best, best_d = o, d
     return best

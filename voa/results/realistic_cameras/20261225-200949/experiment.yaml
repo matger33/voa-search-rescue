@@ -1,0 +1,24 @@
+# What do the realistic cameras change (Config.realistic_cameras)? Old and new cameras, for the rule and VOA; INSPECT is on.
+#     python3 -m voa.benchmark.run voa/experiments/realistic_cameras.yaml
+name: realistic_cameras
+description: "Old / realistic cameras, INSPECT on"
+
+worlds:
+  level: 3
+  tiles: 1
+  drone_far: false
+  seeds: 40
+  first_seed: 0
+  victims: 5
+
+budget: fast
+
+baseline: rule_old
+
+config: {}
+
+models:
+  rule_old:     {policy: threshold, help_d0: 0.5, help_n0: 2, realistic_cameras: false}
+  rule_real:    {policy: threshold, help_d0: 0.5, help_n0: 2, realistic_cameras: true}
+  voa_old:      {policy: voa, realistic_cameras: false}
+  voa_real:     {policy: voa, realistic_cameras: true}

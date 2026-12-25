@@ -15,7 +15,8 @@ budget: fast
 
 baseline: never
 
-config: {}
+# the sensors these results were made with (added 2026-12-25, when the defaults changed)
+config: {realistic_cameras: false, drone_can_look_under_roofs: false}
 
 models:
   never:             {policy: never}

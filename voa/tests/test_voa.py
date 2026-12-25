@@ -137,4 +137,4 @@ def test_the_loss_counts_the_flight(cfg):
     c = cfg.replace(drone_num_sims=200, drone_ucb_c=1.0)
     p = voa(c)
     v = lost_view(c, belief=np.full((20, 20), 0.05), pos=np.array([0.5, 0.5]), car_pos=np.array([19.5, 19.5]))
-    assert p.drone_loss(v, {"action_value": 3.0})[0] > 0
+    assert p.drone_loss(v, {"action_value": p.base.value(v)})[0] > 0

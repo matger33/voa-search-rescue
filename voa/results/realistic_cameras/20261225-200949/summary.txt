@@ -1,0 +1,13 @@
+
+Level 3, 20x20 cells (1x1 maps), drone starts next to the car, 40 worlds
+  model               mean J         ΔJ vs rule_old  better/same/worse  rescued  helps/ep  LOC/POI/BOTH  ms/decision  s/episode
+  rule_old             601.8                      —                        3.98       7.0     218/49/14          205       18.8
+  rule_real            543.6         -58.1 ±   26.0            27/0/13     4.33       6.9      216/55/6          228       21.2
+  voa_old              570.2         -31.5 ±   23.0            27/0/13     4.17       5.9    106/19/110          763       46.4
+  voa_real             452.5        -149.3 ±   22.2             35/0/5     4.78       6.5    129/23/107          883       47.3
+  model vs model (ΔJ = first - second; better/same/worse for the first):
+    rule_real vs voa_old                  -26.6 ±   20.8   22/0/18
+    rule_real vs voa_real                 +91.2 ±   16.0   6/0/34
+    voa_old vs voa_real                  +117.8 ±   19.3   8/0/32
+
+Total 786 s wall, 5351 s of episode time (7 job(s))

@@ -4,7 +4,7 @@
   in   /odom, /drone/odom       true poses from Gazebo
        /car/ready               the car's Nav2 is up: the episode starts
        /drone/help_request      {"kind": SHARE_DATA | HELP_LOC | HELP_BOTH, "pois": [[i, j, p], ...]}
-  out  /fleet/robot_status      10 Hz: {"tick", "started", "finished", "J", "rescued", "car", "drone"} (car, drone: true cells)
+  out  /fleet/robot_status      10 Hz: {"tick", "started", "finished", "J", "rescued", "car", "car_yaw", "drone"} (car, drone: true cells)
        /fleet/rescue            {"cell": [i, j], "tick"}
        /car/help                {"loc": bool, "pois": [...]}: only if the TRUE distance is within r_comm
        /drone/help_ack          {"delivered": bool}
@@ -32,8 +32,9 @@ class Referee(FleetNode):
         self.car = self.drone = None
         self.t0 = None
         self.finished = False
+        self.car_yaw = 0.0
         self.log = {"layout": {k: self.layout.get(k) for k in ("level", "seed", "tiles", "drone_far")}, "helps": [], "path": []}
-        self.listen_pose("/odom", lambda p, yaw: setattr(self, "car", p))
+        self.listen_pose("/odom", self.car_odom)
         self.listen_pose("/drone/odom", lambda p, yaw: setattr(self, "drone", p))
         self.listen("/car/ready", self.start)
         self.listen("/drone/help_request", self.help)
@@ -42,6 +43,9 @@ class Referee(FleetNode):
         self.delete = self.create_client(DeleteEntity, "/delete_entity")
         self.create_timer(0.1, self.step)
         self.create_timer(self.cfg.tick_s, self.record)
+
+    def car_odom(self, pos, yaw):
+        self.car, self.car_yaw = pos, yaw
 
     def start(self, _):
         if self.t0 is None and self.car is not None and self.drone is not None:
@@ -69,7 +73,7 @@ class Referee(FleetNode):
                 self.finish()
         self.send("/fleet/robot_status", {
             "tick": self.ticks(), "started": self.t0 is not None, "finished": self.finished, "J": self.J(),
-            "rescued": list(self.rescued_at), "car": self.car.tolist(), "drone": self.drone.tolist()})
+            "rescued": list(self.rescued_at), "car": self.car.tolist(), "car_yaw": self.car_yaw, "drone": self.drone.tolist()})
 
     def help(self, m):
         ok = self.t0 is not None and not self.finished and float(np.hypot(*(self.car - self.drone))) <= self.cfg.r_comm

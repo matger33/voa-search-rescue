@@ -1,0 +1,25 @@
+# Does INSPECT (the drone goes down and looks under roofs, voa/roofs.py) help? With and without it, for the rule and VOA.
+#     python3 -m voa.benchmark.run voa/experiments/look_under_roofs.yaml
+name: look_under_roofs
+description: "INSPECT on / off, old sensors"
+
+worlds:
+  level: 3
+  tiles: 1
+  drone_far: false
+  seeds: 40
+  first_seed: 0
+  victims: 5
+
+budget: fast
+
+baseline: rule
+
+# the sensors these results were made with (added 2026-12-25, when the defaults changed)
+config: {realistic_cameras: false}
+
+models:
+  rule:         {policy: threshold, help_d0: 0.5, help_n0: 2, drone_can_look_under_roofs: false}
+  rule_look:    {policy: threshold, help_d0: 0.5, help_n0: 2, drone_can_look_under_roofs: true}
+  voa:          {policy: voa, drone_can_look_under_roofs: false}
+  voa_look:     {policy: voa, drone_can_look_under_roofs: true}

@@ -49,13 +49,15 @@ Sections 1-2 are the recovered text of November 2026 (`/explore_node` is gone, r
 
 ## 3. Drone
 
-Root link `drone/base_footprint`. Gravity is off; it is spawned at 0.9 m (above the 0.6 m walls) and flies straight.
+Root link `drone/base_footprint`. Gravity is off; it flies straight at 2 m (above the 0.6 m walls). To look under a roof (INSPECT) it goes down to 0.15 m in front of the opening.
+It has no collision shape, so the car and its lidar don't bump into it.
 
 | Topic | Type | From → to | Meaning |
 |---|---|---|---|
 | `/drone/odom` | nav_msgs/Odometry | Gazebo planar_move → all | The drone's true pose (it doesn't drift) |
 | `/drone/cmd_vel` | geometry_msgs/Twist | drone_executor → Gazebo | Velocity in the body frame. The plugin keeps the last command |
-| `/drone/camera/image_raw` | sensor_msgs/Image | Gazebo → RViz | The camera under the drone, looking straight down. Only with `--rviz` or `--cameras`; no node uses it |
+| `/gazebo/set_entity_state` | gazebo_msgs/srv/SetEntityState | drone_executor → Gazebo | Its height and direction during INSPECT (the motion plugin is planar) |
+| `/drone/camera/image_raw`, `/drone/front_camera/image_raw` | sensor_msgs/Image | Gazebo → viz | Straight down / forward. Only with `--rviz` or `--cameras`; no robot uses them |
 
 ## 4. The fleet's nodes (`src/articubot_one/scripts/`)
 
@@ -66,12 +68,13 @@ All messages are JSON in `std_msgs/String`; cells are `[i, j]`, positions are co
 | `/car/ready` | car_executor → referee | Nav2 is up: start the episode |
 | `/fleet/robot_status` | referee → all, 10 Hz | tick, started, finished, J, rescued cells, true positions. Executors use only the clock and the flags |
 | `/fleet/rescue` | referee → car_executor | cell, tick |
-| `/car/<sensor>_detections`, `/drone/<sensor>_detections` | fake_detector → executors, once per tick | cells seen, as offsets from the robot. Replace this node to use a real detector |
-| `/car/broadcast` | car_executor → drone_executor, 2 Hz | estimated position, rescued cells, distance since LOC, belief, own pose std |
+| `/car/<sensor>_detections`, `/drone/<sensor>_detections` | fake_detector → executors, once per tick | detections, as offsets from the robot; for cameras also which cells they saw at all (`seen`: field of view, walls). `/drone/look_detections`: under a roof. Replace this node to use a real detector |
+| `/car/broadcast` | car_executor → drone_executor, 2 Hz | estimated position, heading, rescued cells, distance since LOC, belief, own pose std |
 | `/drone/help_request` | drone_executor → referee | kind, POIs with probabilities |
 | `/car/help`, `/drone/help_ack` | referee → car / drone | the help, only if the TRUE distance is within r_comm |
 | `/car/belief` | car_executor → RViz | OccupancyGrid |
+| `/drone/look` | drone_executor → fake_detector, viz | INSPECT: is it down, and which roof opening does it look into |
 | `/drone/decision` | drone_executor → viz | every decision and its reasons: action, waypoints, unsent POIs, VOA and standard error per help, L_H |
-| `/viz/markers`, `/viz/decision` | viz → RViz | MarkerArray and Image. `viz.py` runs only with `--rviz`, also publishes TF `map → drone/odom`, and no robot reads it |
+| `/viz/markers`, `/viz/decision`, `/viz/drone_camera` | viz → RViz | MarkerArray and Images (the camera the drone looks through now). `viz.py` runs only with `--rviz`, also publishes TF `map → drone/odom`, and no robot reads it |
 
 Parameters of every node: `layout` (path), `config` (JSON of Config changes), `seed`; drone_executor also `help_policy`; car_executor also `truth_sigma` (the real drift, if different from `sigma_odo`).
