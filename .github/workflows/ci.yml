@@ -1,0 +1,36 @@
+# The linter and all the tests, on every push to Ido_dev and every pull request into it. Gazebo is checked by hand.
+name: CI
+
+on:
+  push:
+    branches: [Ido_dev]
+  pull_request:
+    branches: [Ido_dev]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - run: python3 -m pip install -r requirements.txt
+      - run: python3 -m ruff check .
+
+  tests:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - run: python3 -m pip install -r requirements.txt
+      - run: python3 -m pytest voa/tests -m "slow or not slow"

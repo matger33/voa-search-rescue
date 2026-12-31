@@ -14,7 +14,7 @@ import numpy as np
 
 from .car_planner import CarPlanner, CarState, CarView, DriftForVOA
 from .drone_planner import DronePlanner
-from .drone_task_planner import HELP_BOTH, HELP_LOC, SHARE_DATA, DroneAction, car_error_std
+from .drone_task_planner import HELP_BOTH, HELP_LOC, SHARE_DATA, DroneAction
 from .grid_paths import cell_of
 from .help_effect import help_is_no_op
 from .voa_core import HelpOption, VOA_Core, World

@@ -21,7 +21,7 @@ from typing import Dict, List, Optional, Sequence, Tuple
 import numpy as np
 import pomdp_py
 
-from .belief import P_MIN, bayes_update
+from .belief import bayes_update
 from .car_planner import GridRegions
 from .config import Config
 from .drone_planner import DronePlanner

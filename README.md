@@ -14,7 +14,7 @@ A drone searches for victims and decides when it is worth interrupting its searc
 
 ```bash
 sudo apt install ros-humble-gazebo-ros-pkgs ros-humble-navigation2 ros-humble-nav2-bringup ros-humble-slam-toolbox ros-humble-xacro python3-colcon-common-extensions python3-pil.imagetk
-pip install pomdp-py==1.3.5.1 pytest matplotlib pyyaml
+python3 -m pip install -r requirements.txt
 ```
 
 `colcon build` is needed only for the older `start_all.sh` demo; the benchmark and `run_fleet.py` run from the sources.
