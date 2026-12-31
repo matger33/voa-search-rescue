@@ -1,13 +1,11 @@
 """The car models its own drift and broadcasts its pose uncertainty (Config.car_models_own_drift, 2026-12-16)."""
 
-import math
-
 import numpy as np
 import pytest
 
-from voa.benchmark.episode import CarLite, DroneLite, run_episode
+from voa.benchmark.episode import CarLite, run_episode
 from voa.benchmark.worlds import make_config, make_world
-from voa.car_planner import CarPlanner, CarView, DriftForVOA, NoDrift, own_pose_std
+from voa.car_planner import CarPlanner, DriftForVOA, NoDrift, own_pose_std
 from voa.drone_task_planner import DroneTaskPlanner, DroneView, car_error_std
 from voa.voa_core import VOA_Core
 

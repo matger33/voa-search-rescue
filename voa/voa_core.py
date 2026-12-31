@@ -28,7 +28,6 @@ The main goal of these project is to find a version of VOA that can meet multi r
 for that we might also wnat to rely on current papers that have introduced many VOA heuristics.
 """
 
-import math
 from dataclasses import dataclass
 from typing import List
 
@@ -70,7 +69,6 @@ class VOA_Core:
 
         Each world: N - rescued victims drawn ∝ the sampling belief (rescued / obstacle cells excluded),
         the car's pose error ~ N(0, sigma * sqrt(cells driven since its last LOC)) per axis, and a dice seed."""
-        prior = cfg.n_victims / (cfg.grid_w * cfg.grid_h)
         belief = VOA_Core.view_sampling_belief(view, cfg).copy()
         for i, j in view.rescued_cells:
             belief[i, j] = 0.0

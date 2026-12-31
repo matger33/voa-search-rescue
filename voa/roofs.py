@@ -33,7 +33,7 @@ class RoofSites:
         self.ticks = 2 + cfg.drone_look_ticks                       # down + look + up
         self.sites: List[Site] = []
         omap = obstacles or ObstacleMap(np.zeros_like(covered))
-        s, (W, H) = cfg.drone_look_sensor, covered.shape
+        s = cfg.drone_look_sensor
         for i, j in np.argwhere(covered):
             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):       # is the cell on the other side an opening?
                 m = (int(i - dx), int(j - dy))
