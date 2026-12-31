@@ -32,6 +32,6 @@ Tests marked `slow` run a whole episode. The everyday command skips them.
 
 ## Rules
 
-- Don't change, delete, skip or loosen an existing test without asking the person you are working with.
+- Changing an existing test: see the boundaries in `AGENTS.md`. Skipping one counts as weakening it.
 - A test that sometimes fails is a bug. Fix it or report it, don't rerun it until it passes.
 - Show proof that a change works: test output, a real run, or a screenshot for anything visual.

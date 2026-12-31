@@ -18,7 +18,7 @@ Run everything from the repo's root folder, with Python 3.10.
 ## Boundaries
 
 - Before changing, deleting or weakening an existing test, ask the person you are working with.
-- Don't upgrade the versions in `requirements.txt`: newer ones change the results (`docs/adr/0001-pin-library-versions.md`).
+- Don't upgrade the pinned versions in `requirements.txt`: newer ones can change the results (`docs/adr/0001-pin-library-versions.md`).
 - Don't edit `src/m-explore-ros2/`: it isn't our code.
 - Don't edit or delete saved results in `voa/results/`.
 - Never touch `.env` files or secrets.
