@@ -6,8 +6,6 @@ Ideas for improving VOA, as of 2026-12-31. None of them is built yet. The number
 - **Part B:** ideas already written in `Project_Plan.md` and `voa/voa_core.py`.
 - **Part C:** gaps in today's VOA that came up while reading the code.
 
-For how VOA works today and the results so far, see `HANDOFF_research.md`.
-
 ---
 
 ## Part A: worked-out directions
